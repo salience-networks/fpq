@@ -46,6 +46,26 @@ Expected: each run's mAP50-95 and mAP50 equal the recorded values, which `resear
 `abl_map.jsonl` also hold. On the test machine the largest difference over all 33 runs was 1.1e-16. You need only
 `datasets/coco/annotations/instances_val2017.json` (`docs/GUIDE.md`, "Data") and `faster-coco-eval`.
 
+### The figures (Figures 2 to 6)
+
+```powershell
+python paper/make_figures.py --check-only   # recompute the plotted values and compare them with the tables
+python paper/make_figures.py                # also redraw paper/figures/*.pdf and docs/img/*.svg
+```
+
+Expected: `151 values recomputed from the records; all match the paper's tables.` The script reads the same
+records as the tables (Tables 2, 3, 4, 10, 11 and 12) and computes them the way the summary scripts do; it reads
+Table 6 from `paper/main.tex` and checks each row there. It stops at the first value that differs. It needs only
+`matplotlib`, which `requirements/main.txt` pins.
+
+| Figure | File | Data |
+|---|---|---|
+| 2: accuracy lost against fp32 | `accuracy-loss` | Table 2: `map.jsonl`, `torch_round16_wsl.jsonl` |
+| 3: latency of each engine | `latency-engines` | Tables 3 and 4: `ort_bench.jsonl`, `ov_bench.jsonl`, `torch_round16_wsl.jsonl`, `raw/console/round05_ov_and_fpq_n.txt`, `raw/console/round18_sparse_n.txt` |
+| 4: speed after each step | `speed-progress` | Table 6 |
+| 5: the seven tasks | `tasks-speed-acc` | Tables 10 and 11: `tasks_bench.jsonl`, `task_val_sweep_*.jsonl` |
+| 6: the model families | `families-speed-acc` | Table 12: `research/families/results/` (`bench.jsonl`, `task_val.jsonl`, `imagenet.jsonl`) |
+
 ## 2. Rebuild and re-measure accuracy and exactness
 
 The commands below follow `docs/GUIDE.md` sections 4, 6 and 7. They need the checkpoints

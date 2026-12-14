@@ -14,8 +14,13 @@ error and proves the accelerations exact.
 ## Results
 
 YOLO26n on an Intel Core Ultra 7 270K Plus, COCO val2017 mAP50-95 over all 5,000 images (fp32: 0.4028).
-Latency is in ms at 1, 8 and 16 threads. The two tables are measured on different inputs, so their times are not
-directly comparable.
+Latency is in ms at 1, 8 and 16 threads. The two comparisons are measured on different inputs, so their times are
+not directly comparable.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/latency-engines-dark.svg">
+  <img src="docs/img/latency-engines-light.svg" width="100%" alt="Bar charts of YOLO26n latency at 1, 8 and 16 threads. FPQ int8 has the shortest bar in every panel: 11.80, 1.92 and 1.65 ms against 57.2, 16.5 and 15.6 ms for torch.compile fp32 and 24.8, 5.97 and 7.00 ms for PyTorch PT2E int8; and 16.02, 2.76 and 2.32 ms against 21.68, 4.05 and 5.53 ms for OpenVINO int8 and 24.29, 8.41 and 8.25 ms for ONNX Runtime int8 in the shared harness.">
+</picture>
 
 Against PyTorch (paper Table 4): PyTorch on one letterboxed image under WSL2, fastest of 30 runs; FPQ is the mean
 over 100 letterboxed COCO images:
@@ -35,10 +40,39 @@ Against the CPU int8 toolchains (paper Table 3): one session, the same square in
 | OpenVINO 2026.5.1 + NNCF 3.5 int8 | 21.68 | 4.05 | 5.53 | 0.3933 |
 | **FPQ int8, that session's build** | **16.02** | **2.76** | **2.32** | **0.4021** |
 
+FPQ loses 0.07 to 0.10 mAP points against fp32 on YOLO26n, s and m; the static int8 flows lose 0.95 to 2.94
+(paper Table 2):
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/accuracy-loss-dark.svg">
+  <img src="docs/img/accuracy-loss-light.svg" width="100%" alt="Bar chart of mAP50-95 points lost against fp32. YOLO26n: FPQ int8 0.10, OpenVINO plus NNCF int8 0.95, PyTorch PT2E int8 1.26, ONNX Runtime static int8 2.94. YOLO26s: FPQ 0.08, OpenVINO 1.37. YOLO26m: FPQ 0.07, OpenVINO 1.29.">
+</picture>
+
+Most of the speed comes from ahead-of-time compilation and exact int8 arithmetic; each later step gains less
+(paper Table 6):
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/speed-progress-dark.svg">
+  <img src="docs/img/speed-progress-light.svg" width="100%" alt="Line chart on a log scale of YOLO26n latency after each development step, at 1 and 8 threads: from 78.2 and 33.3 ms with torch.compile fp32 without freezing to 11.80 and 1.92 ms with the final build. The largest drops are the fp32 ahead-of-time compiler and int8 arithmetic.">
+</picture>
+
 The paper also covers 53 models: all 35 YOLO26 checkpoints (detection, instance and semantic segmentation, depth,
 classification, pose, oriented boxes), 12 older YOLO detectors and 6 ImageNet classifiers. On them FPQ is 2.0 to
 4.1 times faster than ONNX Runtime fp32 (geometric means per group and thread count) and changes each model's
-main metric by at most 0.25 points.
+main metric by at most 0.25 points (paper Tables 10 to 12):
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/tasks-speed-acc-dark.svg">
+  <img src="docs/img/tasks-speed-acc-light.svg" width="100%" alt="Dot plots for the 35 YOLO26 models, one row per task with one dot per scale from n to x. FPQ int8 is 2.5 to 6.2 times faster than ONNX Runtime fp32 (geometric means 3.68 at 1 thread and 4.09 at 8 threads), and the change in each task's main metric lies between minus 0.25 and plus 0.08 points.">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/families-speed-acc-dark.svg">
+  <img src="docs/img/families-speed-acc-light.svg" width="100%" alt="Dot plots for 12 older YOLO detectors and 6 ImageNet classifiers. FPQ int8 is 2.65 to 5.08 times faster than ONNX Runtime fp32 on the detectors and 1.67 to 2.92 times on the classifiers; the accuracy change lies between minus 0.20 and plus 0.02 points.">
+</picture>
+
+The figures are drawn by `paper/make_figures.py` from the records in `research/results/`. It recomputes every
+plotted value and stops if one differs from the paper's tables.
 
 ## Requirements
 
@@ -90,7 +124,7 @@ and the baselines.
 | `research/kernels/` | kernel benchmarks and the exhaustive fp32 checks |
 | `research/results/` | the measurement records (`docs/DATA.md`) |
 | `proofs/` | the Lean 4 development |
-| `paper/` | the paper's source and PDF, its bibliography and its source ledger |
+| `paper/` | the paper's source and PDF, its bibliography and source ledger, and `make_figures.py`, which draws its figures (`paper/figures/`, and `docs/img/` for this page) |
 | `scripts/` | checkpoint download, ONNX export, CPU information, rescoring, smaller tools |
 
 ## Data

@@ -713,7 +713,15 @@ ONNX Runtime 1.32 static int8 (QDQ) & 0.37335 & -- & --\\
 \bottomrule
 \end{tabular}
 \end{table}
-Table~\ref{tab:acc} gives the accuracies. FPQ loses 0.07--0.10 mAP points against fp32. The static int8 flows
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/accuracy-loss.pdf}
+\caption{FPQ loses 0.07--0.10 mAP points against fp32 on YOLO26n, s and m; the static int8 flows lose
+0.95--2.94. COCO val2017 mAP$_{50\text{-}95}$ points lost against the fp32 reference (5,000 images), from
+Table~\ref{tab:acc}.}
+\label{fig:accuracy}
+\end{figure}
+Table~\ref{tab:acc} gives the accuracies and Figure~\ref{fig:accuracy} plots the losses. FPQ loses 0.07--0.10 mAP points against fp32. The static int8 flows
 lose 0.95--2.94 points on YOLO26n, and OpenVINO, the only flow run on s and m, loses 1.37 and 1.29 points there.
 FPQ thus closes 89--97\% of the static flows' gap on YOLO26n. This does not isolate the grids: FPQ also uses
 GPTQ weights, which the toolchains' recipes do not, and round-to-nearest weights alone cost 0.42 points
@@ -741,9 +749,19 @@ FPQ int8 (that session's build) & \textbf{16.02} & \textbf{2.76} & \textbf{2.32}
 \bottomrule
 \end{tabular}
 \end{table}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/latency-engines.pdf}
+\caption{FPQ is the fastest engine at 1, 8 and 16 threads, against PyTorch's fastest fp32 and int8
+configurations (a) and against ONNX Runtime and OpenVINO in one shared harness (b). YOLO26n latency in ms.
+(a) PyTorch under WSL, one letterboxed image, fastest of 30 runs; FPQ's final build, 100 letterboxed images,
+mean of per-image minima (Table~\ref{tab:torch}). (b) Square input, medians, one session; FPQ is the build of
+that session (Table~\ref{tab:toolchains}).}
+\label{fig:latency}
+\end{figure}
 The toolchains ran in the shared harness on the same exported graph, with the same calibration pool (all 128
 COCO128 images; FPQ's GPTQ used 32 of them, and NNCF's documentation asks for about 300) and their standard
-recipes (Table~\ref{tab:toolchains}):
+recipes (Table~\ref{tab:toolchains} and Figure~\ref{fig:latency}b):
 \begin{itemize}
 \item \textbf{OpenVINO} followed Ultralytics' OpenVINO int8 export, with the NNCF MIXED preset. It also quantizes
   the attention's matrix products, which that FPQ build kept in fp32.
@@ -780,7 +798,7 @@ FPQ int8, + sparse box head & \textbf{11.80} & \textbf{1.92} & \textbf{1.65} & \
 \bottomrule
 \end{tabular}
 \end{table}
-Table~\ref{tab:torch} gives the PyTorch comparison. The PT2E model uses static per-tensor u8 activations and
+Table~\ref{tab:torch} and Figure~\ref{fig:latency}a give the PyTorch comparison. The PT2E model uses static per-tensor u8 activations and
 per-channel s8 weights, calibrated on 64 COCO val2017 images, which belong to the evaluation set and can only
 favour it. Running it under torch 2.15 needed four workarounds. Three do not change the computation; the fourth
 turns off the quantizer's conv+add fusion, so residual additions are not fused into the int8 convolutions. Every
@@ -858,7 +876,16 @@ letterboxed stream: + band reuse, finer tasks & 12.53 & 1.98 & 0.40178\\
 \bottomrule
 \end{tabular}
 \end{table}
-Table~\ref{tab:progress} breaks the speed down.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/speed-progress.pdf}
+\caption{Compilation and exact int8 arithmetic give most of the speed-up; each later step gains less. YOLO26n
+latency after each step of Table~\ref{tab:progress} (step names shortened), on a log scale; where the table gives
+a range, the marker sits at its middle. Rows come from different sessions, so differences between neighbouring
+rows are indicative only.}
+\label{fig:progress}
+\end{figure}
+Table~\ref{tab:progress} and Figure~\ref{fig:progress} break the speed down.
 \begin{itemize}
 \item \textbf{Compilation.} Ahead-of-time compilation alone, with whole-graph lowering, fused epilogues and a
   static arena, takes the fp32 time from 78.2\,ms (torch.compile without freezing) to 37.6\,ms. That is also
@@ -1054,7 +1081,19 @@ All 35 models & & & & 3.68\,/\,4.09 & 3.82\,/\,3.74\\
 \end{tabular}
 \end{table}
 
-\paragraph{Speed.} FPQ is the fastest of the four engines on all 35 models (Table~\ref{tab:tasks-speed}). It is
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/tasks-speed-acc.pdf}
+\caption{FPQ is 2.5--6.2$\times$ faster than ONNX Runtime fp32 on all 35 YOLO26 models, and int8 changes each
+task's main metric by at most 0.25 points. One marker per model, shaded from n (light) to x (dark); the dashed
+lines mark the geometric mean over the 35 models and no change in accuracy. Accuracy is in points of each task's
+main metric (Table~\ref{tab:tasks-acc}), with depth's $\delta_1$ scaled by 100. Data as in
+Table~\ref{tab:tasks-data}.}
+\label{fig:tasks}
+\end{figure}
+
+\paragraph{Speed.} FPQ is the fastest of the four engines on all 35 models (Table~\ref{tab:tasks-speed};
+Figure~\ref{fig:tasks} plots every model). It is
 2.5--6.2$\times$ faster than ONNX Runtime, 2.6--4.9$\times$ faster than OpenVINO and 3.9--30.8$\times$ faster
 than PyTorch eager. The speed-up is similar across tasks because every task spends most of its time in the same
 backbone convolutions. The exceptions:
@@ -1101,7 +1140,8 @@ Oriented boxes (mAP$_{50\text{-}95}$) & fp32 & 50.90 & 54.21 & 55.34 & 56.26 & 5
 \end{tabular}
 \end{table}
 
-\paragraph{Accuracy.} Table~\ref{tab:tasks-acc} gives fp32 and the int8 change on each task's main metric.
+\paragraph{Accuracy.} Table~\ref{tab:tasks-acc} gives fp32 and the int8 change on each task's main metric, and
+the right panel of Figure~\ref{fig:tasks} plots the change.
 \begin{itemize}
 \item \textbf{The change is small on every task.} It is at most 0.25 points (pose n), within $\pm0.10$ before rounding on 28 of
   the 35 models, and $-0.05$ on average over the 30 models scored in points. Depth's $\delta_1$ moves by at most
@@ -1219,7 +1259,17 @@ ConvNeXt-Tiny & 71.44 & $+0.01$ & 29.5\,/\,6.58 & 2.42\,/\,2.22 & 2.46\,/\,1.78\
 \end{tabular}
 \end{table}
 
-\paragraph{Results.} Table~\ref{tab:families} gives accuracy and speed.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/families-speed-acc.pdf}
+\caption{FPQ is faster than ONNX Runtime fp32 on all 18 models, most on the detectors, and int8 changes accuracy
+by $-0.20$ to $+0.02$ points. Speed-up of FPQ int8 at 1 thread (circles) and 8 threads (squares), and the change
+from fp32 to int8: COCO mAP$_{50\text{-}95}$ for the detectors, ImageNetV2 top-1 for the classifiers
+(Table~\ref{tab:families}).}
+\label{fig:families}
+\end{figure}
+
+\paragraph{Results.} Table~\ref{tab:families} gives accuracy and speed, and Figure~\ref{fig:families} plots them.
 \begin{itemize}
 \item \textbf{Accuracy carries over.} int8 changes mAP$_{50\text{-}95}$ by $-0.07$ to $+0.02$ points on the 12
   detectors (mean $-0.02$) and ImageNetV2 top-1 by $-0.20$ to $+0.01$ points on the classifiers (mean $-0.09$).
