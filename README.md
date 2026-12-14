@@ -48,8 +48,8 @@ FPQ loses 0.07 to 0.10 mAP points against fp32 on YOLO26n, s and m; the static i
   <img src="docs/img/accuracy-loss-light.svg" width="100%" alt="Bar chart of mAP50-95 points lost against fp32. YOLO26n: FPQ int8 0.10, OpenVINO plus NNCF int8 0.95, PyTorch PT2E int8 1.26, ONNX Runtime static int8 2.94. YOLO26s: FPQ 0.08, OpenVINO 1.37. YOLO26m: FPQ 0.07, OpenVINO 1.29.">
 </picture>
 
-Most of the speed comes from ahead-of-time compilation and exact int8 arithmetic; each later step gains less
-(paper Table 6):
+Most of the speed comes from ahead-of-time compilation and exact int8 arithmetic; each later step gains less than
+a fifth (paper Table 6):
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/speed-progress-dark.svg">
