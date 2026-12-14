@@ -101,7 +101,8 @@ final-build run also checks that every row the validator reads equals the dense 
 ### Section 5.3: the per-model certificates
 
 Follow `docs/GUIDE.md` section 12 to regenerate `proofs/Proofs/Cert/Yolo26{n,s,m}.lean` from a fresh build's
-bias and scale bit patterns. Expected: no difference from the committed modules. The committed bit patterns are in
+bias and scale bit patterns. Expected: every entry equals the committed module's. Only two layer labels in comments
+differ, because graph nodes are numbered differently since the certificate was made. The committed bit patterns are in
 `research/results/fp_cert_yolo26*_bits.jsonl`.
 
 ### Section 5.4: the exhaustive fp32 checks
@@ -145,11 +146,25 @@ each with the command that produced it.
 
 The summary scripts rebuild the paper's tables from the records, so a rerun can be compared table for table.
 
-## 5. Known limits
+## 5. Checked from a fresh clone
 
-- Only the paper's machine has run these commands so far. The int8 arithmetic is integer and exact, but the fp32
-  parts (depthwise convolutions, the activation, the stem) are compiled with `-march=native`, so on another CPU
-  they may round differently and change mAP in the last digits.
+Before the release, the repository was cloned into an empty folder on the paper's machine. The checkpoint came from
+`fetch_checkpoints.py`, and the COCO and calibration data were the same files. Running the commands above gave:
+
+| Step | Result |
+|---|---|
+| GPTQ (`qbuild.py --wq gptq --suffix _c12`) | `codes.npz` identical to the paper's: all 188 arrays, bit for bit |
+| The final builds `_r18s`, `_r18st`, `_r18sc` | outputs bit-identical to the paper's builds on 42 inputs at 1 and 8 threads (`bitexact.py`) |
+| Accuracy of `_r18s` with its twin, 5,000 images | mAP50-95 0.40176141924939673, as in the paper; `predictions.json` byte-identical to the published `r18sparse` file |
+| The Python example of `docs/GUIDE.md` section 5 | runs; portrait images go to the twin |
+| The YOLO26n certificate | all 160 records of bit patterns identical; two comment labels differ (above) |
+| The proofs, on GitHub's runners (`proofs.yml`) | build passes; 193 theorems; only the standard axioms; no `sorry` |
+
+## 6. Known limits
+
+- Reproduction has been checked only on the paper's machine. The int8 arithmetic is integer and exact, but the
+  fp32 parts (depthwise convolutions, the activation, the stem) are compiled with `-march=native`, so on another
+  CPU they may round differently and change mAP in the last digits.
 - Cityscapes and the ImageNet validation set need registration and are not downloaded by any script here. The
   paper uses the public cityscapes8 sample and ImageNetV2 instead (Section 8).
 - The PyTorch baselines need Linux or WSL2. The Linux build of the engine (`.so`) exists but has not been tested.

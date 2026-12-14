@@ -210,10 +210,10 @@ x = np.full((1, 3, 640, 640), np.float32(114) / np.float32(255))  # put your let
 
 
 def detect(x):
-    if m.has_twin() and is_portrait(x):   # padding in columns: run the twin on the transposed image
+    if m.has_twin and is_portrait(x):   # padding in columns: run the twin on the transposed image
         m.select(1)
         return twin_output(m.run(np.ascontiguousarray(x.transpose(0, 1, 3, 2)))[0])
-    if m.has_twin():
+    if m.has_twin:
         m.select(0)
     return m.run(x)[0]
 
@@ -222,8 +222,19 @@ det = detect(x)[0]                         # [1000, 6]
 keep = det[det[:, 4] > 0.25]               # rows above a score threshold
 ```
 
-`research/band_inputs.py` and `research/qbuild.py` (its `load_image`) show the exact letterbox preprocessing; for
-the band reuse to apply, the padding must be exactly 114/255 in float32, as Ultralytics' letterbox produces.
+To letterbox your own image, use Ultralytics' `LetterBox`, then convert BGR to RGB and divide by 255 in float32:
+
+```python
+import cv2
+from ultralytics.data.augment import LetterBox
+
+im = LetterBox((640, 640))(image=cv2.imread("image.jpg"))           # 640 x 640, BGR, gray 114 padding
+x = np.ascontiguousarray(im[:, :, ::-1].transpose(2, 0, 1)[None], dtype=np.float32) / np.float32(255)
+```
+
+Band reuse applies when the padding is exactly 114/255 in float32, as here. The validator resizes images itself
+before it letterboxes them, so its tensors can differ slightly from this. `research/band_inputs.py` records the
+validator's exact tensors for the first N val2017 images; the paper's timing and exactness runs use those.
 
 From C, the library exports `int pt2n_init(int nthreads)`, `int pt2n_run(const void* const* inputs, void* const* outputs)`,
 `int pt2n_select(int k)` (twin builds), `const char* pt2n_signature(void)` (JSON with the input and output names,
@@ -389,8 +400,11 @@ python research/qbuild.py --codes artifacts/qnative/yolo26n_q8gptq_c12/codes.npz
 Remove-Item Env:PT2N_FP_CERT
 python research/fp_cert_summary.py artifacts/fp_cert_yolo26n_bits.jsonl
 python research/fp_cert_lean.py artifacts/fp_cert_yolo26n_bits.jsonl proofs/Proofs/Cert/Yolo26n.lean Yolo26n
-git diff --stat proofs/Proofs/Cert/Yolo26n.lean     # no change when the build reproduces the paper's bit patterns
+git diff proofs/Proofs/Cert/Yolo26n.lean
 ```
+
+Expected: every entry is unchanged. Two layer labels in comments differ (`n886` and `n888` against the committed
+`n892` and `n894`), because the compiler has numbered graph nodes differently since the certificate was made.
 
 For s and m, `fp_cert_lean.py` takes extra arguments: `Yolo26s 10 10000000 28` and `Yolo26m 7 10000000 21`
 (`docs/reports/2026-12-11-fpq-int8-results.md`, "Reproduce").
