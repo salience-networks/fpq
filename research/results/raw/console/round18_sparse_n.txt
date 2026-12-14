@@ -1,0 +1,59 @@
+# Round 18, YOLO26n: one-library twin without (A) and with (B) the sparse box head, 1/8/16 threads (paper Table 4; the output was filtered by the command shown, as printed).
+# Printed to the console during the run and not saved to a file at the time; copied verbatim from the run log.
+# Command:
+# $py = "toolchain\py\Scripts\python.exe"; Set-Location ""; $A = "artifacts/qnative"; foreach ($t in 1, 8, 16) { $p = if ($t -eq 1) { 5 } else { 7 }; & $py research/band_bench.py $t $p "$A/yolo26n_q8gptq_r15c/yolo26n_q8gptq_r15c.dll" "$A/yolo26n_q8gptq_r18sc/yolo26n_q8gptq_r18sc.dll" --inputs "<scratch>/band_inputs200.npz" --n 100 --select --select-all 2>&1 | Select-String "rounds quiet|all rounds" -Context 0,4 | Select-Object -Last 2 }
+
+> 1 threads, 100 images x 5 passes, chunks of 10: 42/50 rounds quiet (foreign load < 2.5 cores in every block; per 
+block median 0.76, max 9.92); waited 44 s of 58 s
+    [quiet rounds: per image the minimum over its passes, then the mean over the images]
+      all                      100 images:  yolo26n_q8gptq_r15c.dll+select  12.256 ms  yolo26n_q8gptq_r18sc.dll+select 
+ 11.803 ms  | B - A: mean -0.453 ms (-3.7%), median -0.452
+      landscape (pad rows)      75 images:  yolo26n_q8gptq_r15c.dll+select  12.165 ms  yolo26n_q8gptq_r18sc.dll+select 
+ 11.714 ms  | B - A: mean -0.452 ms (-3.7%), median -0.451
+      portrait (pad columns)    22 images:  yolo26n_q8gptq_r15c.dll+select  12.390 ms  yolo26n_q8gptq_r18sc.dll+select 
+ 11.934 ms  | B - A: mean -0.455 ms (-3.7%), median -0.457
+>   [all rounds: per image the minimum over its passes, then the mean over the images]
+      all                      100 images:  yolo26n_q8gptq_r15c.dll+select  12.249 ms  yolo26n_q8gptq_r18sc.dll+select 
+ 11.799 ms  | B - A: mean -0.450 ms (-3.7%), median -0.452
+      landscape (pad rows)      75 images:  yolo26n_q8gptq_r15c.dll+select  12.159 ms  yolo26n_q8gptq_r18sc.dll+select 
+ 11.709 ms  | B - A: mean -0.450 ms (-3.7%), median -0.452
+      portrait (pad columns)    22 images:  yolo26n_q8gptq_r15c.dll+select  12.381 ms  yolo26n_q8gptq_r18sc.dll+select 
+ 11.934 ms  | B - A: mean -0.448 ms (-3.6%), median -0.454
+      square (no padding)        3 images:  yolo26n_q8gptq_r15c.dll+select  13.528 ms  yolo26n_q8gptq_r18sc.dll+select 
+ 13.070 ms  | B - A: mean -0.458 ms (-3.4%), median -0.441
+> 8 threads, 100 images x 7 passes, chunks of 10: 50/70 rounds quiet (foreign load < 2.5 cores in every block; per 
+block median 0.66, max 14.36); waited 38 s of 43 s
+    [quiet rounds: per image the minimum over its passes, then the mean over the images]
+      all                      100 images:  yolo26n_q8gptq_r15c.dll+select   1.977 ms  yolo26n_q8gptq_r18sc.dll+select 
+  1.920 ms  | B - A: mean -0.057 ms (-2.9%), median -0.056
+      landscape (pad rows)      75 images:  yolo26n_q8gptq_r15c.dll+select   1.952 ms  yolo26n_q8gptq_r18sc.dll+select 
+  1.895 ms  | B - A: mean -0.056 ms (-2.9%), median -0.055
+      portrait (pad columns)    22 images:  yolo26n_q8gptq_r15c.dll+select   2.040 ms  yolo26n_q8gptq_r18sc.dll+select 
+  1.980 ms  | B - A: mean -0.059 ms (-2.9%), median -0.058
+>   [all rounds: per image the minimum over its passes, then the mean over the images]
+      all                      100 images:  yolo26n_q8gptq_r15c.dll+select   1.974 ms  yolo26n_q8gptq_r18sc.dll+select 
+  1.915 ms  | B - A: mean -0.059 ms (-3.0%), median -0.057
+      landscape (pad rows)      75 images:  yolo26n_q8gptq_r15c.dll+select   1.948 ms  yolo26n_q8gptq_r18sc.dll+select 
+  1.891 ms  | B - A: mean -0.057 ms (-2.9%), median -0.055
+      portrait (pad columns)    22 images:  yolo26n_q8gptq_r15c.dll+select   2.037 ms  yolo26n_q8gptq_r18sc.dll+select 
+  1.973 ms  | B - A: mean -0.064 ms (-3.2%), median -0.060
+      square (no padding)        3 images:  yolo26n_q8gptq_r15c.dll+select   2.166 ms  yolo26n_q8gptq_r18sc.dll+select 
+  2.109 ms  | B - A: mean -0.057 ms (-2.6%), median -0.042
+> 16 threads, 100 images x 7 passes, chunks of 10: 56/70 rounds quiet (foreign load < 2.5 cores in every block; per 
+block median 0.00, max 12.13); waited 30 s of 35 s
+    [quiet rounds: per image the minimum over its passes, then the mean over the images]
+      all                      100 images:  yolo26n_q8gptq_r15c.dll+select   1.695 ms  yolo26n_q8gptq_r18sc.dll+select 
+  1.651 ms  | B - A: mean -0.044 ms (-2.6%), median -0.041
+      landscape (pad rows)      75 images:  yolo26n_q8gptq_r15c.dll+select   1.674 ms  yolo26n_q8gptq_r18sc.dll+select 
+  1.629 ms  | B - A: mean -0.045 ms (-2.7%), median -0.040
+      portrait (pad columns)    22 images:  yolo26n_q8gptq_r15c.dll+select   1.749 ms  yolo26n_q8gptq_r18sc.dll+select 
+  1.705 ms  | B - A: mean -0.044 ms (-2.5%), median -0.053
+>   [all rounds: per image the minimum over its passes, then the mean over the images]
+      all                      100 images:  yolo26n_q8gptq_r15c.dll+select   1.691 ms  yolo26n_q8gptq_r18sc.dll+select 
+  1.648 ms  | B - A: mean -0.043 ms (-2.6%), median -0.041
+      landscape (pad rows)      75 images:  yolo26n_q8gptq_r15c.dll+select   1.671 ms  yolo26n_q8gptq_r18sc.dll+select 
+  1.625 ms  | B - A: mean -0.046 ms (-2.7%), median -0.040
+      portrait (pad columns)    22 images:  yolo26n_q8gptq_r15c.dll+select   1.743 ms  yolo26n_q8gptq_r18sc.dll+select 
+  1.703 ms  | B - A: mean -0.040 ms (-2.3%), median -0.045
+      square (no padding)        3 images:  yolo26n_q8gptq_r15c.dll+select   1.806 ms  yolo26n_q8gptq_r18sc.dll+select 
+  1.806 ms  | B - A: mean +0.000 ms (+0.0%), median -0.046

@@ -1,0 +1,128 @@
+{
+ "yolov5nu": {
+  "convs": 76,
+  "int8_convs": 75,
+  "fp32_convs": 1,
+  "int8_conv_nodes_after_split": 75,
+  "matmuls": 0
+ },
+ "yolov8n": {
+  "convs": 64,
+  "int8_convs": 63,
+  "fp32_convs": 1,
+  "int8_conv_nodes_after_split": 65,
+  "matmuls": 0
+ },
+ "yolov9t": {
+  "convs": 186,
+  "int8_convs": 185,
+  "fp32_convs": 1,
+  "int8_conv_nodes_after_split": 187,
+  "matmuls": 0
+ },
+ "yolov10n": {
+  "convs": 83,
+  "int8_convs": 69,
+  "fp32_convs": 14,
+  "int8_conv_nodes_after_split": 71,
+  "matmuls": 2
+ },
+ "yolo11n": {
+  "convs": 88,
+  "int8_convs": 80,
+  "fp32_convs": 8,
+  "int8_conv_nodes_after_split": 82,
+  "matmuls": 2
+ },
+ "yolo12n": {
+  "convs": 120,
+  "int8_convs": 105,
+  "fp32_convs": 15,
+  "int8_conv_nodes_after_split": 107,
+  "matmuls": 16
+ },
+ "yolov5su": {
+  "convs": 76,
+  "int8_convs": 75,
+  "fp32_convs": 1,
+  "int8_conv_nodes_after_split": 75,
+  "matmuls": 0
+ },
+ "yolov8s": {
+  "convs": 64,
+  "int8_convs": 63,
+  "fp32_convs": 1,
+  "int8_conv_nodes_after_split": 65,
+  "matmuls": 0
+ },
+ "yolov9s": {
+  "convs": 186,
+  "int8_convs": 185,
+  "fp32_convs": 1,
+  "int8_conv_nodes_after_split": 187,
+  "matmuls": 0
+ },
+ "yolov10s": {
+  "convs": 86,
+  "int8_convs": 69,
+  "fp32_convs": 17,
+  "int8_conv_nodes_after_split": 71,
+  "matmuls": 2
+ },
+ "yolo11s": {
+  "convs": 88,
+  "int8_convs": 80,
+  "fp32_convs": 8,
+  "int8_conv_nodes_after_split": 82,
+  "matmuls": 2
+ },
+ "yolo12s": {
+  "convs": 120,
+  "int8_convs": 105,
+  "fp32_convs": 15,
+  "int8_conv_nodes_after_split": 111,
+  "matmuls": 16
+ },
+ "resnet18": {
+  "convs": 21,
+  "int8_convs": 20,
+  "fp32_convs": 1,
+  "int8_conv_nodes_after_split": 20,
+  "matmuls": 0
+ },
+ "resnet50": {
+  "convs": 54,
+  "int8_convs": 53,
+  "fp32_convs": 1,
+  "int8_conv_nodes_after_split": 72,
+  "matmuls": 0
+ },
+ "mobilenet_v2": {
+  "convs": 53,
+  "int8_convs": 35,
+  "fp32_convs": 18,
+  "int8_conv_nodes_after_split": 43,
+  "matmuls": 0
+ },
+ "mobilenet_v3_large": {
+  "convs": 64,
+  "int8_convs": 48,
+  "fp32_convs": 16,
+  "int8_conv_nodes_after_split": 59,
+  "matmuls": 0
+ },
+ "efficientnet_b0": {
+  "convs": 82,
+  "int8_convs": 65,
+  "fp32_convs": 17,
+  "int8_conv_nodes_after_split": 89,
+  "matmuls": 0
+ },
+ "convnext_tiny": {
+  "convs": 59,
+  "int8_convs": 40,
+  "fp32_convs": 19,
+  "int8_conv_nodes_after_split": 80,
+  "matmuls": 0
+ }
+}

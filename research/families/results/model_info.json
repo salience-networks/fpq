@@ -1,0 +1,110 @@
+{
+ "yolov5nu": {
+  "params_m": 2.65,
+  "gflops": 7.7,
+  "gmacs": 3.86,
+  "source": "fused model: parameter count, ultralytics get_flops at 640 (GMACs = GFLOPs / 2)"
+ },
+ "yolov8n": {
+  "params_m": 3.15,
+  "gflops": 8.7,
+  "gmacs": 4.37,
+  "source": "fused model: parameter count, ultralytics get_flops at 640 (GMACs = GFLOPs / 2)"
+ },
+ "yolov9t": {
+  "params_m": 2.09,
+  "gflops": 8.2,
+  "gmacs": 4.11,
+  "source": "fused model: parameter count, ultralytics get_flops at 640 (GMACs = GFLOPs / 2)"
+ },
+ "yolov10n": {
+  "params_m": 2.3,
+  "gflops": 6.8,
+  "gmacs": 3.38,
+  "source": "fused model: parameter count, ultralytics get_flops at 640 (GMACs = GFLOPs / 2)"
+ },
+ "yolo11n": {
+  "params_m": 2.62,
+  "gflops": 6.5,
+  "gmacs": 3.27,
+  "source": "fused model: parameter count, ultralytics get_flops at 640 (GMACs = GFLOPs / 2)"
+ },
+ "yolo12n": {
+  "params_m": 2.59,
+  "gflops": 7.5,
+  "gmacs": 3.74,
+  "source": "fused model: parameter count, ultralytics get_flops at 640 (GMACs = GFLOPs / 2)"
+ },
+ "yolov5su": {
+  "params_m": 9.14,
+  "gflops": 24.0,
+  "gmacs": 12.0,
+  "source": "fused model: parameter count, ultralytics get_flops at 640 (GMACs = GFLOPs / 2)"
+ },
+ "yolov8s": {
+  "params_m": 11.16,
+  "gflops": 28.6,
+  "gmacs": 14.3,
+  "source": "fused model: parameter count, ultralytics get_flops at 640 (GMACs = GFLOPs / 2)"
+ },
+ "yolov9s": {
+  "params_m": 7.2,
+  "gflops": 26.9,
+  "gmacs": 13.45,
+  "source": "fused model: parameter count, ultralytics get_flops at 640 (GMACs = GFLOPs / 2)"
+ },
+ "yolov10s": {
+  "params_m": 7.25,
+  "gflops": 21.7,
+  "gmacs": 10.85,
+  "source": "fused model: parameter count, ultralytics get_flops at 640 (GMACs = GFLOPs / 2)"
+ },
+ "yolo11s": {
+  "params_m": 9.44,
+  "gflops": 21.6,
+  "gmacs": 10.79,
+  "source": "fused model: parameter count, ultralytics get_flops at 640 (GMACs = GFLOPs / 2)"
+ },
+ "yolo12s": {
+  "params_m": 9.26,
+  "gflops": 23.3,
+  "gmacs": 11.67,
+  "source": "fused model: parameter count, ultralytics get_flops at 640 (GMACs = GFLOPs / 2)"
+ },
+ "resnet18": {
+  "params_m": 11.69,
+  "gmacs": 1.81,
+  "weights": "IMAGENET1K_V1",
+  "source": "torchvision weights meta at 224 (_ops = GMACs)"
+ },
+ "resnet50": {
+  "params_m": 25.56,
+  "gmacs": 4.09,
+  "weights": "IMAGENET1K_V2",
+  "source": "torchvision weights meta at 224 (_ops = GMACs)"
+ },
+ "mobilenet_v2": {
+  "params_m": 3.5,
+  "gmacs": 0.3,
+  "weights": "IMAGENET1K_V2",
+  "source": "torchvision weights meta at 224 (_ops = GMACs)"
+ },
+ "mobilenet_v3_large": {
+  "params_m": 5.48,
+  "gmacs": 0.22,
+  "weights": "IMAGENET1K_V2",
+  "source": "torchvision weights meta at 224 (_ops = GMACs)"
+ },
+ "efficientnet_b0": {
+  "params_m": 5.29,
+  "gmacs": 0.39,
+  "weights": "IMAGENET1K_V1",
+  "source": "torchvision weights meta at 224 (_ops = GMACs)"
+ },
+ "convnext_tiny": {
+  "params_m": 28.59,
+  "gmacs": 4.46,
+  "weights": "IMAGENET1K_V1",
+  "source": "torchvision weights meta at 224 (_ops = GMACs)"
+ }
+}

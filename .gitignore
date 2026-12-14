@@ -1,0 +1,26 @@
+# Inputs and outputs that are not part of the repository (docs/GUIDE.md)
+/models/
+/datasets/
+/artifacts/
+/toolchain/
+/research/results/runs/
+/research/results/band_inputs*.npz
+/research/results/task_val_claims/
+
+# Lean build output (Mathlib comes from `lake exe cache get`)
+/proofs/.lake/
+
+# Python
+__pycache__/
+*.pyc
+
+# Native build products (kernel tests and benchmarks compile next to where they are run)
+*.dll
+*.exe
+*.lib
+*.pdb
+*.obj
+*.o
+*.so
+*.exp
+*.ilk

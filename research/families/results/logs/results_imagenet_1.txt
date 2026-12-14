@@ -1,0 +1,96 @@
+resnet18 ort: rc=0 106s {"stem": "resnet18", "engine": "ort", "tag": "resnet18_ort", "n": 10000, "top1": 57.28, "top5": 79.89, "threads": 6, "infer_s": 58.0, "wall_s": 103.7, "dataset": "ImageNetV2 MatchedFrequency (datasets/imagenetv2-mf/val)", "onnxruntime": "1.32.0", "onnx": "artifacts\\tasks\\onnx\\resnet18.onnx", "date": "2026-12-13T18:18:24"}
+resnet18 f32: rc=0 90s {"stem": "resnet18", "engine": "native", "tag": "resnet18_native_resnet18_f32", "n": 10000, "top1": 57.28, "top5": 79.89, "threads": 6, "infer_s": 53.0, "wall_s": 87.5, "dataset": "ImageNetV2 MatchedFrequency (datasets/imagenetv2-mf/val)", "lib": "artifacts/families/resnet18_f32/resnet18_f32.dll", "date": "2026-12-13T18:19:54"}
+resnet18 q8: rc=1 2s 
+on.tv_preprocess(a.stem, f)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "research\families\common.py", line 122, in tv_preprocess
+    import torchvision.transforms.functional as TF
+  File "toolchain\py\Lib\site-packages\torchvision\__init__.py", line 8, in <module>
+    from torchvision import (
+  File "toolchain\py\Lib\site-packages\torchvision\models\__init__.py", line 2, in <module>
+    from .convnext import *
+  File "toolchain\py\Lib\site-packages\torchvision\models\convnext.py", line 9, in <module>
+    from ..ops.misc import Conv2dNormActivation, Permute
+  File "toolchain\py\Lib\site-packages\torchvision\ops\__init__.py", line 23, in <module>
+    from .poolers import MultiScaleRoIAlign
+  File "toolchain\py\Lib\site-packages\torchvision\ops\poolers.py", line 10, in <module>
+    from .roi_align import roi_align
+  File "toolchain\py\Lib\site-packages\torchvision\ops\roi_align.py", line 7, in <module>
+    from torch._dynamo.utils import is_compile_supported
+  File "toolchain\py\Lib\site-packages\torch\_dynamo\__init__.py", line 13, in <module>
+    from . import (
+  File "toolchain\py\Lib\site-packages\torch\_dynamo\aot_compile.py", line 22, in <module>
+    from torch._dynamo.convert_frame import GraphRuntimeEnv
+  File "toolchain\py\Lib\site-packages\torch\_dynamo\convert_frame.py", line 28, in <module>
+    import cProfile
+  File "<home>\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\cProfile.py", line 24, in <module>
+    run.__doc__ = _pyprofile.run.__doc__
+                  ^^^^^^^^^^^^^^
+AttributeError: module 'profile' has no attribute 'run'
+
+resnet50 ort: rc=1 3s 
+on.tv_preprocess(a.stem, f)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "research\families\common.py", line 122, in tv_preprocess
+    import torchvision.transforms.functional as TF
+  File "toolchain\py\Lib\site-packages\torchvision\__init__.py", line 8, in <module>
+    from torchvision import (
+  File "toolchain\py\Lib\site-packages\torchvision\models\__init__.py", line 2, in <module>
+    from .convnext import *
+  File "toolchain\py\Lib\site-packages\torchvision\models\convnext.py", line 9, in <module>
+    from ..ops.misc import Conv2dNormActivation, Permute
+  File "toolchain\py\Lib\site-packages\torchvision\ops\__init__.py", line 23, in <module>
+    from .poolers import MultiScaleRoIAlign
+  File "toolchain\py\Lib\site-packages\torchvision\ops\poolers.py", line 10, in <module>
+    from .roi_align import roi_align
+  File "toolchain\py\Lib\site-packages\torchvision\ops\roi_align.py", line 7, in <module>
+    from torch._dynamo.utils import is_compile_supported
+  File "toolchain\py\Lib\site-packages\torch\_dynamo\__init__.py", line 13, in <module>
+    from . import (
+  File "toolchain\py\Lib\site-packages\torch\_dynamo\aot_compile.py", line 22, in <module>
+    from torch._dynamo.convert_frame import GraphRuntimeEnv
+  File "toolchain\py\Lib\site-packages\torch\_dynamo\convert_frame.py", line 28, in <module>
+    import cProfile
+  File "<home>\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\cProfile.py", line 24, in <module>
+    run.__doc__ = _pyprofile.run.__doc__
+                  ^^^^^^^^^^^^^^
+AttributeError: module 'profile' has no attribute 'run'
+
+resnet50 f32: rc=1 3s 
+on.tv_preprocess(a.stem, f)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "research\families\common.py", line 122, in tv_preprocess
+    import torchvision.transforms.functional as TF
+  File "toolchain\py\Lib\site-packages\torchvision\__init__.py", line 8, in <module>
+    from torchvision import (
+  File "toolchain\py\Lib\site-packages\torchvision\models\__init__.py", line 2, in <module>
+    from .convnext import *
+  File "toolchain\py\Lib\site-packages\torchvision\models\convnext.py", line 9, in <module>
+    from ..ops.misc import Conv2dNormActivation, Permute
+  File "toolchain\py\Lib\site-packages\torchvision\ops\__init__.py", line 23, in <module>
+    from .poolers import MultiScaleRoIAlign
+  File "toolchain\py\Lib\site-packages\torchvision\ops\poolers.py", line 10, in <module>
+    from .roi_align import roi_align
+  File "toolchain\py\Lib\site-packages\torchvision\ops\roi_align.py", line 7, in <module>
+    from torch._dynamo.utils import is_compile_supported
+  File "toolchain\py\Lib\site-packages\torch\_dynamo\__init__.py", line 13, in <module>
+    from . import (
+  File "toolchain\py\Lib\site-packages\torch\_dynamo\aot_compile.py", line 22, in <module>
+    from torch._dynamo.convert_frame import GraphRuntimeEnv
+  File "toolchain\py\Lib\site-packages\torch\_dynamo\convert_frame.py", line 28, in <module>
+    import cProfile
+  File "<home>\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\cProfile.py", line 24, in <module>
+    run.__doc__ = _pyprofile.run.__doc__
+                  ^^^^^^^^^^^^^^
+AttributeError: module 'profile' has no attribute 'run'
+
+resnet50 q8: rc=0 166s {"stem": "resnet50", "engine": "native", "tag": "resnet50_native_resnet50_q8", "n": 10000, "top1": 69.06, "top5": 88.21, "threads": 6, "infer_s": 102.7, "wall_s": 163.2, "dataset": "ImageNetV2 MatchedFrequency (datasets/imagenetv2-mf/val)", "lib": "artifacts/families/resnet50_q8/resnet50_q8.dll", "date": "2026-12-13T18:22:47"}
+mobilenet_v2 ort: rc=0 497s {"stem": "mobilenet_v2", "engine": "ort", "tag": "mobilenet_v2_ort", "n": 10000, "top1": 59.67, "top5": 81.96, "threads": 6, "infer_s": 39.4, "wall_s": 494.0, "dataset": "ImageNetV2 MatchedFrequency (datasets/imagenetv2-mf/val)", "onnxruntime": "1.32.0", "onnx": "artifacts\\tasks\\onnx\\mobilenet_v2.onnx", "date": "2026-12-13T18:31:04"}
+mobilenet_v2 f32: rc=0 752s {"stem": "mobilenet_v2", "engine": "native", "tag": "mobilenet_v2_native_mobilenet_v2_f32", "n": 10000, "top1": 59.67, "top5": 81.96, "threads": 6, "infer_s": 57.3, "wall_s": 746.1, "dataset": "ImageNetV2 MatchedFrequency (datasets/imagenetv2-mf/val)", "lib": "artifacts/families/mobilenet_v2_f32/mobilenet_v2_f32.dll", "date": "2026-12-13T18:43:35"}
+mobilenet_v2 q8: rc=0 390s {"stem": "mobilenet_v2", "engine": "native", "tag": "mobilenet_v2_native_mobilenet_v2_q8", "n": 10000, "top1": 59.55, "top5": 81.83, "threads": 6, "infer_s": 40.0, "wall_s": 381.2, "dataset": "ImageNetV2 MatchedFrequency (datasets/imagenetv2-mf/val)", "lib": "artifacts/families/mobilenet_v2_q8/mobilenet_v2_q8.dll", "date": "2026-12-13T18:50:06"}
+mobilenet_v3_large ort: rc=0 525s {"stem": "mobilenet_v3_large", "engine": "ort", "tag": "mobilenet_v3_large_ort", "n": 10000, "top1": 62.1, "top5": 84.23, "threads": 6, "infer_s": 66.5, "wall_s": 518.4, "dataset": "ImageNetV2 MatchedFrequency (datasets/imagenetv2-mf/val)", "onnxruntime": "1.32.0", "onnx": "artifacts\\tasks\\onnx\\mobilenet_v3_large.onnx", "date": "2026-12-13T18:58:51"}
+mobilenet_v3_large f32: rc=0 191s {"stem": "mobilenet_v3_large", "engine": "native", "tag": "mobilenet_v3_large_native_mobilenet_v3_large_f32", "n": 10000, "top1": 62.1, "top5": 84.23, "threads": 6, "infer_s": 52.8, "wall_s": 179.7, "dataset": "ImageNetV2 MatchedFrequency (datasets/imagenetv2-mf/val)", "lib": "artifacts/families/mobilenet_v3_large_f32/mobilenet_v3_large_f32.dll", "date": "2026-12-13T19:01:58"}
+mobilenet_v3_large q8: rc=0 187s {"stem": "mobilenet_v3_large", "engine": "native", "tag": "mobilenet_v3_large_native_mobilenet_v3_large_q8", "n": 10000, "top1": 61.9, "top5": 84.06, "threads": 6, "infer_s": 37.4, "wall_s": 181.8, "dataset": "ImageNetV2 MatchedFrequency (datasets/imagenetv2-mf/val)", "lib": "artifacts/families/mobilenet_v3_large_q8/mobilenet_v3_large_q8.dll", "date": "2026-12-13T19:05:08"}
+efficientnet_b0 ort: rc=0 422s {"stem": "efficientnet_b0", "engine": "ort", "tag": "efficientnet_b0_ort", "n": 10000, "top1": 66.05, "top5": 86.08, "threads": 6, "infer_s": 177.8, "wall_s": 415.2, "dataset": "ImageNetV2 MatchedFrequency (datasets/imagenetv2-mf/val)", "onnxruntime": "1.32.0", "onnx": "artifacts\\tasks\\onnx\\efficientnet_b0.onnx", "date": "2026-12-13T19:12:10"}
+efficientnet_b0 f32: rc=0 228s {"stem": "efficientnet_b0", "engine": "native", "tag": "efficientnet_b0_native_efficientnet_b0_f32", "n": 10000, "top1": 66.05, "top5": 86.08, "threads": 6, "infer_s": 106.8, "wall_s": 223.3, "dataset": "ImageNetV2 MatchedFrequency (datasets/imagenetv2-mf/val)", "lib": "artifacts/families/efficientnet_b0_f32/efficientnet_b0_f32.dll", "date": "2026-12-13T19:15:58"}
+efficientnet_b0 q8: rc=0 216s {"stem": "efficientnet_b0", "engine": "native", "tag": "efficientnet_b0_native_efficientnet_b0_q8", "n": 10000, "top1": 65.93, "top5": 86.12, "threads": 6, "infer_s": 60.8, "wall_s": 211.7, "dataset": "ImageNetV2 MatchedFrequency (datasets/imagenetv2-mf/val)", "lib": "artifacts/families/efficientnet_b0_q8/efficientnet_b0_q8.dll", "date": "2026-12-13T19:19:34"}

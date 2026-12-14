@@ -1,0 +1,34 @@
+model,tag,description,paper_item,map50_95,map50,sha256,bytes
+yolo26n,e2e_fp32_torch,"fp32 reference, PyTorch","Tables: accuracy, PyTorch latency",0.40277936950651216,0.5581632452278618,f5081b28df8106f519ca887db993a3d83cad58e28b6131a678b2f05a5414bdb6,98471517
+yolo26n,e2e_native_fp32,"our AOT compiler, fp32",Table: speed progression,0.40277962822182145,0.5581628819584752,f34b3a8e185c802df34c2274018d0a6367b2fcba9ce12234506067b9d24f90c9,98471381
+yolo26n,e2e_native_q8gptq_v3_silu4,"int8, dynamic grid per consumer",Table: speed progression; Alternatives,0.4022721438146612,0.5579218572887316,07042c3948fdc060769990d44c44be3aac9e265658ba9cc4a4f1d8b9398e6bc8,99017874
+yolo26n,e2e_native_q8gptq_v5_once_floor028,FPQ: floor-pinned grids written once by the producer,Table: speed progression,0.4021185128817055,0.5578610915881301,85705d43a95e5f8712a4412034bc29cdfaea6b9ad8b27f5602f79dea2d3a26b4,99134237
+yolo26n,e2e_native_q8gptq_v6_once_taps,FPQ per-tap variant,Section: consumers (per-tap variant),0.40196618750176055,0.5580314039538654,ddbf7f851bc1129ec445f08524a44c06aade6272389f4e36b4f5e556d30d2b5b,99113282
+yolo26n,e2e_native_q8gptq_v11_final,FPQ round 3-4 build,"Tables: speed progression, toolchains",0.4020661212498804,0.557693152409065,228b9c3888f35c02a009f43e91d68658ec60fabf01f00c3f215f7a15286dc1d4,99169662
+yolo26n,n_r12u_spec,FPQ round 12 build,Table: speed progression,0.401906791504987,0.5576419745262862,68cac310dac4aea42db75dc0ecd3ec980e57598e039b52d1b74013e4c81d99dd,99223377
+yolo26n,r13rfw,+ receptive-field row windows,"Tables: speed progression, accelerations",0.40177549898167825,0.5580186289373684,e751b51e756bb7e24ac96b5c5404b8fe1405955f8266e6defd966c19e541aa62,99261747
+yolo26n,r13b,+ letterbox band reuse,"Tables: speed progression, accelerations",0.40177549898167825,0.5580186289373684,e751b51e756bb7e24ac96b5c5404b8fe1405955f8266e6defd966c19e541aa62,99261747
+yolo26n,r15twin,+ transposed twin for portrait images,"Tables: accuracy, speed progression",0.40176141924939673,0.5579224847580557,5fd4bad67c239731ae86f39702259388072ac750712fdf9ada3a11d7c769c82e,99274965
+yolo26n,r18sparse,+ sparse box head (final build),"Tables: accuracy, PyTorch latency, progression",0.40176141924939673,0.5579224847580557,5fd4bad67c239731ae86f39702259388072ac750712fdf9ada3a11d7c769c82e,99274965
+yolo26n,e2e_openvino_nncf_int8,OpenVINO 2026.5.1 + NNCF 3.5 int8,"Tables: accuracy, toolchains",0.39325554928826933,0.5519740377191644,dae8a626d6bb34a1d84818d19f45197d08b282e03ad59519bf015f6ac072ddef,99488343
+yolo26n,e2e_ort_qdq_int8,ONNX Runtime 1.32 static int8 (QDQ),"Tables: accuracy, toolchains",0.3733475576823635,0.529585909781615,a89429066253a055404924afb5641e660dece308c05f50b0b829bdab2fcdf48e,96040847
+yolo26n,abl_wq,emulation: GPTQ int8 weights only,Table: where the accuracy goes,0.4019755696061394,0.5580723863251558,cd9649f597f6eee803a00e506f84bbc41bc45289af1607c31a7565a6f8a03451,99046464
+yolo26n,abl_aq,emulation: per-pixel activation grids only,Table: where the accuracy goes,0.4025016817276094,0.5584586730892942,24dc6fc09226977ef1a046a3234c2ee01c5de83f593d3fe422ba5c37c2ae415c,98565518
+yolo26n,abl_wrtn,emulation: round-to-nearest int8 weights only,Table: where the accuracy goes,0.3985465107149103,0.5563615111218249,2c8e1ff67b4d589adb6b4f7d46f2373316ada6f0546f9b0e267d0723b0966627,99204372
+yolo26n,abl_wa_c12,emulation: GPTQ weights and activation grids,Table: where the accuracy goes,0.4015057915051223,0.5580374476288077,f26165cb73b4faccf38aa808961f71d9ea98871bbee8c1ca0bd1c8dd40f9a078,99118731
+yolo26n,abl_wq_bb,"emulation: GPTQ weights, backbone only",Where the accuracy goes (by region),0.40289125630873407,0.5582481967956874,e8c208887dab998f5557c04ea1b6aa1b72014ac520c472ed346d7414524ca45d,98716423
+yolo26n,abl_wq_neck,"emulation: GPTQ weights, neck only",Where the accuracy goes (by region),0.40272289093884156,0.5581600256300249,461d8c56eecf3f735e428c6e38ee56c3c56013538e14fb994f8077fdb29bbd0d,98633324
+yolo26n,abl_wq_head,"emulation: GPTQ weights, head only",Where the accuracy goes (by region),0.40239611399094977,0.5579665743906892,40825931e3c13ec67fd24058a0928b95ce393d2457e0611a8819ba154baeee29,98646485
+yolo26n,abl_wq_g32,"emulation: GPTQ weights, calibration slice 2",Where the accuracy goes (calibration sd),0.4017530044329942,0.5581027959465906,6ac1618badf5fea6ce1401f1ec2797b8c5470ce5435cbacef99aff5a437a0e5c,98835280
+yolo26n,abl_wq_g64,"emulation: GPTQ weights, calibration slice 3",Where the accuracy goes (calibration sd),0.4024010488161684,0.5579189805410477,6b7cb1acd2d09df4bd464dbd570da273d800583a3cc945d84ecb4076a7e25e5a,98550092
+yolo26n,abl_wq_g96,"emulation: GPTQ weights, calibration slice 4",Where the accuracy goes (calibration sd),0.4021924119991174,0.5576921186296899,3e2c1e6de6db7795055a623a49dccce499a7eccb5004cc74c5e0e046cba33fe6,98990883
+yolo26s,s_e2e_fp32_torch,"fp32 reference, PyTorch","Tables: accuracy, YOLO26s/m",0.47729635160013417,0.6431581182833681,148a65319cc999355edfe05bd494db9ce3f98dd23a39cfd61e85f114fb927dea,84986733
+yolo26s,s_openvino_nncf_int8,OpenVINO 2026.5.1 + NNCF 3.5 int8,"Tables: accuracy, YOLO26s/m",0.4636446498882911,0.6298230269486437,26e9a3dae8f3dcc8521bf85ed050e64f834b04920577456f2d9fff2b78f07423,91512901
+yolo26s,s_fpq_int8_r5,FPQ round 5 build,Table: YOLO26s/m,0.4766886920129133,0.6433820331038671,8e4c3ac6a8ab58593980e22893f0cfab3545dcf836ab85de62da3915890d26e3,84431965
+yolo26s,s_r18sparse,FPQ final build (twin + sparse head),"Tables: accuracy, YOLO26s/m",0.4764803745952533,0.6430196233326338,2b9f4ff5e18536e7191aecb529bf812f6a55cd223279279e22bfd3ae87b91223,84529288
+yolo26s,s_r7c_attn,FPQ round 7 build (certified SiLU),Negative results: clamp-free SiLU,0.47689933009935187,0.6433163910942343,031c0330a2f28cb150aed2753b2674186a06348fe47f5b08b0d6504068c1baac,84518434
+yolo26s,s_r11d_gce2_attn1,FPQ round 11 build with the clamp-free SiLU,Negative results: clamp-free SiLU,0.4761357608345107,0.6426798785984686,77a0bbaaa66c4701ac199bd2293c2ecae14ff7c51154edea61168f551b850f45,84547742
+yolo26m,m_e2e_fp32_torch,"fp32 reference, PyTorch","Tables: accuracy, YOLO26s/m",0.5250600293590424,0.696945955878823,dd15bf62e4a55f5166af73410aa79126ffa2daabd0c901ccd41c935a6d6ec3cc,74290180
+yolo26m,m_openvino_nncf_int8,OpenVINO 2026.5.1 + NNCF 3.5 int8,"Tables: accuracy, YOLO26s/m",0.5121598061696374,0.6828681818859554,5edfc41bbc15c567fa268fa03ea1521a4a8e8604bd9b3c64c092eedc8cd0ef21,79961797
+yolo26m,m_fpq_int8_r5,FPQ round 5 build,Table: YOLO26s/m,0.5246038855166232,0.6968708516206533,1df1a3b6d98293963d184b9e68ab3a97ce6e8cc715937c4d6b224a3924c07476,74223078
+yolo26m,m_r18sparse,"FPQ final build (Winograd, twin, sparse head)","Tables: accuracy, YOLO26s/m",0.5243654419892879,0.6965327314931311,a7601087cee79e492ad8e170885de26ef6cae27252508399c288a5eb8234bdc4,74298095

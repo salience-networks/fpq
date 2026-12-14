@@ -1,0 +1,13 @@
+{"weights": "yolo26n.pt", "variant": "abl_wq", "engine": "torch", "lib": null, "images": 5000, "rect": 0, "map50_95": 0.4019755696061394, "map50": 0.5580723863251558, "seconds": 139.0}
+{"weights": "yolo26n.pt", "variant": "abl_aq", "engine": "torch", "lib": null, "images": 5000, "rect": 0, "map50_95": 0.4025016817276094, "map50": 0.5584586730892942, "seconds": 189.3}
+{"weights": "yolo26n.pt", "variant": "abl_wrtn", "engine": "torch", "lib": null, "images": 5000, "rect": 0, "map50_95": 0.3985465107149103, "map50": 0.5563615111218249, "seconds": 149.8}
+{"weights": "yolo26n.pt", "variant": "abl_wq_keepbox", "engine": "torch", "lib": null, "images": 5000, "rect": 0, "map50_95": 0.40220345409251407, "map50": 0.5580678381398652, "seconds": 160.4}
+{"weights": "yolo26n.pt", "variant": "abl_wq_bb", "engine": "torch", "lib": null, "images": 5000, "rect": 0, "map50_95": 0.40289125630873407, "map50": 0.5582481967956874, "seconds": 157.7}
+{"weights": "yolo26n.pt", "variant": "abl_wq_neck", "engine": "torch", "lib": null, "images": 5000, "rect": 0, "map50_95": 0.40272289093884156, "map50": 0.5581600256300249, "seconds": 134.9}
+{"weights": "yolo26n.pt", "variant": "abl_wq_head", "engine": "torch", "lib": null, "images": 5000, "rect": 0, "map50_95": 0.40239611399094977, "map50": 0.5579665743906892, "seconds": 155.2}
+{"weights": "yolo26n.pt", "variant": "abl_wq_cls", "engine": "torch", "lib": null, "images": 5000, "rect": 0, "map50_95": 0.40273537229667045, "map50": 0.5580066759352443, "seconds": 155.9}
+{"weights": "yolo26n.pt", "variant": "abl_wa_c12", "engine": "torch", "lib": null, "images": 5000, "rect": 0, "map50_95": 0.4015057915051223, "map50": 0.5580374476288077, "seconds": 203.0}
+{"weights": "yolo26n.pt", "variant": "abl_wa_asymA", "engine": "torch", "lib": null, "images": 5000, "rect": 0, "map50_95": 0.40160157619053705, "map50": 0.5577670392774104, "seconds": 207.4}
+{"weights": "yolo26n.pt", "variant": "abl_wq_g32", "engine": "torch", "lib": null, "images": 5000, "rect": 0, "map50_95": 0.4017530044329942, "map50": 0.5581027959465906, "seconds": 165.9}
+{"weights": "yolo26n.pt", "variant": "abl_wq_g64", "engine": "torch", "lib": null, "images": 5000, "rect": 0, "map50_95": 0.4024010488161684, "map50": 0.5579189805410477, "seconds": 167.4}
+{"weights": "yolo26n.pt", "variant": "abl_wq_g96", "engine": "torch", "lib": null, "images": 5000, "rect": 0, "map50_95": 0.4021924119991174, "map50": 0.5576921186296899, "seconds": 171.6}

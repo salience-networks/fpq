@@ -1,0 +1,12 @@
+# NYU Depth V2, Eigen test split (654 images), built by research/eval/data/prepare_nyu_depth.py
+# Source: Ultralytics nyu-depth-png.zip (val part only). Depth PNGs are uint16 millimetres.
+# Same keys as Ultralytics' nyu-depth.yaml; no max_depth, so DepthMetrics scores gt in (0.001, 100) m
+# with per-image median scale alignment (docs single-scale protocol).
+path: datasets/nyu-depth-png
+train: images/val  # placeholder: validation-only dataset, Ultralytics requires a train key
+val: images/val
+nc: 1
+names:
+  0: depth
+channels: 3
+depth_scale: 1000

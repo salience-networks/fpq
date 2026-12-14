@@ -1,0 +1,15 @@
+{"variant": "fp32", "images": 48, "dlogit": 0.0, "dbox_px": 0.0}
+{"variant": "a8pixel_only", "images": 48, "dlogit": 0.05498467969582989, "dbox_px": 0.22846422235807934}
+{"variant": "a8tile_only", "images": 48, "dlogit": 0.048368771947838986, "dbox_px": 0.22648505695480103}
+{"variant": "a8row_only", "images": 48, "dlogit": 0.05743553717336306, "dbox_px": 0.2519303772448261}
+{"variant": "a8mixt3_only", "images": 48, "dlogit": 0.10263878412297169, "dbox_px": 0.40352792426127065}
+{"variant": "a8tensor_only", "images": 48, "dlogit": 0.2880804860944794, "dbox_px": 0.7984509938382067}
+{"variant": "w8_only", "images": 48, "dlogit": 0.1752092327898608, "dbox_px": 0.7444839827030619}
+{"variant": "gptq8_only", "images": 48, "dlogit": 0.07226700883703417, "dbox_px": 0.31728533819518145}
+{"variant": "gptq8_a8tile", "images": 48, "dlogit": 0.0837897006848318, "dbox_px": 0.3922537565231323}
+{"variant": "w8_a8pixel", "images": 48, "dlogit": 0.18319130057504796, "dbox_px": 0.7664425230691944}
+{"variant": "w10_only", "images": 48, "dlogit": 0.04342367086134563, "dbox_px": 0.24361558210763468}
+{"variant": "a8chan_only", "images": 48, "dlogit": 0.21042857032125215, "dbox_px": 0.6059478792249232}
+{"variant": "a8chanq_only", "images": 48, "dlogit": 1.1515930137956154, "dbox_px": 4.243527483422359}
+{"variant": "w8_a8chan", "images": 48, "dlogit": 0.3591415260883409, "dbox_px": 1.6547213918543897}
+{"variant": "gptq8_a8chan", "images": 48, "dlogit": 0.2577113192876028, "dbox_px": 0.8095106096647394}

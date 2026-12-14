@@ -1,0 +1,530 @@
+\begin{thebibliography}{74}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{Ultralytics}(2026{\natexlab{a}})]{S-10}
+{Ultralytics}.
+\newblock Ultralytics {YOLO26}.
+\newblock \url{https://docs.ultralytics.com/models/yolo26/},
+  2026{\natexlab{a}}.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Jocher et~al.(2026)Jocher, Qiu, Liu, et~al.]{S-11}
+Glenn Jocher, Jing Qiu, Mengyu Liu, et~al.
+\newblock Ultralytics {YOLO26}: Unified real-time end-to-end vision models.
+\newblock arXiv:2606.03748, 2026.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Ansel et~al.(2024)Ansel, Yang, He, et~al.]{S-01}
+Jason Ansel, Edward Yang, Horace He, et~al.
+\newblock {PyTorch} 2: Faster machine learning through dynamic {Python}
+  bytecode transformation and graph compilation.
+\newblock In \emph{Proceedings of the 29th ACM International Conference on
+  Architectural Support for Programming Languages and Operating Systems (ASPLOS
+  '24)}, 2024.
+\newblock \doi{10.1145/3620665.3640366}.
+\newblock Accessed 2026-12-13.
+
+\bibitem[{PyTorch Contributors}(2026)]{S-02}
+{PyTorch Contributors}.
+\newblock torch.compile ({PyTorch} 2.15 documentation).
+\newblock
+  \url{https://docs.pytorch.org/docs/2.15/generated/torch.compile.html}, 2026.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Fang et~al.(2026)Fang, Xia, Gong, et~al.]{S-03}
+Leslie Fang, Weiwen Xia, Jiong Gong, et~al.
+\newblock {PyTorch} 2 export quantization with {X86} backend through
+  {Inductor}.
+\newblock torchao documentation,
+  \url{https://docs.pytorch.org/ao/main/pt2e_quantization/pt2e_quant_x86_inductor.html},
+  2026.
+\newblock Accessed 2026-12-13.
+
+\bibitem[{ONNX Runtime developers}(2026)]{S-04}
+{ONNX Runtime developers}.
+\newblock Quantize {ONNX} models.
+\newblock
+  \url{https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html},
+  2026.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Kozlov et~al.(2020)Kozlov, Lazarevich, Shamporov, et~al.]{S-05}
+Alexander Kozlov, Ivan Lazarevich, Vasily Shamporov, et~al.
+\newblock Neural network compression framework for fast model inference.
+\newblock arXiv:2002.08679, 2020.
+\newblock Accessed 2026-12-13.
+
+\bibitem[{OpenVINO Toolkit}(2026)]{S-06}
+{OpenVINO Toolkit}.
+\newblock Neural network compression framework ({NNCF}), repository {README}.
+\newblock \url{https://github.com/openvinotoolkit/nncf}, 2026.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Jacob et~al.(2017)Jacob, Kligys, Chen, et~al.]{S-08}
+Benoit Jacob, Skirmantas Kligys, Bo~Chen, et~al.
+\newblock Quantization and training of neural networks for efficient
+  integer-arithmetic-only inference.
+\newblock arXiv:1712.05877, 2017.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Nagel et~al.(2021)Nagel, Fournarakis, Amjad, et~al.]{S-09}
+Markus Nagel, Marios Fournarakis, Rana~Ali Amjad, et~al.
+\newblock A white paper on neural network quantization.
+\newblock arXiv:2106.08295, 2021.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Dai et~al.(2021)Dai, Venkatesan, Ren, et~al.]{S-18}
+Steve Dai, Rangharajan Venkatesan, Haoxing Ren, et~al.
+\newblock {VS-Quant}: Per-vector scaled quantization for accurate low-precision
+  neural network inference.
+\newblock In \emph{Proceedings of Machine Learning and Systems (MLSys)}, 2021.
+\newblock arXiv:2102.04503. Accessed 2026-12-13.
+
+\bibitem[Khailany et~al.(2024)Khailany, Dai, Venkatesan, et~al.]{S-19}
+Brucek~Kurdo Khailany, Steve~Haihang Dai, Rangharajan Venkatesan, et~al.
+\newblock Fine-grained per-vector scaling for neural network quantization.
+\newblock U.S. Patent 12,045,307 B2, assignee NVIDIA Corp., 2024.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Yao et~al.(2022)Yao, Aminabadi, Zhang, et~al.]{S-20}
+Zhewei Yao, Reza~Yazdani Aminabadi, Minjia Zhang, et~al.
+\newblock {ZeroQuant}: Efficient and affordable post-training quantization for
+  large-scale transformers.
+\newblock arXiv:2206.01861, 2022.
+\newblock Accessed 2026-12-13.
+
+\bibitem[George et~al.(2026)George, Cruden, Adkisson, et~al.]{S-45}
+Robert~Joseph George, Jennifer Cruden, Will Adkisson, et~al.
+\newblock {TorchLean}: Formalizing neural networks in {Lean}.
+\newblock arXiv:2602.22631, 2026.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Liu et~al.(2026)Liu, Wang, Liu, et~al.]{S-46}
+Tianle Liu, Zeyu Wang, Sihan Liu, et~al.
+\newblock {LePallas}: {Lean}-assisted formal verification of {TPU} {Pallas}
+  kernels.
+\newblock arXiv:2612.14168, 2026.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Browne et~al.(2026)Browne, Lee, and Salvi]{S-47}
+Archibald Browne, Eugene Lee, and Cristopher Salvi.
+\newblock Proving {LLM}-generated {GPU} kernels correct and safe:
+  Floating-point verification in {Lean} and {VerCors}.
+\newblock arXiv:2610.24548, 2026.
+\newblock Accessed 2026-12-13.
+
+\bibitem[{QuantCert contributors}(2026)]{S-48}
+{QuantCert contributors}.
+\newblock {QuantCert}: Formally verified quantization.
+\newblock GitHub repository, \url{https://github.com/jordanrule/QuantCert},
+  2026.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Bhalgat et~al.(2020)Bhalgat, Lee, Nagel, et~al.]{S-16}
+Yash Bhalgat, Jinwon Lee, Markus Nagel, et~al.
+\newblock {LSQ+}: Improving low-bit quantization through learnable offsets and
+  better initialization.
+\newblock In \emph{CVPR 2020 Joint Workshop on Efficient Deep Learning in
+  Computer Vision}, 2020.
+\newblock arXiv:2004.09576. Accessed 2026-12-13.
+
+\bibitem[Yvinec et~al.(2023)Yvinec, Dapogny, Cord, and Bailly]{S-17}
+Edouard Yvinec, Arnaud Dapogny, Matthieu Cord, and Kevin Bailly.
+\newblock {PowerQuant}: Automorphism search for non-uniform quantization.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2023.
+\newblock arXiv:2301.09858. Accessed 2026-12-13.
+
+\bibitem[Wang et~al.(2023)Wang, Sun, Shi, et~al.]{S-21}
+Mingze Wang, Huixin Sun, Jun Shi, et~al.
+\newblock {Q-YOLO}: Efficient inference for real-time object detection.
+\newblock arXiv:2307.04816, 2023.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Gasparakis and Karunaratne(2025)]{S-22}
+Harris Gasparakis and Dissanayaka Mudiyanselage Emil~Manupa Karunaratne.
+\newblock Dynamic quantization.
+\newblock WO 2025/250327 A1, applicant Advanced Micro Devices, Inc., 2025.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Facq et~al.(2026)Facq, Ben-Ali, and Sentieys]{S-23}
+Romain Facq, Sami Ben-Ali, and Olivier Sentieys.
+\newblock {MicroQonv}: Reshaping convolution tensors for efficient microscaling
+  in training and inference.
+\newblock arXiv:2609.28358, 2026.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Song et~al.(2018)Song, Liu, and Wang]{S-24}
+Zhourui Song, Zhenyu Liu, and Dongsheng Wang.
+\newblock Computation error analysis of block floating point arithmetic
+  oriented convolution neural network accelerator design.
+\newblock In \emph{AAAI Conference on Artificial Intelligence}, 2018.
+\newblock arXiv:1709.07776. Accessed 2026-12-13.
+
+\bibitem[Rouhani et~al.(2023{\natexlab{a}})Rouhani, Zhao, More, et~al.]{S-26}
+Bita~Darvish Rouhani, Ritchie Zhao, Ankit More, et~al.
+\newblock Microscaling data formats for deep learning.
+\newblock arXiv:2310.10537, 2023{\natexlab{a}}.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Wang et~al.(2025)Wang, Su, Hu, et~al.]{S-27}
+Fengjuan Wang, Zhiyi Su, Xingzhu Hu, et~al.
+\newblock {FP8-Flow-MoE}: A casting-free {FP8} recipe without double
+  quantization error.
+\newblock arXiv:2511.02302, 2025.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Le et~al.(2026)Le, Szczepanski, and Poreba]{S-28}
+Thanh~Cong Le, Michal Szczepanski, and Martyna Poreba.
+\newblock Enabling fully integer-only inference for lightweight detection
+  transformers.
+\newblock \emph{Journal of Systems Architecture}, 2026.
+\newblock \doi{10.1016/j.sysarc.2026.104092}.
+\newblock arXiv:2607.24981. Accessed 2026-12-13.
+
+\bibitem[Nakandala et~al.(2019)Nakandala, Kumar, and Papakonstantinou]{S-36}
+Supun Nakandala, Arun Kumar, and Yannis Papakonstantinou.
+\newblock Incremental and approximate inference for faster occlusion-based deep
+  {CNN} explanations.
+\newblock In \emph{Proceedings of the 2019 International Conference on
+  Management of Data (SIGMOD '19)}, pages 1589--1606, 2019.
+\newblock \doi{10.1145/3299869.3319874}.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Meier et~al.(2026)Meier, Michel, Dhaouadi, et~al.]{S-40}
+Johannes Meier, Jonathan Michel, Oussema Dhaouadi, et~al.
+\newblock {LeAD-M3D}: Leveraging asymmetric distillation for real-time
+  monocular {3D} detection.
+\newblock In \emph{European Conference on Computer Vision (ECCV)}, 2026.
+\newblock arXiv:2512.05663. Accessed 2026-12-13.
+
+\bibitem[{oneDNN developers}(2026)]{S-07}
+{oneDNN developers}.
+\newblock Nuances of int8 computations ({oneDNN} v3.16 developer guide).
+\newblock
+  \url{https://uxlfoundation.github.io/oneDNN/dev_guide_int8_computations.html},
+  2026.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Frantar et~al.(2023)Frantar, Ashkboos, Hoefler, and Alistarh]{S-14}
+Elias Frantar, Saleh Ashkboos, Torsten Hoefler, and Dan Alistarh.
+\newblock {GPTQ}: Accurate post-training quantization for generative
+  pre-trained transformers.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2023.
+\newblock arXiv:2210.17323. Accessed 2026-12-13.
+
+\bibitem[Lavin and Gray(2015)]{S-29}
+Andrew Lavin and Scott Gray.
+\newblock Fast algorithms for convolutional neural networks.
+\newblock arXiv:1509.09308, 2015.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Strassen(1969)]{S-35}
+Volker Strassen.
+\newblock {Gaussian} elimination is not optimal.
+\newblock \emph{Numerische Mathematik}, 13:\penalty0 354--356, 1969.
+\newblock \doi{10.1007/BF02165411}.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Lin et~al.(2014)Lin, Maire, Belongie, et~al.]{S-12}
+Tsung-Yi Lin, Michael Maire, Serge Belongie, et~al.
+\newblock Microsoft {COCO}: Common objects in context.
+\newblock arXiv:1405.0312, 2014.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Cordts et~al.(2016)Cordts, Omran, Ramos, et~al.]{S-63}
+Marius Cordts, Mohamed Omran, Sebastian Ramos, et~al.
+\newblock The {Cityscapes} dataset for semantic urban scene understanding.
+\newblock arXiv:1604.01685, 2016.
+\newblock Accessed 2026-12-13.
+
+\bibitem[{Ultralytics}(2026{\natexlab{b}})]{S-68}
+{Ultralytics}.
+\newblock Semantic segmentation with {Ultralytics} {YOLO}.
+\newblock \url{https://docs.ultralytics.com/tasks/semantic/},
+  2026{\natexlab{b}}.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Silberman et~al.(2012)Silberman, Kohli, Hoiem, and Fergus]{S-62}
+Nathan Silberman, Pushmeet Kohli, Derek Hoiem, and Rob Fergus.
+\newblock {NYU} depth dataset {V2}.
+\newblock \url{https://cs.nyu.edu/~fergus/datasets/nyu_depth_v2.html}, 2012.
+\newblock Dataset page; the authors ask users to cite Indoor Segmentation and
+  Support Inference from RGBD Images, ECCV 2012. Accessed 2026-12-13.
+
+\bibitem[{Ultralytics}(2026{\natexlab{c}})]{S-66}
+{Ultralytics}.
+\newblock Monocular depth estimation with {Ultralytics} {YOLO}.
+\newblock \url{https://docs.ultralytics.com/tasks/depth/}, 2026{\natexlab{c}}.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Recht et~al.(2019)Recht, Roelofs, Schmidt, et~al.]{S-65}
+Benjamin Recht, Rebecca Roelofs, Ludwig Schmidt, et~al.
+\newblock Do {ImageNet} classifiers generalize to {ImageNet}?
+\newblock arXiv:1902.10811, 2019.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Russakovsky et~al.(2014)Russakovsky, Deng, Su, et~al.]{S-64}
+Olga Russakovsky, Jia Deng, Hao Su, et~al.
+\newblock {ImageNet} large scale visual recognition challenge.
+\newblock arXiv:1409.0575, 2014.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Xia et~al.(2018)Xia, Bai, Ding, et~al.]{S-60}
+Gui-Song Xia, Xiang Bai, Jian Ding, et~al.
+\newblock {DOTA}: A large-scale dataset for object detection in aerial images.
+\newblock In \emph{IEEE Conference on Computer Vision and Pattern Recognition
+  (CVPR)}, 2018.
+\newblock arXiv:1711.10398. Accessed 2026-12-13.
+
+\bibitem[{Ultralytics}(2026{\natexlab{d}})]{S-67}
+{Ultralytics}.
+\newblock Oriented bounding box detection with {Ultralytics} {YOLO}.
+\newblock \url{https://docs.ultralytics.com/tasks/obb/}, 2026{\natexlab{d}}.
+\newblock Accessed 2026-12-13.
+
+\bibitem[{Ultralytics}(2026{\natexlab{e}})]{S-69}
+{Ultralytics}.
+\newblock {Ultralytics} {YOLOv5}.
+\newblock \url{https://docs.ultralytics.com/models/yolov5/},
+  2026{\natexlab{e}}.
+\newblock Accessed 2026-12-13.
+
+\bibitem[{Ultralytics}(2026{\natexlab{f}})]{S-70}
+{Ultralytics}.
+\newblock {YOLOv8} models, benchmarks and usage examples.
+\newblock \url{https://docs.ultralytics.com/models/yolov8/},
+  2026{\natexlab{f}}.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Wang et~al.(2024{\natexlab{a}})Wang, Yeh, and Liao]{S-71}
+Chien-Yao Wang, I-Hau Yeh, and Hong-Yuan~Mark Liao.
+\newblock {YOLOv9}: Learning what you want to learn using programmable gradient
+  information.
+\newblock arXiv:2402.13616, 2024{\natexlab{a}}.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Wang et~al.(2024{\natexlab{b}})Wang, Chen, Liu, et~al.]{S-72}
+Ao~Wang, Hui Chen, Lihao Liu, et~al.
+\newblock {YOLOv10}: Real-time end-to-end object detection.
+\newblock arXiv:2405.14458 (NeurIPS 2024), 2024{\natexlab{b}}.
+\newblock Accessed 2026-12-13.
+
+\bibitem[{Ultralytics}(2026{\natexlab{g}})]{S-73}
+{Ultralytics}.
+\newblock {YOLO11} models, benchmarks and usage examples.
+\newblock \url{https://docs.ultralytics.com/models/yolo11/},
+  2026{\natexlab{g}}.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Tian et~al.(2025)Tian, Ye, and Doermann]{S-74}
+Yunjie Tian, Qixiang Ye, and David Doermann.
+\newblock {YOLOv12}: Attention-centric real-time object detectors.
+\newblock arXiv:2502.12524, 2025.
+\newblock Accessed 2026-12-13.
+
+\bibitem[He et~al.(2015)He, Zhang, Ren, and Sun]{S-75}
+Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.
+\newblock Deep residual learning for image recognition.
+\newblock arXiv:1512.03385, 2015.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Sandler et~al.(2018)Sandler, Howard, Zhu, Zhmoginov, and Chen]{S-76}
+Mark Sandler, Andrew Howard, Menglong Zhu, Andrey Zhmoginov, and Liang-Chieh
+  Chen.
+\newblock {MobileNetV2}: Inverted residuals and linear bottlenecks.
+\newblock In \emph{Proceedings of the IEEE Conference on Computer Vision and
+  Pattern Recognition (CVPR)}, pages 4510--4520, 2018.
+\newblock arXiv:1801.04381. Accessed 2026-12-13.
+
+\bibitem[Howard et~al.(2019)Howard, Sandler, Chu, et~al.]{S-77}
+Andrew Howard, Mark Sandler, Grace Chu, et~al.
+\newblock Searching for {MobileNetV3}.
+\newblock arXiv:1905.02244 (ICCV 2019), 2019.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Tan and Le(2019)]{S-78}
+Mingxing Tan and Quoc~V. Le.
+\newblock {EfficientNet}: Rethinking model scaling for convolutional neural
+  networks.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2019.
+\newblock arXiv:1905.11946. Accessed 2026-12-13.
+
+\bibitem[Liu et~al.(2022)Liu, Mao, Wu, et~al.]{S-79}
+Zhuang Liu, Hanzi Mao, Chao-Yuan Wu, et~al.
+\newblock A {ConvNet} for the 2020s.
+\newblock arXiv:2201.03545 (CVPR 2022), 2022.
+\newblock Accessed 2026-12-13.
+
+\bibitem[{TorchVision contributors}(2026)]{S-80}
+{TorchVision contributors}.
+\newblock Models and pre-trained weights ({Torchvision} 0.29 documentation).
+\newblock \url{https://docs.pytorch.org/vision/stable/models.html}, 2026.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Frantar et~al.(2022)Frantar, Singh, and Alistarh]{S-15}
+Elias Frantar, Sidak~Pal Singh, and Dan Alistarh.
+\newblock Optimal brain compression: A framework for accurate post-training
+  quantization and pruning.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2022.
+\newblock arXiv:2208.11580. Accessed 2026-12-13.
+
+\bibitem[Elfwing et~al.(2017)Elfwing, Uchibe, and Doya]{S-13}
+Stefan Elfwing, Eiji Uchibe, and Kenji Doya.
+\newblock Sigmoid-weighted linear units for neural network function
+  approximation in reinforcement learning.
+\newblock arXiv:1702.03118, 2017.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Rouhani et~al.(2023{\natexlab{b}})Rouhani, Zhao, Elango, et~al.]{S-25}
+Bita~Darvish Rouhani, Ritchie Zhao, Venmugil Elango, et~al.
+\newblock With shared microexponents, a little shifting goes a long way.
+\newblock In \emph{International Symposium on Computer Architecture (ISCA)},
+  2023{\natexlab{b}}.
+\newblock arXiv:2302.08007. Accessed 2026-12-13.
+
+\bibitem[Barabasz et~al.(2018)Barabasz, Anderson, Soodhalter, et~al.]{S-30}
+Barbara Barabasz, Andrew Anderson, Kirk~M. Soodhalter, et~al.
+\newblock Error analysis and improving the accuracy of {Winograd} convolution
+  for deep neural networks.
+\newblock arXiv:1803.10986, 2018.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Fernandez-Marques et~al.(2020)Fernandez-Marques, Whatmough, Mundy,
+  et~al.]{S-31}
+Javier Fernandez-Marques, Paul~N. Whatmough, Andrew Mundy, et~al.
+\newblock Searching for {Winograd}-aware quantized networks.
+\newblock In \emph{Proceedings of Machine Learning and Systems (MLSys)}, pages
+  14--29, 2020.
+\newblock arXiv:2002.10711. Accessed 2026-12-13.
+
+\bibitem[Li et~al.(2021)Li, Jia, Feng, and Wang]{S-34}
+Guangli Li, Zhen Jia, Xiaobing Feng, and Yida Wang.
+\newblock {LoWino}: Towards efficient low-precision {Winograd} convolutions on
+  modern {CPUs}.
+\newblock In \emph{Proceedings of the 50th International Conference on Parallel
+  Processing (ICPP '21)}, 2021.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Liu and Mattina(2020)]{S-32}
+Zhi-Gang Liu and Matthew Mattina.
+\newblock Efficient residue number system based {Winograd} convolution.
+\newblock In \emph{European Conference on Computer Vision (ECCV)}, 2020.
+\newblock arXiv:2007.12216. Accessed 2026-12-13.
+
+\bibitem[Meng and Brothers(2019)]{S-33}
+Lingchuan Meng and John Brothers.
+\newblock Efficient {Winograd} convolution via integer arithmetic.
+\newblock arXiv:1901.01965, 2019.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Li et~al.(2022)Li, Lin, Meng, et~al.]{S-37}
+Muyang Li, Ji~Lin, Chenlin Meng, et~al.
+\newblock Efficient spatially sparse inference for conditional {GANs} and
+  diffusion models.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2022.
+\newblock arXiv:2211.02048. Accessed 2026-12-13.
+
+\bibitem[Parger et~al.(2022)Parger, Tang, Twigg, et~al.]{S-38}
+Mathias Parger, Chengcheng Tang, Christopher~D. Twigg, et~al.
+\newblock {DeltaCNN}: End-to-end {CNN} inference of sparse frame differences in
+  videos.
+\newblock In \emph{IEEE/CVF Conference on Computer Vision and Pattern
+  Recognition (CVPR)}, 2022.
+\newblock arXiv:2203.03996. Accessed 2026-12-13.
+
+\bibitem[Cavigelli and Benini(2018)]{S-39}
+Lukas Cavigelli and Luca Benini.
+\newblock {CBinfer}: Exploiting frame-to-frame locality for faster
+  convolutional network inference on video streams.
+\newblock arXiv:1808.05488, 2018.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Kellison et~al.(2023)Kellison, Appel, Tekriwal, and Bindel]{S-41}
+Ariel~E. Kellison, Andrew~W. Appel, Mohit Tekriwal, and David Bindel.
+\newblock {LAProof}: A library of formal proofs of accuracy and correctness for
+  linear algebra programs.
+\newblock In \emph{2023 IEEE 30th Symposium on Computer Arithmetic (ARITH)},
+  pages 36--43, 2023.
+\newblock \doi{10.1109/ARITH58626.2023.00021}.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Becker et~al.(2018)Becker, Zyuzin, Monat, et~al.]{S-42}
+Heiko Becker, Nikita Zyuzin, Rapha{\"e}l Monat, et~al.
+\newblock A verified certificate checker for finite-precision error bounds in
+  {Coq} and {HOL4}.
+\newblock In \emph{Formal Methods in Computer Aided Design (FMCAD)}, 2018.
+\newblock \doi{10.23919/FMCAD.2018.8603019}.
+\newblock arXiv:1707.02115. Accessed 2026-12-13.
+
+\bibitem[Lim and Nagarakatte(2021)]{S-43}
+Jay~P. Lim and Santosh Nagarakatte.
+\newblock {RLIBM-32}: High performance correctly rounded math libraries for
+  32-bit floating point representations.
+\newblock Technical Report DCS-TR-754, Rutgers University, Department of
+  Computer Science, 2021.
+\newblock Extended version of the PLDI 2021 paper; arXiv:2104.04043. Accessed
+  2026-12-13.
+
+\bibitem[Kellison et~al.(2025)Kellison, Zielinski, Bindel, and Hsu]{S-44}
+Ariel~E. Kellison, Laura Zielinski, David Bindel, and Justin Hsu.
+\newblock {Bean}: A language for backward error analysis.
+\newblock \emph{Proceedings of the ACM on Programming Languages}, 9\penalty0
+  (PLDI), 2025.
+\newblock \doi{10.1145/3729324}.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Colbert et~al.(2023)Colbert, Pappalardo, and Petri-Koenig]{S-49}
+Ian Colbert, Alessandro Pappalardo, and Jakoba Petri-Koenig.
+\newblock {A2Q}: Accumulator-aware quantization with guaranteed overflow
+  avoidance.
+\newblock arXiv:2308.13504, 2023.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Jia et~al.(2019)Jia, Padon, Thomas, et~al.]{S-52}
+Zhihao Jia, Oded Padon, James Thomas, et~al.
+\newblock {TASO}: Optimizing deep learning computation with automatic
+  generation of graph substitutions.
+\newblock In \emph{Proceedings of the 27th ACM Symposium on Operating Systems
+  Principles (SOSP '19)}, 2019.
+\newblock \doi{10.1145/3341301.3359630}.
+\newblock Accessed 2026-12-13.
+
+\bibitem[de~Moura and Ullrich(2021)]{S-50}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean} 4 theorem prover and programming language.
+\newblock In \emph{Automated Deduction -- CADE 28}, volume 12699 of
+  \emph{Lecture Notes in Computer Science}, pages 625--635, 2021.
+\newblock \doi{10.1007/978-3-030-79876-5_37}.
+\newblock Accessed 2026-12-13.
+
+\bibitem[{The mathlib Community}(2020)]{S-51}
+{The mathlib Community}.
+\newblock The {Lean} mathematical library.
+\newblock In \emph{Proceedings of the 9th ACM SIGPLAN International Conference
+  on Certified Programs and Proofs (CPP '20)}, 2020.
+\newblock \doi{10.1145/3372885.3373824}.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Kim et~al.(2021)Kim, Gholami, Yao, et~al.]{S-53}
+Sehoon Kim, Amir Gholami, Zhewei Yao, et~al.
+\newblock {I-BERT}: Integer-only {BERT} quantization.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2021.
+\newblock arXiv:2101.01321. Accessed 2026-12-13.
+
+\bibitem[Zhang et~al.(2025)Zhang, Wei, Huang, et~al.]{S-54}
+Jintao Zhang, Jia Wei, Haofeng Huang, et~al.
+\newblock {SageAttention}: Accurate 8-bit attention for plug-and-play inference
+  acceleration.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2025.
+\newblock arXiv:2410.02367. Accessed 2026-12-13.
+
+\end{thebibliography}

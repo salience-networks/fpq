@@ -1,0 +1,1001 @@
+index,imagenetv2_folder,wnid,ultralytics_name,torchvision_name,images
+0,0,n01440764,tench,tench,10
+1,1,n01443537,goldfish,goldfish,10
+2,2,n01484850,great_white_shark,great white shark,10
+3,3,n01491361,tiger_shark,tiger shark,10
+4,4,n01494475,hammerhead,hammerhead,10
+5,5,n01496331,electric_ray,electric ray,10
+6,6,n01498041,stingray,stingray,10
+7,7,n01514668,cock,cock,10
+8,8,n01514859,hen,hen,10
+9,9,n01518878,ostrich,ostrich,10
+10,10,n01530575,brambling,brambling,10
+11,11,n01531178,goldfinch,goldfinch,10
+12,12,n01532829,house_finch,house finch,10
+13,13,n01534433,junco,junco,10
+14,14,n01537544,indigo_bunting,indigo bunting,10
+15,15,n01558993,robin,robin,10
+16,16,n01560419,bulbul,bulbul,10
+17,17,n01580077,jay,jay,10
+18,18,n01582220,magpie,magpie,10
+19,19,n01592084,chickadee,chickadee,10
+20,20,n01601694,water_ouzel,water ouzel,10
+21,21,n01608432,kite,kite,10
+22,22,n01614925,bald_eagle,bald eagle,10
+23,23,n01616318,vulture,vulture,10
+24,24,n01622779,great_grey_owl,great grey owl,10
+25,25,n01629819,European_fire_salamander,European fire salamander,10
+26,26,n01630670,common_newt,common newt,10
+27,27,n01631663,eft,eft,10
+28,28,n01632458,spotted_salamander,spotted salamander,10
+29,29,n01632777,axolotl,axolotl,10
+30,30,n01641577,bullfrog,bullfrog,10
+31,31,n01644373,tree_frog,tree frog,10
+32,32,n01644900,tailed_frog,tailed frog,10
+33,33,n01664065,loggerhead,loggerhead,10
+34,34,n01665541,leatherback_turtle,leatherback turtle,10
+35,35,n01667114,mud_turtle,mud turtle,10
+36,36,n01667778,terrapin,terrapin,10
+37,37,n01669191,box_turtle,box turtle,10
+38,38,n01675722,banded_gecko,banded gecko,10
+39,39,n01677366,common_iguana,common iguana,10
+40,40,n01682714,American_chameleon,American chameleon,10
+41,41,n01685808,whiptail,whiptail,10
+42,42,n01687978,agama,agama,10
+43,43,n01688243,frilled_lizard,frilled lizard,10
+44,44,n01689811,alligator_lizard,alligator lizard,10
+45,45,n01692333,Gila_monster,Gila monster,10
+46,46,n01693334,green_lizard,green lizard,10
+47,47,n01694178,African_chameleon,African chameleon,10
+48,48,n01695060,Komodo_dragon,Komodo dragon,10
+49,49,n01697457,African_crocodile,African crocodile,10
+50,50,n01698640,American_alligator,American alligator,10
+51,51,n01704323,triceratops,triceratops,10
+52,52,n01728572,thunder_snake,thunder snake,10
+53,53,n01728920,ringneck_snake,ringneck snake,10
+54,54,n01729322,hognose_snake,hognose snake,10
+55,55,n01729977,green_snake,green snake,10
+56,56,n01734418,king_snake,king snake,10
+57,57,n01735189,garter_snake,garter snake,10
+58,58,n01737021,water_snake,water snake,10
+59,59,n01739381,vine_snake,vine snake,10
+60,60,n01740131,night_snake,night snake,10
+61,61,n01742172,boa_constrictor,boa constrictor,10
+62,62,n01744401,rock_python,rock python,10
+63,63,n01748264,Indian_cobra,Indian cobra,10
+64,64,n01749939,green_mamba,green mamba,10
+65,65,n01751748,sea_snake,sea snake,10
+66,66,n01753488,horned_viper,horned viper,10
+67,67,n01755581,diamondback,diamondback,10
+68,68,n01756291,sidewinder,sidewinder,10
+69,69,n01768244,trilobite,trilobite,10
+70,70,n01770081,harvestman,harvestman,10
+71,71,n01770393,scorpion,scorpion,10
+72,72,n01773157,black_and_gold_garden_spider,black and gold garden spider,10
+73,73,n01773549,barn_spider,barn spider,10
+74,74,n01773797,garden_spider,garden spider,10
+75,75,n01774384,black_widow,black widow,10
+76,76,n01774750,tarantula,tarantula,10
+77,77,n01775062,wolf_spider,wolf spider,10
+78,78,n01776313,tick,tick,10
+79,79,n01784675,centipede,centipede,10
+80,80,n01795545,black_grouse,black grouse,10
+81,81,n01796340,ptarmigan,ptarmigan,10
+82,82,n01797886,ruffed_grouse,ruffed grouse,10
+83,83,n01798484,prairie_chicken,prairie chicken,10
+84,84,n01806143,peacock,peacock,10
+85,85,n01806567,quail,quail,10
+86,86,n01807496,partridge,partridge,10
+87,87,n01817953,African_grey,African grey,10
+88,88,n01818515,macaw,macaw,10
+89,89,n01819313,sulphur-crested_cockatoo,sulphur-crested cockatoo,10
+90,90,n01820546,lorikeet,lorikeet,10
+91,91,n01824575,coucal,coucal,10
+92,92,n01828970,bee_eater,bee eater,10
+93,93,n01829413,hornbill,hornbill,10
+94,94,n01833805,hummingbird,hummingbird,10
+95,95,n01843065,jacamar,jacamar,10
+96,96,n01843383,toucan,toucan,10
+97,97,n01847000,drake,drake,10
+98,98,n01855032,red-breasted_merganser,red-breasted merganser,10
+99,99,n01855672,goose,goose,10
+100,100,n01860187,black_swan,black swan,10
+101,101,n01871265,tusker,tusker,10
+102,102,n01872401,echidna,echidna,10
+103,103,n01873310,platypus,platypus,10
+104,104,n01877812,wallaby,wallaby,10
+105,105,n01882714,koala,koala,10
+106,106,n01883070,wombat,wombat,10
+107,107,n01910747,jellyfish,jellyfish,10
+108,108,n01914609,sea_anemone,sea anemone,10
+109,109,n01917289,brain_coral,brain coral,10
+110,110,n01924916,flatworm,flatworm,10
+111,111,n01930112,nematode,nematode,10
+112,112,n01943899,conch,conch,10
+113,113,n01944390,snail,snail,10
+114,114,n01945685,slug,slug,10
+115,115,n01950731,sea_slug,sea slug,10
+116,116,n01955084,chiton,chiton,10
+117,117,n01968897,chambered_nautilus,chambered nautilus,10
+118,118,n01978287,Dungeness_crab,Dungeness crab,10
+119,119,n01978455,rock_crab,rock crab,10
+120,120,n01980166,fiddler_crab,fiddler crab,10
+121,121,n01981276,king_crab,king crab,10
+122,122,n01983481,American_lobster,American lobster,10
+123,123,n01984695,spiny_lobster,spiny lobster,10
+124,124,n01985128,crayfish,crayfish,10
+125,125,n01986214,hermit_crab,hermit crab,10
+126,126,n01990800,isopod,isopod,10
+127,127,n02002556,white_stork,white stork,10
+128,128,n02002724,black_stork,black stork,10
+129,129,n02006656,spoonbill,spoonbill,10
+130,130,n02007558,flamingo,flamingo,10
+131,131,n02009229,little_blue_heron,little blue heron,10
+132,132,n02009912,American_egret,American egret,10
+133,133,n02011460,bittern,bittern,10
+134,134,n02012849,crane_(bird),crane bird,10
+135,135,n02013706,limpkin,limpkin,10
+136,136,n02017213,European_gallinule,European gallinule,10
+137,137,n02018207,American_coot,American coot,10
+138,138,n02018795,bustard,bustard,10
+139,139,n02025239,ruddy_turnstone,ruddy turnstone,10
+140,140,n02027492,red-backed_sandpiper,red-backed sandpiper,10
+141,141,n02028035,redshank,redshank,10
+142,142,n02033041,dowitcher,dowitcher,10
+143,143,n02037110,oystercatcher,oystercatcher,10
+144,144,n02051845,pelican,pelican,10
+145,145,n02056570,king_penguin,king penguin,10
+146,146,n02058221,albatross,albatross,10
+147,147,n02066245,grey_whale,grey whale,10
+148,148,n02071294,killer_whale,killer whale,10
+149,149,n02074367,dugong,dugong,10
+150,150,n02077923,sea_lion,sea lion,10
+151,151,n02085620,Chihuahua,Chihuahua,10
+152,152,n02085782,Japanese_spaniel,Japanese spaniel,10
+153,153,n02085936,Maltese_dog,Maltese dog,10
+154,154,n02086079,Pekinese,Pekinese,10
+155,155,n02086240,Shih-Tzu,Shih-Tzu,10
+156,156,n02086646,Blenheim_spaniel,Blenheim spaniel,10
+157,157,n02086910,papillon,papillon,10
+158,158,n02087046,toy_terrier,toy terrier,10
+159,159,n02087394,Rhodesian_ridgeback,Rhodesian ridgeback,10
+160,160,n02088094,Afghan_hound,Afghan hound,10
+161,161,n02088238,basset,basset,10
+162,162,n02088364,beagle,beagle,10
+163,163,n02088466,bloodhound,bloodhound,10
+164,164,n02088632,bluetick,bluetick,10
+165,165,n02089078,black-and-tan_coonhound,black-and-tan coonhound,10
+166,166,n02089867,Walker_hound,Walker hound,10
+167,167,n02089973,English_foxhound,English foxhound,10
+168,168,n02090379,redbone,redbone,10
+169,169,n02090622,borzoi,borzoi,10
+170,170,n02090721,Irish_wolfhound,Irish wolfhound,10
+171,171,n02091032,Italian_greyhound,Italian greyhound,10
+172,172,n02091134,whippet,whippet,10
+173,173,n02091244,Ibizan_hound,Ibizan hound,10
+174,174,n02091467,Norwegian_elkhound,Norwegian elkhound,10
+175,175,n02091635,otterhound,otterhound,10
+176,176,n02091831,Saluki,Saluki,10
+177,177,n02092002,Scottish_deerhound,Scottish deerhound,10
+178,178,n02092339,Weimaraner,Weimaraner,10
+179,179,n02093256,Staffordshire_bullterrier,Staffordshire bullterrier,10
+180,180,n02093428,American_Staffordshire_terrier,American Staffordshire terrier,10
+181,181,n02093647,Bedlington_terrier,Bedlington terrier,10
+182,182,n02093754,Border_terrier,Border terrier,10
+183,183,n02093859,Kerry_blue_terrier,Kerry blue terrier,10
+184,184,n02093991,Irish_terrier,Irish terrier,10
+185,185,n02094114,Norfolk_terrier,Norfolk terrier,10
+186,186,n02094258,Norwich_terrier,Norwich terrier,10
+187,187,n02094433,Yorkshire_terrier,Yorkshire terrier,10
+188,188,n02095314,wire-haired_fox_terrier,wire-haired fox terrier,10
+189,189,n02095570,Lakeland_terrier,Lakeland terrier,10
+190,190,n02095889,Sealyham_terrier,Sealyham terrier,10
+191,191,n02096051,Airedale,Airedale,10
+192,192,n02096177,cairn,cairn,10
+193,193,n02096294,Australian_terrier,Australian terrier,10
+194,194,n02096437,Dandie_Dinmont,Dandie Dinmont,10
+195,195,n02096585,Boston_bull,Boston bull,10
+196,196,n02097047,miniature_schnauzer,miniature schnauzer,10
+197,197,n02097130,giant_schnauzer,giant schnauzer,10
+198,198,n02097209,standard_schnauzer,standard schnauzer,10
+199,199,n02097298,Scotch_terrier,Scotch terrier,10
+200,200,n02097474,Tibetan_terrier,Tibetan terrier,10
+201,201,n02097658,silky_terrier,silky terrier,10
+202,202,n02098105,soft-coated_wheaten_terrier,soft-coated wheaten terrier,10
+203,203,n02098286,West_Highland_white_terrier,West Highland white terrier,10
+204,204,n02098413,Lhasa,Lhasa,10
+205,205,n02099267,flat-coated_retriever,flat-coated retriever,10
+206,206,n02099429,curly-coated_retriever,curly-coated retriever,10
+207,207,n02099601,golden_retriever,golden retriever,10
+208,208,n02099712,Labrador_retriever,Labrador retriever,10
+209,209,n02099849,Chesapeake_Bay_retriever,Chesapeake Bay retriever,10
+210,210,n02100236,German_short-haired_pointer,German short-haired pointer,10
+211,211,n02100583,vizsla,vizsla,10
+212,212,n02100735,English_setter,English setter,10
+213,213,n02100877,Irish_setter,Irish setter,10
+214,214,n02101006,Gordon_setter,Gordon setter,10
+215,215,n02101388,Brittany_spaniel,Brittany spaniel,10
+216,216,n02101556,clumber,clumber,10
+217,217,n02102040,English_springer,English springer,10
+218,218,n02102177,Welsh_springer_spaniel,Welsh springer spaniel,10
+219,219,n02102318,cocker_spaniel,cocker spaniel,10
+220,220,n02102480,Sussex_spaniel,Sussex spaniel,10
+221,221,n02102973,Irish_water_spaniel,Irish water spaniel,10
+222,222,n02104029,kuvasz,kuvasz,10
+223,223,n02104365,schipperke,schipperke,10
+224,224,n02105056,groenendael,groenendael,10
+225,225,n02105162,malinois,malinois,10
+226,226,n02105251,briard,briard,10
+227,227,n02105412,kelpie,kelpie,10
+228,228,n02105505,komondor,komondor,10
+229,229,n02105641,Old_English_sheepdog,Old English sheepdog,10
+230,230,n02105855,Shetland_sheepdog,Shetland sheepdog,10
+231,231,n02106030,collie,collie,10
+232,232,n02106166,Border_collie,Border collie,10
+233,233,n02106382,Bouvier_des_Flandres,Bouvier des Flandres,10
+234,234,n02106550,Rottweiler,Rottweiler,10
+235,235,n02106662,German_shepherd,German shepherd,10
+236,236,n02107142,Doberman,Doberman,10
+237,237,n02107312,miniature_pinscher,miniature pinscher,10
+238,238,n02107574,Greater_Swiss_Mountain_dog,Greater Swiss Mountain dog,10
+239,239,n02107683,Bernese_mountain_dog,Bernese mountain dog,10
+240,240,n02107908,Appenzeller,Appenzeller,10
+241,241,n02108000,EntleBucher,EntleBucher,10
+242,242,n02108089,boxer,boxer,10
+243,243,n02108422,bull_mastiff,bull mastiff,10
+244,244,n02108551,Tibetan_mastiff,Tibetan mastiff,10
+245,245,n02108915,French_bulldog,French bulldog,10
+246,246,n02109047,Great_Dane,Great Dane,10
+247,247,n02109525,Saint_Bernard,Saint Bernard,10
+248,248,n02109961,Eskimo_dog,Eskimo dog,10
+249,249,n02110063,malamute,malamute,10
+250,250,n02110185,Siberian_husky,Siberian husky,10
+251,251,n02110341,dalmatian,dalmatian,10
+252,252,n02110627,affenpinscher,affenpinscher,10
+253,253,n02110806,basenji,basenji,10
+254,254,n02110958,pug,pug,10
+255,255,n02111129,Leonberg,Leonberg,10
+256,256,n02111277,Newfoundland,Newfoundland,10
+257,257,n02111500,Great_Pyrenees,Great Pyrenees,10
+258,258,n02111889,Samoyed,Samoyed,10
+259,259,n02112018,Pomeranian,Pomeranian,10
+260,260,n02112137,chow,chow,10
+261,261,n02112350,keeshond,keeshond,10
+262,262,n02112706,Brabancon_griffon,Brabancon griffon,10
+263,263,n02113023,Pembroke,Pembroke,10
+264,264,n02113186,Cardigan,Cardigan,10
+265,265,n02113624,toy_poodle,toy poodle,10
+266,266,n02113712,miniature_poodle,miniature poodle,10
+267,267,n02113799,standard_poodle,standard poodle,10
+268,268,n02113978,Mexican_hairless,Mexican hairless,10
+269,269,n02114367,timber_wolf,timber wolf,10
+270,270,n02114548,white_wolf,white wolf,10
+271,271,n02114712,red_wolf,red wolf,10
+272,272,n02114855,coyote,coyote,10
+273,273,n02115641,dingo,dingo,10
+274,274,n02115913,dhole,dhole,10
+275,275,n02116738,African_hunting_dog,African hunting dog,10
+276,276,n02117135,hyena,hyena,10
+277,277,n02119022,red_fox,red fox,10
+278,278,n02119789,kit_fox,kit fox,10
+279,279,n02120079,Arctic_fox,Arctic fox,10
+280,280,n02120505,grey_fox,grey fox,10
+281,281,n02123045,tabby,tabby,10
+282,282,n02123159,tiger_cat,tiger cat,10
+283,283,n02123394,Persian_cat,Persian cat,10
+284,284,n02123597,Siamese_cat,Siamese cat,10
+285,285,n02124075,Egyptian_cat,Egyptian cat,10
+286,286,n02125311,cougar,cougar,10
+287,287,n02127052,lynx,lynx,10
+288,288,n02128385,leopard,leopard,10
+289,289,n02128757,snow_leopard,snow leopard,10
+290,290,n02128925,jaguar,jaguar,10
+291,291,n02129165,lion,lion,10
+292,292,n02129604,tiger,tiger,10
+293,293,n02130308,cheetah,cheetah,10
+294,294,n02132136,brown_bear,brown bear,10
+295,295,n02133161,American_black_bear,American black bear,10
+296,296,n02134084,ice_bear,ice bear,10
+297,297,n02134418,sloth_bear,sloth bear,10
+298,298,n02137549,mongoose,mongoose,10
+299,299,n02138441,meerkat,meerkat,10
+300,300,n02165105,tiger_beetle,tiger beetle,10
+301,301,n02165456,ladybug,ladybug,10
+302,302,n02167151,ground_beetle,ground beetle,10
+303,303,n02168699,long-horned_beetle,long-horned beetle,10
+304,304,n02169497,leaf_beetle,leaf beetle,10
+305,305,n02172182,dung_beetle,dung beetle,10
+306,306,n02174001,rhinoceros_beetle,rhinoceros beetle,10
+307,307,n02177972,weevil,weevil,10
+308,308,n02190166,fly,fly,10
+309,309,n02206856,bee,bee,10
+310,310,n02219486,ant,ant,10
+311,311,n02226429,grasshopper,grasshopper,10
+312,312,n02229544,cricket,cricket,10
+313,313,n02231487,walking_stick,walking stick,10
+314,314,n02233338,cockroach,cockroach,10
+315,315,n02236044,mantis,mantis,10
+316,316,n02256656,cicada,cicada,10
+317,317,n02259212,leafhopper,leafhopper,10
+318,318,n02264363,lacewing,lacewing,10
+319,319,n02268443,dragonfly,dragonfly,10
+320,320,n02268853,damselfly,damselfly,10
+321,321,n02276258,admiral,admiral,10
+322,322,n02277742,ringlet,ringlet,10
+323,323,n02279972,monarch,monarch,10
+324,324,n02280649,cabbage_butterfly,cabbage butterfly,10
+325,325,n02281406,sulphur_butterfly,sulphur butterfly,10
+326,326,n02281787,lycaenid,lycaenid,10
+327,327,n02317335,starfish,starfish,10
+328,328,n02319095,sea_urchin,sea urchin,10
+329,329,n02321529,sea_cucumber,sea cucumber,10
+330,330,n02325366,wood_rabbit,wood rabbit,10
+331,331,n02326432,hare,hare,10
+332,332,n02328150,Angora,Angora,10
+333,333,n02342885,hamster,hamster,10
+334,334,n02346627,porcupine,porcupine,10
+335,335,n02356798,fox_squirrel,fox squirrel,10
+336,336,n02361337,marmot,marmot,10
+337,337,n02363005,beaver,beaver,10
+338,338,n02364673,guinea_pig,guinea pig,10
+339,339,n02389026,sorrel,sorrel,10
+340,340,n02391049,zebra,zebra,10
+341,341,n02395406,hog,hog,10
+342,342,n02396427,wild_boar,wild boar,10
+343,343,n02397096,warthog,warthog,10
+344,344,n02398521,hippopotamus,hippopotamus,10
+345,345,n02403003,ox,ox,10
+346,346,n02408429,water_buffalo,water buffalo,10
+347,347,n02410509,bison,bison,10
+348,348,n02412080,ram,ram,10
+349,349,n02415577,bighorn,bighorn,10
+350,350,n02417914,ibex,ibex,10
+351,351,n02422106,hartebeest,hartebeest,10
+352,352,n02422699,impala,impala,10
+353,353,n02423022,gazelle,gazelle,10
+354,354,n02437312,Arabian_camel,Arabian camel,10
+355,355,n02437616,llama,llama,10
+356,356,n02441942,weasel,weasel,10
+357,357,n02442845,mink,mink,10
+358,358,n02443114,polecat,polecat,10
+359,359,n02443484,black-footed_ferret,black-footed ferret,10
+360,360,n02444819,otter,otter,10
+361,361,n02445715,skunk,skunk,10
+362,362,n02447366,badger,badger,10
+363,363,n02454379,armadillo,armadillo,10
+364,364,n02457408,three-toed_sloth,three-toed sloth,10
+365,365,n02480495,orangutan,orangutan,10
+366,366,n02480855,gorilla,gorilla,10
+367,367,n02481823,chimpanzee,chimpanzee,10
+368,368,n02483362,gibbon,gibbon,10
+369,369,n02483708,siamang,siamang,10
+370,370,n02484975,guenon,guenon,10
+371,371,n02486261,patas,patas,10
+372,372,n02486410,baboon,baboon,10
+373,373,n02487347,macaque,macaque,10
+374,374,n02488291,langur,langur,10
+375,375,n02488702,colobus,colobus,10
+376,376,n02489166,proboscis_monkey,proboscis monkey,10
+377,377,n02490219,marmoset,marmoset,10
+378,378,n02492035,capuchin,capuchin,10
+379,379,n02492660,howler_monkey,howler monkey,10
+380,380,n02493509,titi,titi,10
+381,381,n02493793,spider_monkey,spider monkey,10
+382,382,n02494079,squirrel_monkey,squirrel monkey,10
+383,383,n02497673,Madagascar_cat,Madagascar cat,10
+384,384,n02500267,indri,indri,10
+385,385,n02504013,Indian_elephant,Indian elephant,10
+386,386,n02504458,African_elephant,African elephant,10
+387,387,n02509815,lesser_panda,lesser panda,10
+388,388,n02510455,giant_panda,giant panda,10
+389,389,n02514041,barracouta,barracouta,10
+390,390,n02526121,eel,eel,10
+391,391,n02536864,coho,coho,10
+392,392,n02606052,rock_beauty,rock beauty,10
+393,393,n02607072,anemone_fish,anemone fish,10
+394,394,n02640242,sturgeon,sturgeon,10
+395,395,n02641379,gar,gar,10
+396,396,n02643566,lionfish,lionfish,10
+397,397,n02655020,puffer,puffer,10
+398,398,n02666196,abacus,abacus,10
+399,399,n02667093,abaya,abaya,10
+400,400,n02669723,academic_gown,academic gown,10
+401,401,n02672831,accordion,accordion,10
+402,402,n02676566,acoustic_guitar,acoustic guitar,10
+403,403,n02687172,aircraft_carrier,aircraft carrier,10
+404,404,n02690373,airliner,airliner,10
+405,405,n02692877,airship,airship,10
+406,406,n02699494,altar,altar,10
+407,407,n02701002,ambulance,ambulance,10
+408,408,n02704792,amphibian,amphibian,10
+409,409,n02708093,analog_clock,analog clock,10
+410,410,n02727426,apiary,apiary,10
+411,411,n02730930,apron,apron,10
+412,412,n02747177,ashcan,ashcan,10
+413,413,n02749479,assault_rifle,assault rifle,10
+414,414,n02769748,backpack,backpack,10
+415,415,n02776631,bakery,bakery,10
+416,416,n02777292,balance_beam,balance beam,10
+417,417,n02782093,balloon,balloon,10
+418,418,n02783161,ballpoint,ballpoint,10
+419,419,n02786058,Band_Aid,Band Aid,10
+420,420,n02787622,banjo,banjo,10
+421,421,n02788148,bannister,bannister,10
+422,422,n02790996,barbell,barbell,10
+423,423,n02791124,barber_chair,barber chair,10
+424,424,n02791270,barbershop,barbershop,10
+425,425,n02793495,barn,barn,10
+426,426,n02794156,barometer,barometer,10
+427,427,n02795169,barrel,barrel,10
+428,428,n02797295,barrow,barrow,10
+429,429,n02799071,baseball,baseball,10
+430,430,n02802426,basketball,basketball,10
+431,431,n02804414,bassinet,bassinet,10
+432,432,n02804610,bassoon,bassoon,10
+433,433,n02807133,bathing_cap,bathing cap,10
+434,434,n02808304,bath_towel,bath towel,10
+435,435,n02808440,bathtub,bathtub,10
+436,436,n02814533,beach_wagon,beach wagon,10
+437,437,n02814860,beacon,beacon,10
+438,438,n02815834,beaker,beaker,10
+439,439,n02817516,bearskin,bearskin,10
+440,440,n02823428,beer_bottle,beer bottle,10
+441,441,n02823750,beer_glass,beer glass,10
+442,442,n02825657,bell_cote,bell cote,10
+443,443,n02834397,bib,bib,10
+444,444,n02835271,bicycle-built-for-two,bicycle-built-for-two,10
+445,445,n02837789,bikini,bikini,10
+446,446,n02840245,binder,binder,10
+447,447,n02841315,binoculars,binoculars,10
+448,448,n02843684,birdhouse,birdhouse,10
+449,449,n02859443,boathouse,boathouse,10
+450,450,n02860847,bobsled,bobsled,10
+451,451,n02865351,bolo_tie,bolo tie,10
+452,452,n02869837,bonnet,bonnet,10
+453,453,n02870880,bookcase,bookcase,10
+454,454,n02871525,bookshop,bookshop,10
+455,455,n02877765,bottlecap,bottlecap,10
+456,456,n02879718,bow,bow,10
+457,457,n02883205,bow_tie,bow tie,10
+458,458,n02892201,brass,brass,10
+459,459,n02892767,brassiere,brassiere,10
+460,460,n02894605,breakwater,breakwater,10
+461,461,n02895154,breastplate,breastplate,10
+462,462,n02906734,broom,broom,10
+463,463,n02909870,bucket,bucket,10
+464,464,n02910353,buckle,buckle,10
+465,465,n02916936,bulletproof_vest,bulletproof vest,10
+466,466,n02917067,bullet_train,bullet train,10
+467,467,n02927161,butcher_shop,butcher shop,10
+468,468,n02930766,cab,cab,10
+469,469,n02939185,caldron,caldron,10
+470,470,n02948072,candle,candle,10
+471,471,n02950826,cannon,cannon,10
+472,472,n02951358,canoe,canoe,10
+473,473,n02951585,can_opener,can opener,10
+474,474,n02963159,cardigan,cardigan,10
+475,475,n02965783,car_mirror,car mirror,10
+476,476,n02966193,carousel,carousel,10
+477,477,n02966687,carpenter's_kit,carpenter's kit,10
+478,478,n02971356,carton,carton,10
+479,479,n02974003,car_wheel,car wheel,10
+480,480,n02977058,cash_machine,cash machine,10
+481,481,n02978881,cassette,cassette,10
+482,482,n02979186,cassette_player,cassette player,10
+483,483,n02980441,castle,castle,10
+484,484,n02981792,catamaran,catamaran,10
+485,485,n02988304,CD_player,CD player,10
+486,486,n02992211,cello,cello,10
+487,487,n02992529,cellular_telephone,cellular telephone,10
+488,488,n02999410,chain,chain,10
+489,489,n03000134,chainlink_fence,chainlink fence,10
+490,490,n03000247,chain_mail,chain mail,10
+491,491,n03000684,chain_saw,chain saw,10
+492,492,n03014705,chest,chest,10
+493,493,n03016953,chiffonier,chiffonier,10
+494,494,n03017168,chime,chime,10
+495,495,n03018349,china_cabinet,china cabinet,10
+496,496,n03026506,Christmas_stocking,Christmas stocking,10
+497,497,n03028079,church,church,10
+498,498,n03032252,cinema,cinema,10
+499,499,n03041632,cleaver,cleaver,10
+500,500,n03042490,cliff_dwelling,cliff dwelling,10
+501,501,n03045698,cloak,cloak,10
+502,502,n03047690,clog,clog,10
+503,503,n03062245,cocktail_shaker,cocktail shaker,10
+504,504,n03063599,coffee_mug,coffee mug,10
+505,505,n03063689,coffeepot,coffeepot,10
+506,506,n03065424,coil,coil,10
+507,507,n03075370,combination_lock,combination lock,10
+508,508,n03085013,computer_keyboard,computer keyboard,10
+509,509,n03089624,confectionery,confectionery,10
+510,510,n03095699,container_ship,container ship,10
+511,511,n03100240,convertible,convertible,10
+512,512,n03109150,corkscrew,corkscrew,10
+513,513,n03110669,cornet,cornet,10
+514,514,n03124043,cowboy_boot,cowboy boot,10
+515,515,n03124170,cowboy_hat,cowboy hat,10
+516,516,n03125729,cradle,cradle,10
+517,517,n03126707,crane_(machine),crane,10
+518,518,n03127747,crash_helmet,crash helmet,10
+519,519,n03127925,crate,crate,10
+520,520,n03131574,crib,crib,10
+521,521,n03133878,Crock_Pot,Crock Pot,10
+522,522,n03134739,croquet_ball,croquet ball,10
+523,523,n03141823,crutch,crutch,10
+524,524,n03146219,cuirass,cuirass,10
+525,525,n03160309,dam,dam,10
+526,526,n03179701,desk,desk,10
+527,527,n03180011,desktop_computer,desktop computer,10
+528,528,n03187595,dial_telephone,dial telephone,10
+529,529,n03188531,diaper,diaper,10
+530,530,n03196217,digital_clock,digital clock,10
+531,531,n03197337,digital_watch,digital watch,10
+532,532,n03201208,dining_table,dining table,10
+533,533,n03207743,dishrag,dishrag,10
+534,534,n03207941,dishwasher,dishwasher,10
+535,535,n03208938,disk_brake,disk brake,10
+536,536,n03216828,dock,dock,10
+537,537,n03218198,dogsled,dogsled,10
+538,538,n03220513,dome,dome,10
+539,539,n03223299,doormat,doormat,10
+540,540,n03240683,drilling_platform,drilling platform,10
+541,541,n03249569,drum,drum,10
+542,542,n03250847,drumstick,drumstick,10
+543,543,n03255030,dumbbell,dumbbell,10
+544,544,n03259280,Dutch_oven,Dutch oven,10
+545,545,n03271574,electric_fan,electric fan,10
+546,546,n03272010,electric_guitar,electric guitar,10
+547,547,n03272562,electric_locomotive,electric locomotive,10
+548,548,n03290653,entertainment_center,entertainment center,10
+549,549,n03291819,envelope,envelope,10
+550,550,n03297495,espresso_maker,espresso maker,10
+551,551,n03314780,face_powder,face powder,10
+552,552,n03325584,feather_boa,feather boa,10
+553,553,n03337140,file,file,10
+554,554,n03344393,fireboat,fireboat,10
+555,555,n03345487,fire_engine,fire engine,10
+556,556,n03347037,fire_screen,fire screen,10
+557,557,n03355925,flagpole,flagpole,10
+558,558,n03372029,flute,flute,10
+559,559,n03376595,folding_chair,folding chair,10
+560,560,n03379051,football_helmet,football helmet,10
+561,561,n03384352,forklift,forklift,10
+562,562,n03388043,fountain,fountain,10
+563,563,n03388183,fountain_pen,fountain pen,10
+564,564,n03388549,four-poster,four-poster,10
+565,565,n03393912,freight_car,freight car,10
+566,566,n03394916,French_horn,French horn,10
+567,567,n03400231,frying_pan,frying pan,10
+568,568,n03404251,fur_coat,fur coat,10
+569,569,n03417042,garbage_truck,garbage truck,10
+570,570,n03424325,gasmask,gasmask,10
+571,571,n03425413,gas_pump,gas pump,10
+572,572,n03443371,goblet,goblet,10
+573,573,n03444034,go-kart,go-kart,10
+574,574,n03445777,golf_ball,golf ball,10
+575,575,n03445924,golfcart,golfcart,10
+576,576,n03447447,gondola,gondola,10
+577,577,n03447721,gong,gong,10
+578,578,n03450230,gown,gown,10
+579,579,n03452741,grand_piano,grand piano,10
+580,580,n03457902,greenhouse,greenhouse,10
+581,581,n03459775,grille,grille,10
+582,582,n03461385,grocery_store,grocery store,10
+583,583,n03467068,guillotine,guillotine,10
+584,584,n03476684,hair_slide,hair slide,10
+585,585,n03476991,hair_spray,hair spray,10
+586,586,n03478589,half_track,half track,10
+587,587,n03481172,hammer,hammer,10
+588,588,n03482405,hamper,hamper,10
+589,589,n03483316,hand_blower,hand blower,10
+590,590,n03485407,hand-held_computer,hand-held computer,10
+591,591,n03485794,handkerchief,handkerchief,10
+592,592,n03492542,hard_disc,hard disc,10
+593,593,n03494278,harmonica,harmonica,10
+594,594,n03495258,harp,harp,10
+595,595,n03496892,harvester,harvester,10
+596,596,n03498962,hatchet,hatchet,10
+597,597,n03527444,holster,holster,10
+598,598,n03529860,home_theater,home theater,10
+599,599,n03530642,honeycomb,honeycomb,10
+600,600,n03532672,hook,hook,10
+601,601,n03534580,hoopskirt,hoopskirt,10
+602,602,n03535780,horizontal_bar,horizontal bar,10
+603,603,n03538406,horse_cart,horse cart,10
+604,604,n03544143,hourglass,hourglass,10
+605,605,n03584254,iPod,iPod,10
+606,606,n03584829,iron,iron,10
+607,607,n03590841,jack-o'-lantern,jack-o'-lantern,10
+608,608,n03594734,jean,jean,10
+609,609,n03594945,jeep,jeep,10
+610,610,n03595614,jersey,jersey,10
+611,611,n03598930,jigsaw_puzzle,jigsaw puzzle,10
+612,612,n03599486,jinrikisha,jinrikisha,10
+613,613,n03602883,joystick,joystick,10
+614,614,n03617480,kimono,kimono,10
+615,615,n03623198,knee_pad,knee pad,10
+616,616,n03627232,knot,knot,10
+617,617,n03630383,lab_coat,lab coat,10
+618,618,n03633091,ladle,ladle,10
+619,619,n03637318,lampshade,lampshade,10
+620,620,n03642806,laptop,laptop,10
+621,621,n03649909,lawn_mower,lawn mower,10
+622,622,n03657121,lens_cap,lens cap,10
+623,623,n03658185,letter_opener,letter opener,10
+624,624,n03661043,library,library,10
+625,625,n03662601,lifeboat,lifeboat,10
+626,626,n03666591,lighter,lighter,10
+627,627,n03670208,limousine,limousine,10
+628,628,n03673027,liner,liner,10
+629,629,n03676483,lipstick,lipstick,10
+630,630,n03680355,Loafer,Loafer,10
+631,631,n03690938,lotion,lotion,10
+632,632,n03691459,loudspeaker,loudspeaker,10
+633,633,n03692522,loupe,loupe,10
+634,634,n03697007,lumbermill,lumbermill,10
+635,635,n03706229,magnetic_compass,magnetic compass,10
+636,636,n03709823,mailbag,mailbag,10
+637,637,n03710193,mailbox,mailbox,10
+638,638,n03710637,maillot_(tights),maillot,10
+639,639,n03710721,maillot_(tank_suit),maillot tank suit,10
+640,640,n03717622,manhole_cover,manhole cover,10
+641,641,n03720891,maraca,maraca,10
+642,642,n03721384,marimba,marimba,10
+643,643,n03724870,mask,mask,10
+644,644,n03729826,matchstick,matchstick,10
+645,645,n03733131,maypole,maypole,10
+646,646,n03733281,maze,maze,10
+647,647,n03733805,measuring_cup,measuring cup,10
+648,648,n03742115,medicine_chest,medicine chest,10
+649,649,n03743016,megalith,megalith,10
+650,650,n03759954,microphone,microphone,10
+651,651,n03761084,microwave,microwave,10
+652,652,n03763968,military_uniform,military uniform,10
+653,653,n03764736,milk_can,milk can,10
+654,654,n03769881,minibus,minibus,10
+655,655,n03770439,miniskirt,miniskirt,10
+656,656,n03770679,minivan,minivan,10
+657,657,n03773504,missile,missile,10
+658,658,n03775071,mitten,mitten,10
+659,659,n03775546,mixing_bowl,mixing bowl,10
+660,660,n03776460,mobile_home,mobile home,10
+661,661,n03777568,Model_T,Model T,10
+662,662,n03777754,modem,modem,10
+663,663,n03781244,monastery,monastery,10
+664,664,n03782006,monitor,monitor,10
+665,665,n03785016,moped,moped,10
+666,666,n03786901,mortar,mortar,10
+667,667,n03787032,mortarboard,mortarboard,10
+668,668,n03788195,mosque,mosque,10
+669,669,n03788365,mosquito_net,mosquito net,10
+670,670,n03791053,motor_scooter,motor scooter,10
+671,671,n03792782,mountain_bike,mountain bike,10
+672,672,n03792972,mountain_tent,mountain tent,10
+673,673,n03793489,mouse,mouse,10
+674,674,n03794056,mousetrap,mousetrap,10
+675,675,n03796401,moving_van,moving van,10
+676,676,n03803284,muzzle,muzzle,10
+677,677,n03804744,nail,nail,10
+678,678,n03814639,neck_brace,neck brace,10
+679,679,n03814906,necklace,necklace,10
+680,680,n03825788,nipple,nipple,10
+681,681,n03832673,notebook,notebook,10
+682,682,n03837869,obelisk,obelisk,10
+683,683,n03838899,oboe,oboe,10
+684,684,n03840681,ocarina,ocarina,10
+685,685,n03841143,odometer,odometer,10
+686,686,n03843555,oil_filter,oil filter,10
+687,687,n03854065,organ,organ,10
+688,688,n03857828,oscilloscope,oscilloscope,10
+689,689,n03866082,overskirt,overskirt,10
+690,690,n03868242,oxcart,oxcart,10
+691,691,n03868863,oxygen_mask,oxygen mask,10
+692,692,n03871628,packet,packet,10
+693,693,n03873416,paddle,paddle,10
+694,694,n03874293,paddlewheel,paddlewheel,10
+695,695,n03874599,padlock,padlock,10
+696,696,n03876231,paintbrush,paintbrush,10
+697,697,n03877472,pajama,pajama,10
+698,698,n03877845,palace,palace,10
+699,699,n03884397,panpipe,panpipe,10
+700,700,n03887697,paper_towel,paper towel,10
+701,701,n03888257,parachute,parachute,10
+702,702,n03888605,parallel_bars,parallel bars,10
+703,703,n03891251,park_bench,park bench,10
+704,704,n03891332,parking_meter,parking meter,10
+705,705,n03895866,passenger_car,passenger car,10
+706,706,n03899768,patio,patio,10
+707,707,n03902125,pay-phone,pay-phone,10
+708,708,n03903868,pedestal,pedestal,10
+709,709,n03908618,pencil_box,pencil box,10
+710,710,n03908714,pencil_sharpener,pencil sharpener,10
+711,711,n03916031,perfume,perfume,10
+712,712,n03920288,Petri_dish,Petri dish,10
+713,713,n03924679,photocopier,photocopier,10
+714,714,n03929660,pick,pick,10
+715,715,n03929855,pickelhaube,pickelhaube,10
+716,716,n03930313,picket_fence,picket fence,10
+717,717,n03930630,pickup,pickup,10
+718,718,n03933933,pier,pier,10
+719,719,n03935335,piggy_bank,piggy bank,10
+720,720,n03937543,pill_bottle,pill bottle,10
+721,721,n03938244,pillow,pillow,10
+722,722,n03942813,ping-pong_ball,ping-pong ball,10
+723,723,n03944341,pinwheel,pinwheel,10
+724,724,n03947888,pirate,pirate,10
+725,725,n03950228,pitcher,pitcher,10
+726,726,n03954731,plane,plane,10
+727,727,n03956157,planetarium,planetarium,10
+728,728,n03958227,plastic_bag,plastic bag,10
+729,729,n03961711,plate_rack,plate rack,10
+730,730,n03967562,plow,plow,10
+731,731,n03970156,plunger,plunger,10
+732,732,n03976467,Polaroid_camera,Polaroid camera,10
+733,733,n03976657,pole,pole,10
+734,734,n03977966,police_van,police van,10
+735,735,n03980874,poncho,poncho,10
+736,736,n03982430,pool_table,pool table,10
+737,737,n03983396,pop_bottle,pop bottle,10
+738,738,n03991062,pot,pot,10
+739,739,n03992509,potter's_wheel,potter's wheel,10
+740,740,n03995372,power_drill,power drill,10
+741,741,n03998194,prayer_rug,prayer rug,10
+742,742,n04004767,printer,printer,10
+743,743,n04005630,prison,prison,10
+744,744,n04008634,projectile,projectile,10
+745,745,n04009552,projector,projector,10
+746,746,n04019541,puck,puck,10
+747,747,n04023962,punching_bag,punching bag,10
+748,748,n04026417,purse,purse,10
+749,749,n04033901,quill,quill,10
+750,750,n04033995,quilt,quilt,10
+751,751,n04037443,racer,racer,10
+752,752,n04039381,racket,racket,10
+753,753,n04040759,radiator,radiator,10
+754,754,n04041544,radio,radio,10
+755,755,n04044716,radio_telescope,radio telescope,10
+756,756,n04049303,rain_barrel,rain barrel,10
+757,757,n04065272,recreational_vehicle,recreational vehicle,10
+758,758,n04067472,reel,reel,10
+759,759,n04069434,reflex_camera,reflex camera,10
+760,760,n04070727,refrigerator,refrigerator,10
+761,761,n04074963,remote_control,remote control,10
+762,762,n04081281,restaurant,restaurant,10
+763,763,n04086273,revolver,revolver,10
+764,764,n04090263,rifle,rifle,10
+765,765,n04099969,rocking_chair,rocking chair,10
+766,766,n04111531,rotisserie,rotisserie,10
+767,767,n04116512,rubber_eraser,rubber eraser,10
+768,768,n04118538,rugby_ball,rugby ball,10
+769,769,n04118776,rule,rule,10
+770,770,n04120489,running_shoe,running shoe,10
+771,771,n04125021,safe,safe,10
+772,772,n04127249,safety_pin,safety pin,10
+773,773,n04131690,saltshaker,saltshaker,10
+774,774,n04133789,sandal,sandal,10
+775,775,n04136333,sarong,sarong,10
+776,776,n04141076,sax,sax,10
+777,777,n04141327,scabbard,scabbard,10
+778,778,n04141975,scale,scale,10
+779,779,n04146614,school_bus,school bus,10
+780,780,n04147183,schooner,schooner,10
+781,781,n04149813,scoreboard,scoreboard,10
+782,782,n04152593,screen,screen,10
+783,783,n04153751,screw,screw,10
+784,784,n04154565,screwdriver,screwdriver,10
+785,785,n04162706,seat_belt,seat belt,10
+786,786,n04179913,sewing_machine,sewing machine,10
+787,787,n04192698,shield,shield,10
+788,788,n04200800,shoe_shop,shoe shop,10
+789,789,n04201297,shoji,shoji,10
+790,790,n04204238,shopping_basket,shopping basket,10
+791,791,n04204347,shopping_cart,shopping cart,10
+792,792,n04208210,shovel,shovel,10
+793,793,n04209133,shower_cap,shower cap,10
+794,794,n04209239,shower_curtain,shower curtain,10
+795,795,n04228054,ski,ski,10
+796,796,n04229816,ski_mask,ski mask,10
+797,797,n04235860,sleeping_bag,sleeping bag,10
+798,798,n04238763,slide_rule,slide rule,10
+799,799,n04239074,sliding_door,sliding door,10
+800,800,n04243546,slot,slot,10
+801,801,n04251144,snorkel,snorkel,10
+802,802,n04252077,snowmobile,snowmobile,10
+803,803,n04252225,snowplow,snowplow,10
+804,804,n04254120,soap_dispenser,soap dispenser,10
+805,805,n04254680,soccer_ball,soccer ball,10
+806,806,n04254777,sock,sock,10
+807,807,n04258138,solar_dish,solar dish,10
+808,808,n04259630,sombrero,sombrero,10
+809,809,n04263257,soup_bowl,soup bowl,10
+810,810,n04264628,space_bar,space bar,10
+811,811,n04265275,space_heater,space heater,10
+812,812,n04266014,space_shuttle,space shuttle,10
+813,813,n04270147,spatula,spatula,10
+814,814,n04273569,speedboat,speedboat,10
+815,815,n04275548,spider_web,spider web,10
+816,816,n04277352,spindle,spindle,10
+817,817,n04285008,sports_car,sports car,10
+818,818,n04286575,spotlight,spotlight,10
+819,819,n04296562,stage,stage,10
+820,820,n04310018,steam_locomotive,steam locomotive,10
+821,821,n04311004,steel_arch_bridge,steel arch bridge,10
+822,822,n04311174,steel_drum,steel drum,10
+823,823,n04317175,stethoscope,stethoscope,10
+824,824,n04325704,stole,stole,10
+825,825,n04326547,stone_wall,stone wall,10
+826,826,n04328186,stopwatch,stopwatch,10
+827,827,n04330267,stove,stove,10
+828,828,n04332243,strainer,strainer,10
+829,829,n04335435,streetcar,streetcar,10
+830,830,n04336792,stretcher,stretcher,10
+831,831,n04344873,studio_couch,studio couch,10
+832,832,n04346328,stupa,stupa,10
+833,833,n04347754,submarine,submarine,10
+834,834,n04350905,suit,suit,10
+835,835,n04355338,sundial,sundial,10
+836,836,n04355933,sunglass,sunglass,10
+837,837,n04356056,sunglasses,sunglasses,10
+838,838,n04357314,sunscreen,sunscreen,10
+839,839,n04366367,suspension_bridge,suspension bridge,10
+840,840,n04367480,swab,swab,10
+841,841,n04370456,sweatshirt,sweatshirt,10
+842,842,n04371430,swimming_trunks,swimming trunks,10
+843,843,n04371774,swing,swing,10
+844,844,n04372370,switch,switch,10
+845,845,n04376876,syringe,syringe,10
+846,846,n04380533,table_lamp,table lamp,10
+847,847,n04389033,tank,tank,10
+848,848,n04392985,tape_player,tape player,10
+849,849,n04398044,teapot,teapot,10
+850,850,n04399382,teddy,teddy,10
+851,851,n04404412,television,television,10
+852,852,n04409515,tennis_ball,tennis ball,10
+853,853,n04417672,thatch,thatch,10
+854,854,n04418357,theater_curtain,theater curtain,10
+855,855,n04423845,thimble,thimble,10
+856,856,n04428191,thresher,thresher,10
+857,857,n04429376,throne,throne,10
+858,858,n04435653,tile_roof,tile roof,10
+859,859,n04442312,toaster,toaster,10
+860,860,n04443257,tobacco_shop,tobacco shop,10
+861,861,n04447861,toilet_seat,toilet seat,10
+862,862,n04456115,torch,torch,10
+863,863,n04458633,totem_pole,totem pole,10
+864,864,n04461696,tow_truck,tow truck,10
+865,865,n04462240,toyshop,toyshop,10
+866,866,n04465501,tractor,tractor,10
+867,867,n04467665,trailer_truck,trailer truck,10
+868,868,n04476259,tray,tray,10
+869,869,n04479046,trench_coat,trench coat,10
+870,870,n04482393,tricycle,tricycle,10
+871,871,n04483307,trimaran,trimaran,10
+872,872,n04485082,tripod,tripod,10
+873,873,n04486054,triumphal_arch,triumphal arch,10
+874,874,n04487081,trolleybus,trolleybus,10
+875,875,n04487394,trombone,trombone,10
+876,876,n04493381,tub,tub,10
+877,877,n04501370,turnstile,turnstile,10
+878,878,n04505470,typewriter_keyboard,typewriter keyboard,10
+879,879,n04507155,umbrella,umbrella,10
+880,880,n04509417,unicycle,unicycle,10
+881,881,n04515003,upright,upright,10
+882,882,n04517823,vacuum,vacuum,10
+883,883,n04522168,vase,vase,10
+884,884,n04523525,vault,vault,10
+885,885,n04525038,velvet,velvet,10
+886,886,n04525305,vending_machine,vending machine,10
+887,887,n04532106,vestment,vestment,10
+888,888,n04532670,viaduct,viaduct,10
+889,889,n04536866,violin,violin,10
+890,890,n04540053,volleyball,volleyball,10
+891,891,n04542943,waffle_iron,waffle iron,10
+892,892,n04548280,wall_clock,wall clock,10
+893,893,n04548362,wallet,wallet,10
+894,894,n04550184,wardrobe,wardrobe,10
+895,895,n04552348,warplane,warplane,10
+896,896,n04553703,washbasin,washbasin,10
+897,897,n04554684,washer,washer,10
+898,898,n04557648,water_bottle,water bottle,10
+899,899,n04560804,water_jug,water jug,10
+900,900,n04562935,water_tower,water tower,10
+901,901,n04579145,whiskey_jug,whiskey jug,10
+902,902,n04579432,whistle,whistle,10
+903,903,n04584207,wig,wig,10
+904,904,n04589890,window_screen,window screen,10
+905,905,n04590129,window_shade,window shade,10
+906,906,n04591157,Windsor_tie,Windsor tie,10
+907,907,n04591713,wine_bottle,wine bottle,10
+908,908,n04592741,wing,wing,10
+909,909,n04596742,wok,wok,10
+910,910,n04597913,wooden_spoon,wooden spoon,10
+911,911,n04599235,wool,wool,10
+912,912,n04604644,worm_fence,worm fence,10
+913,913,n04606251,wreck,wreck,10
+914,914,n04612504,yawl,yawl,10
+915,915,n04613696,yurt,yurt,10
+916,916,n06359193,web_site,web site,10
+917,917,n06596364,comic_book,comic book,10
+918,918,n06785654,crossword_puzzle,crossword puzzle,10
+919,919,n06794110,street_sign,street sign,10
+920,920,n06874185,traffic_light,traffic light,10
+921,921,n07248320,book_jacket,book jacket,10
+922,922,n07565083,menu,menu,10
+923,923,n07579787,plate,plate,10
+924,924,n07583066,guacamole,guacamole,10
+925,925,n07584110,consomme,consomme,10
+926,926,n07590611,hot_pot,hot pot,10
+927,927,n07613480,trifle,trifle,10
+928,928,n07614500,ice_cream,ice cream,10
+929,929,n07615774,ice_lolly,ice lolly,10
+930,930,n07684084,French_loaf,French loaf,10
+931,931,n07693725,bagel,bagel,10
+932,932,n07695742,pretzel,pretzel,10
+933,933,n07697313,cheeseburger,cheeseburger,10
+934,934,n07697537,hotdog,hotdog,10
+935,935,n07711569,mashed_potato,mashed potato,10
+936,936,n07714571,head_cabbage,head cabbage,10
+937,937,n07714990,broccoli,broccoli,10
+938,938,n07715103,cauliflower,cauliflower,10
+939,939,n07716358,zucchini,zucchini,10
+940,940,n07716906,spaghetti_squash,spaghetti squash,10
+941,941,n07717410,acorn_squash,acorn squash,10
+942,942,n07717556,butternut_squash,butternut squash,10
+943,943,n07718472,cucumber,cucumber,10
+944,944,n07718747,artichoke,artichoke,10
+945,945,n07720875,bell_pepper,bell pepper,10
+946,946,n07730033,cardoon,cardoon,10
+947,947,n07734744,mushroom,mushroom,10
+948,948,n07742313,Granny_Smith,Granny Smith,10
+949,949,n07745940,strawberry,strawberry,10
+950,950,n07747607,orange,orange,10
+951,951,n07749582,lemon,lemon,10
+952,952,n07753113,fig,fig,10
+953,953,n07753275,pineapple,pineapple,10
+954,954,n07753592,banana,banana,10
+955,955,n07754684,jackfruit,jackfruit,10
+956,956,n07760859,custard_apple,custard apple,10
+957,957,n07768694,pomegranate,pomegranate,10
+958,958,n07802026,hay,hay,10
+959,959,n07831146,carbonara,carbonara,10
+960,960,n07836838,chocolate_sauce,chocolate sauce,10
+961,961,n07860988,dough,dough,10
+962,962,n07871810,meat_loaf,meat loaf,10
+963,963,n07873807,pizza,pizza,10
+964,964,n07875152,potpie,potpie,10
+965,965,n07880968,burrito,burrito,10
+966,966,n07892512,red_wine,red wine,10
+967,967,n07920052,espresso,espresso,10
+968,968,n07930864,cup,cup,10
+969,969,n07932039,eggnog,eggnog,10
+970,970,n09193705,alp,alp,10
+971,971,n09229709,bubble,bubble,10
+972,972,n09246464,cliff,cliff,10
+973,973,n09256479,coral_reef,coral reef,10
+974,974,n09288635,geyser,geyser,10
+975,975,n09332890,lakeside,lakeside,10
+976,976,n09399592,promontory,promontory,10
+977,977,n09421951,sandbar,sandbar,10
+978,978,n09428293,seashore,seashore,10
+979,979,n09468604,valley,valley,10
+980,980,n09472597,volcano,volcano,10
+981,981,n09835506,ballplayer,ballplayer,10
+982,982,n10148035,groom,groom,10
+983,983,n10565667,scuba_diver,scuba diver,10
+984,984,n11879895,rapeseed,rapeseed,10
+985,985,n11939491,daisy,daisy,10
+986,986,n12057211,yellow_lady's_slipper,yellow lady's slipper,10
+987,987,n12144580,corn,corn,10
+988,988,n12267677,acorn,acorn,10
+989,989,n12620546,hip,hip,10
+990,990,n12768682,buckeye,buckeye,10
+991,991,n12985857,coral_fungus,coral fungus,10
+992,992,n12998815,agaric,agaric,10
+993,993,n13037406,gyromitra,gyromitra,10
+994,994,n13040303,stinkhorn,stinkhorn,10
+995,995,n13044778,earthstar,earthstar,10
+996,996,n13052670,hen-of-the-woods,hen-of-the-woods,10
+997,997,n13054560,bolete,bolete,10
+998,998,n13133613,ear,ear,10
+999,999,n15075141,toilet_tissue,toilet tissue,10

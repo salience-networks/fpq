@@ -1,0 +1,5 @@
+{"stem": "resnet50", "family": "tv", "build": "resnet50_q8", "lib": "artifacts/families/resnet50_q8/resnet50_q8.dll", "floor_acts": ["silu", "relu", "relu6", "hardswish", "sigmoid", "hardsigmoid"], "taps": false, "once": true, "int8_layers": 83, "compile_s": 160.2, "out0": {"shape": [1, 1000], "max_abs": 0.10919189453125, "mean_abs": 0.01702182401542086, "max_ref": 6.0303497314453125, "top1_same":
+self-check 6 threads: {"stem": "resnet50", "a": "artifacts\\families\\resnet50_q8\\resnet50_q8.dll", "b": "artifacts\\families\\resnet50_q8\\resnet50_q8.dll", "comparisons": 10, "bitexact": 10, "max_abs": 0}
+self-check 8 threads: {"stem": "resnet50", "a": "artifacts\\families\\resnet50_q8\\resnet50_q8.dll", "b": "artifacts\\families\\resnet50_q8\\resnet50_q8.dll", "comparisons": 10, "bitexact": 10, "max_abs": 0}
+resnet50 q8: rc=0 36s {"stem": "resnet50", "engine": "native", "tag": "resnet50_native_resnet50_q8", "n": 2000, "top1": 69.1, "top5": 88.85, "threads": 6, "infer_s": 22.5, "wall_s": 33.8, "dataset": "ImageNetV2 MatchedFrequency (datasets/imagenetv2-mf/val)", "lib": "artifacts/families/resnet50_q8/resnet50_q8.dll", "date": "2026-12-13T19:49:21"}
+

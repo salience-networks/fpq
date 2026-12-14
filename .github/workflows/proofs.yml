@@ -1,0 +1,36 @@
+name: Lean proofs
+
+# Rebuilds the Lean 4 development from a clean checkout (Mathlib from its build cache), audits the axioms of every
+# theorem in the Proofs library and recounts the theorem declarations the paper reports.
+
+on:
+  push:
+    paths: ["proofs/**", ".github/workflows/proofs.yml"]
+  pull_request:
+    paths: ["proofs/**", ".github/workflows/proofs.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  proofs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v7
+      - name: lake build (Lean v4.37.0-rc2, Mathlib v4.37.0-rc2)
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: proofs
+      - name: No sorry in the sources
+        run: "! grep -rn --include=*.lean -w sorry proofs/Proofs proofs/Proofs.lean"
+      - name: Axiom audit (only propext, Classical.choice and Quot.sound)
+        working-directory: proofs
+        run: |
+          lake env lean AxiomAudit.lean | tee axiom-audit.txt
+          grep -q "theorems using other axioms: 0" axiom-audit.txt
+      - name: Theorem count (the paper reports 193)
+        run: |
+          python3 proofs/count_theorems.py | tee count.txt
+          grep -Eq "^total +193$" count.txt

@@ -1,0 +1,34 @@
+### 2026-12-12 06:22:59 n 1 thread, thread cycle time (machine under ~14 cores of foreign WSL load)
+research\band_bench.py:133: RuntimeWarning: All-NaN slice encountered
+  best = np.nanmin(tq, axis=0) if qsel.any() else tq[0]  # [build, image]: minimum over the passes
+timing by thread cycle time: 3682.524 G cycles per s
+1 threads, 100 images x 4 passes, chunks of 10: 6/40 rounds quiet (foreign load < 2.5 cores in every block; per block median 3.46, max 22.11); waited 118 s of 132 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                       60 images:  yolo26n_q8gptq_r13rfw.dll  13.696 ms  yolo26n_q8gptq_r13b.dll  12.715 ms  | B - A: mean -0.982 ms (-7.2%), median -1.174
+    landscape (pad rows)      44 images:  yolo26n_q8gptq_r13rfw.dll  13.708 ms  yolo26n_q8gptq_r13b.dll  12.374 ms  | B - A: mean -1.334 ms (-9.7%), median -1.370
+    portrait (pad columns)    14 images:  yolo26n_q8gptq_r13rfw.dll  13.679 ms  yolo26n_q8gptq_r13b.dll  13.659 ms  | B - A: mean -0.019 ms (-0.1%), median -0.020
+    square (no padding)        2 images:  yolo26n_q8gptq_r13rfw.dll  13.571 ms  yolo26n_q8gptq_r13b.dll  13.612 ms  | B - A: mean +0.042 ms (+0.3%), median +0.042
+      pad rows   1- 59:   1 images, A  13.622 ms, B - A -0.082 ms (-0.6%)
+      pad rows  60-119:   1 images, A  13.541 ms, B - A -0.504 ms (-3.7%)
+      pad rows 120-199:  18 images, A  13.741 ms, B - A -1.172 ms (-8.5%)
+      pad rows 200-640:  24 images, A  13.693 ms, B - A -1.543 ms (-11.3%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo26n_q8gptq_r13rfw.dll  13.590 ms  yolo26n_q8gptq_r13b.dll  12.600 ms  | B - A: mean -0.990 ms (-7.3%), median -1.144
+    landscape (pad rows)      75 images:  yolo26n_q8gptq_r13rfw.dll  13.586 ms  yolo26n_q8gptq_r13b.dll  12.266 ms  | B - A: mean -1.321 ms (-9.7%), median -1.393
+    portrait (pad columns)    22 images:  yolo26n_q8gptq_r13rfw.dll  13.607 ms  yolo26n_q8gptq_r13b.dll  13.606 ms  | B - A: mean -0.001 ms (-0.0%), median -0.031
+    square (no padding)        3 images:  yolo26n_q8gptq_r13rfw.dll  13.553 ms  yolo26n_q8gptq_r13b.dll  13.595 ms  | B - A: mean +0.042 ms (+0.3%), median +0.031
+      pad rows   1- 59:   1 images, A  13.605 ms, B - A -0.201 ms (-1.5%)
+      pad rows  60-119:   1 images, A  13.541 ms, B - A -0.504 ms (-3.7%)
+      pad rows 120-199:  31 images, A  13.596 ms, B - A -1.078 ms (-7.9%)
+      pad rows 200-640:  42 images, A  13.580 ms, B - A -1.546 ms (-11.4%)
+timing by thread cycle time: 3683.605 G cycles per s
+1 threads, single images, 20 rounds x 10 inferences per build
+  image 7 000000022935.jpg (pad rows 80 + 80, columns 0 + 0): 5/20 rounds of 10 quiet (foreign load per block median 2.27, max 21.38 cores)
+    [quiet rounds] yolo26n_q8gptq_r13rfw.dll      median  13.653 ms  min  13.583  paired vs A   +0.0%  (median - A's median +0.000 ms)
+    [quiet rounds] yolo26n_q8gptq_r13b.dll        median  12.704 ms  min  12.530  paired vs A   -7.1%  (median - A's median -0.949 ms)
+    [all rounds] yolo26n_q8gptq_r13rfw.dll      median  13.672 ms  min  13.509  paired vs A   +0.0%  (median - A's median +0.000 ms)
+    [all rounds] yolo26n_q8gptq_r13b.dll        median  12.662 ms  min  12.508  paired vs A   -7.4%  (median - A's median -1.010 ms)
+  image 10 000000030504.jpg (pad rows 0 + 0, columns 80 + 80): 0/20 rounds of 10 quiet (foreign load per block median 16.53, max 22.78 cores)
+    [quiet rounds] no data
+    [all rounds] yolo26n_q8gptq_r13rfw.dll      median  14.021 ms  min  13.470  paired vs A   +0.0%  (median - A's median +0.000 ms)
+    [all rounds] yolo26n_q8gptq_r13b.dll        median  13.952 ms  min  13.481  paired vs A   -0.2%  (median - A's median -0.069 ms)

@@ -1,0 +1,2 @@
+{"weights": "yolo26n_48all.pt", "variant": "r16_48all", "engine": "torch", "lib": null, "images": 5000, "rect": 0, "map50_95": 0.00038223085129025726, "map50": 0.0006612182509459737, "seconds": 129.7}
+{"weights": "yolo26n_48w128.pt", "variant": "r16_48w128", "engine": "torch", "lib": null, "images": 5000, "rect": 0, "map50_95": 0.08217607043722555, "map50": 0.12283005095185817, "seconds": 133.6}

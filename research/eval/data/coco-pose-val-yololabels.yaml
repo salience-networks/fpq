@@ -1,0 +1,29 @@
+# COCO val2017 person keypoints, 17 keypoints (built by research/eval/data/prepare_coco_pose.py)
+# Labels: Ultralytics coco2017labels-pose.zip (val2017 part). Images: hard links to datasets/coco/images/val2017.
+# List not named val2017.txt: scored against the YOLO keypoint labels (label check, no COCO JSON).
+path: datasets/coco-pose
+train: val2017_yololabels.txt  # placeholder: validation-only dataset, Ultralytics requires a train key
+val: val2017_yololabels.txt
+kpt_shape: [17, 3]
+flip_idx: [0, 2, 1, 4, 3, 6, 5, 8, 7, 10, 9, 12, 11, 14, 13, 16, 15]
+names:
+  0: person
+kpt_names:
+  0:
+    - nose
+    - left_eye
+    - right_eye
+    - left_ear
+    - right_ear
+    - left_shoulder
+    - right_shoulder
+    - left_elbow
+    - right_elbow
+    - left_wrist
+    - right_wrist
+    - left_hip
+    - right_hip
+    - left_knee
+    - right_knee
+    - left_ankle
+    - right_ankle

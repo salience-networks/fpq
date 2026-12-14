@@ -1,0 +1,4 @@
+finite inputs 4278190080: min output -0.278455645 at x=-1.2807132, outputs below -0.28: 0, non-finite outputs: 0
+max grid-relative error 255|y - silu|/(max(y,0)+0.28) = 0.0590 code steps at x=-2.00657821
+max |y - silu| on |x| < 16 = 6.4835e-05 at x=2.00657868 (0.0590 code steps on the smallest grid)
+x = +inf, -inf, 3e38, -3e38, 1e30, -1e30, 0, -0  ->  nan nan 3e+38 0 1e+30 0 5.04979e-06 5.04979e-06

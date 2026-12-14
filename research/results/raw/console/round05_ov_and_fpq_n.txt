@@ -1,0 +1,14 @@
+# Round 5, YOLO26n, square input: OpenVINO fp32/int8 and the FPQ build of that session (paper Table 3).
+# Printed to the console during the run and not saved to a file at the time; copied verbatim from the run log.
+# Command:
+# cd "" && toolchain/ov/Scripts/python.exe research/ov/ov_bench.py artifacts/ov/yolo26n_int8/model.xml artifacts/ov/yolo26n_fp32/model.xml --threads 1,8,16 --pin --json research/results/ov_bench.jsonl 2>&1 | tail -8 && toolchain/py/Scripts/python.exe research/qbench.py artifacts/qnative/yolo26n_q8gptq_r4/yolo26n_q8gptq_r4.dll --threads 1,8,16 --pin 2>&1 | tail -3
+
+artifacts/ov/yolo26n_int8/model.xml      T= 1  median   21.68 ms  min   21.15  p90   22.33  {'INFERENCE_NUM_THREADS': '1', 'NUM_STREAMS': '1', 'INFERENCE_PRECISION_HINT': "<Type: 'float32'>"}
+artifacts/ov/yolo26n_fp32/model.xml      T= 1  median   46.46 ms  min   46.00  p90   47.06  {'INFERENCE_NUM_THREADS': '1', 'NUM_STREAMS': '1', 'INFERENCE_PRECISION_HINT': "<Type: 'float32'>"}
+artifacts/ov/yolo26n_int8/model.xml      T= 8  median    4.05 ms  min    3.85  p90    5.37  {'INFERENCE_NUM_THREADS': '8', 'NUM_STREAMS': '1', 'INFERENCE_PRECISION_HINT': "<Type: 'float32'>"}
+artifacts/ov/yolo26n_fp32/model.xml      T= 8  median    7.66 ms  min    7.25  p90    9.52  {'INFERENCE_NUM_THREADS': '8', 'NUM_STREAMS': '1', 'INFERENCE_PRECISION_HINT': "<Type: 'float32'>"}
+artifacts/ov/yolo26n_int8/model.xml      T=16  median    5.53 ms  min    4.92  p90    7.11  {'INFERENCE_NUM_THREADS': '16', 'NUM_STREAMS': '1', 'INFERENCE_PRECISION_HINT': "<Type: 'float32'>"}
+artifacts/ov/yolo26n_fp32/model.xml      T=16  median    8.71 ms  min    8.02  p90    9.50  {'INFERENCE_NUM_THREADS': '16', 'NUM_STREAMS': '1', 'INFERENCE_PRECISION_HINT': "<Type: 'float32'>"}
+yolo26n_q8gptq_r4.dll        T= 1  median   16.02 ms  min   15.82  p90   16.23
+yolo26n_q8gptq_r4.dll        T= 8  median    2.76 ms  min    2.68  p90    3.27
+yolo26n_q8gptq_r4.dll        T=16  median    2.32 ms  min    2.19  p90    2.56

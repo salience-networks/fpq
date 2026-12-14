@@ -1,0 +1,17 @@
+{"stem": "resnet18", "a": "artifacts\\families\\resnet18_q8\\resnet18_q8.dll", "b": "artifacts\\families\\resnet18_q8_a3\\resnet18_q8_a3.dll", "comparisons": 10, "bitexact": 10, "max_abs": 0}
+FAILED rc=2: research\families\build.py resnet18 --codes artifacts\families\resnet18_q8\codes.npz --suffix _flat --cflags -DQ8_FLAT_KXK
+
+usage: build.py [-h] [--fp32] [--codes CODES] [--suffix SUFFIX] [--attn ATTN]
+                [--no-rfw] [--wino] [--cflags CFLAGS] [--threads THREADS]
+                [--floor-acts FLOOR_ACTS]
+                stem
+build.py: error: argument --cflags: expected one argument
+
+FAILED rc=2: research\families\build.py resnet50 --codes artifacts\families\resnet50_q8\codes.npz --suffix _flat --cflags -DQ8_FLAT_KXK
+
+usage: build.py [-h] [--fp32] [--codes CODES] [--suffix SUFFIX] [--attn ATTN]
+                [--no-rfw] [--wino] [--cflags CFLAGS] [--threads THREADS]
+                [--floor-acts FLOOR_ACTS]
+                stem
+build.py: error: argument --cflags: expected one argument
+

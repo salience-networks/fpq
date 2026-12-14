@@ -1,0 +1,8 @@
+# Text files are stored with LF line endings; binary formats are never converted.
+* text=auto
+*.npz binary
+*.pdf binary
+*.bin binary
+*.png binary
+*.jpg binary
+*.sh text eol=lf

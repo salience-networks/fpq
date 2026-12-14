@@ -1,0 +1,2 @@
+inputs 4278190082 (NaN skipped): min output -0.278461576 at x=-1.27791297, outputs below -0.28: 0, non-finite: 0
+max |silu_hat - silu| = 1.8044e-05 at x=4.99999619  =>  <= 0.0164 code steps on every floor-pinned grid

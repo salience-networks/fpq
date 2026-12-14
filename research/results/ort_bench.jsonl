@@ -1,0 +1,6 @@
+{"model": "artifacts/ort/yolo26n_int8.onnx", "threads": 1, "median_ms": 24.29439999832539, "min_ms": 23.891399992862716, "p90_ms": 25.18289998988621, "n": 82, "ort": "1.32.0"}
+{"model": "models/yolo26n_e2e.onnx", "threads": 1, "median_ms": 46.946799993747845, "min_ms": 46.447700005955994, "p90_ms": 47.55000000295695, "n": 43, "ort": "1.32.0"}
+{"model": "artifacts/ort/yolo26n_int8.onnx", "threads": 8, "median_ms": 8.41480000235606, "min_ms": 8.056399994529784, "p90_ms": 12.201200006529689, "n": 209, "ort": "1.32.0"}
+{"model": "models/yolo26n_e2e.onnx", "threads": 8, "median_ms": 9.903049998683855, "min_ms": 9.524599998258054, "p90_ms": 12.163499995949678, "n": 190, "ort": "1.32.0"}
+{"model": "artifacts/ort/yolo26n_int8.onnx", "threads": 16, "median_ms": 8.250599988969043, "min_ms": 7.811899995431304, "p90_ms": 8.931400006986223, "n": 239, "ort": "1.32.0"}
+{"model": "models/yolo26n_e2e.onnx", "threads": 16, "median_ms": 9.161299996776506, "min_ms": 8.620399996289052, "p90_ms": 9.874099996523, "n": 215, "ort": "1.32.0"}

@@ -1,0 +1,184 @@
+### 2026-12-12 06:35:01 sw: A yolo26s_q8gptq_r13w2r, B yolo26s_q8gptq_r13bw; threads 1, 2 passes/rounds, --n 50 --cycles (65 s; gate: up to 5 s of waiting for quiet per round)
+timing by thread cycle time: 3683.506 G cycles per s
+1 threads, 50 images x 2 passes, chunks of 10: 0/10 rounds quiet (foreign load < 2.5 cores in every block; per block median 16.50, max 19.60); waited 50 s of 62 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    no data
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                       50 images:  yolo26s_q8gptq_r13w2r.dll  42.534 ms  yolo26s_q8gptq_r13bw.dll  40.209 ms  | B - A: mean -2.326 ms (-5.5%), median -2.480
+    landscape (pad rows)      36 images:  yolo26s_q8gptq_r13w2r.dll  42.434 ms  yolo26s_q8gptq_r13bw.dll  39.072 ms  | B - A: mean -3.362 ms (-7.9%), median -3.703
+    portrait (pad columns)    12 images:  yolo26s_q8gptq_r13w2r.dll  42.671 ms  yolo26s_q8gptq_r13bw.dll  43.186 ms  | B - A: mean +0.515 ms (+1.2%), median +0.004
+    square (no padding)        2 images:  yolo26s_q8gptq_r13w2r.dll  43.512 ms  yolo26s_q8gptq_r13bw.dll  42.798 ms  | B - A: mean -0.714 ms (-1.6%), median -0.714
+      pad rows   1- 59:   1 images, A  42.671 ms, B - A -0.511 ms (-1.2%)
+      pad rows  60-119:   1 images, A  41.532 ms, B - A +2.318 ms (+5.6%)
+      pad rows 120-199:  16 images, A  42.387 ms, B - A -2.635 ms (-6.2%)
+      pad rows 200-640:  18 images, A  42.513 ms, B - A -4.482 ms (-10.5%)
+### 2026-12-12 06:36:34 sw: A yolo26s_q8gptq_r13w2r, B yolo26s_q8gptq_r13bw; threads 1, 8 passes/rounds, --single 7,10 --k 5 --cycles (93 s; gate: up to 5 s of waiting for quiet per round)
+timing by thread cycle time: 3683.874 G cycles per s
+1 threads, single images, 8 rounds x 5 inferences per build
+  image 7 000000022935.jpg (pad rows 80 + 80, columns 0 + 0): 0/8 rounds of 5 quiet (foreign load per block median 17.51, max 22.81 cores)
+    [quiet rounds] no data
+    [all rounds] yolo26s_q8gptq_r13w2r.dll      median  43.414 ms  min  41.405  paired vs A   +0.0%  (median - A's median +0.000 ms)
+    [all rounds] yolo26s_q8gptq_r13bw.dll       median  40.379 ms  min  38.777  paired vs A   -7.9%  (median - A's median -3.035 ms)
+  image 10 000000030504.jpg (pad rows 0 + 0, columns 80 + 80): 1/8 rounds of 5 quiet (foreign load per block median 17.52, max 21.88 cores)
+    [quiet rounds] yolo26s_q8gptq_r13w2r.dll      median  41.941 ms  min  41.884  paired vs A   +0.0%  (median - A's median +0.000 ms)
+    [quiet rounds] yolo26s_q8gptq_r13bw.dll       median  41.980 ms  min  41.932  paired vs A   +0.1%  (median - A's median +0.039 ms)
+    [all rounds] yolo26s_q8gptq_r13w2r.dll      median  42.152 ms  min  41.471  paired vs A   +0.0%  (median - A's median +0.000 ms)
+    [all rounds] yolo26s_q8gptq_r13bw.dll       median  42.873 ms  min  41.441  paired vs A   +2.2%  (median - A's median +0.721 ms)
+### 2026-12-12 06:54:15 sw: A yolo26s_q8gptq_r13w2r, B yolo26s_q8gptq_r13bw; threads 8, 2 passes/rounds, --n 100 (15 s; gate: up to 20 s of waiting for quiet per round)
+8 threads, 100 images x 2 passes, chunks of 10: 17/20 rounds quiet (foreign load < 2.5 cores in every block; per block median 1.00, max 6.47); waited 9 s of 13 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo26s_q8gptq_r13w2r.dll   6.742 ms  yolo26s_q8gptq_r13bw.dll   6.482 ms  | B - A: mean -0.261 ms (-3.9%), median -0.362
+    landscape (pad rows)      75 images:  yolo26s_q8gptq_r13w2r.dll   6.721 ms  yolo26s_q8gptq_r13bw.dll   6.354 ms  | B - A: mean -0.367 ms (-5.5%), median -0.438
+    portrait (pad columns)    22 images:  yolo26s_q8gptq_r13w2r.dll   6.727 ms  yolo26s_q8gptq_r13bw.dll   6.894 ms  | B - A: mean +0.167 ms (+2.5%), median -0.007
+    square (no padding)        3 images:  yolo26s_q8gptq_r13w2r.dll   7.389 ms  yolo26s_q8gptq_r13bw.dll   6.654 ms  | B - A: mean -0.735 ms (-9.9%), median -0.703
+      pad rows   1- 59:   1 images, A   6.655 ms, B - A +0.025 ms (+0.4%)
+      pad rows  60-119:   1 images, A   6.670 ms, B - A -0.119 ms (-1.8%)
+      pad rows 120-199:  31 images, A   6.752 ms, B - A -0.308 ms (-4.6%)
+      pad rows 200-640:  42 images, A   6.701 ms, B - A -0.426 ms (-6.4%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo26s_q8gptq_r13w2r.dll   6.707 ms  yolo26s_q8gptq_r13bw.dll   6.385 ms  | B - A: mean -0.322 ms (-4.8%), median -0.362
+    landscape (pad rows)      75 images:  yolo26s_q8gptq_r13w2r.dll   6.701 ms  yolo26s_q8gptq_r13bw.dll   6.299 ms  | B - A: mean -0.402 ms (-6.0%), median -0.438
+    portrait (pad columns)    22 images:  yolo26s_q8gptq_r13w2r.dll   6.644 ms  yolo26s_q8gptq_r13bw.dll   6.644 ms  | B - A: mean +0.000 ms (+0.0%), median -0.007
+    square (no padding)        3 images:  yolo26s_q8gptq_r13w2r.dll   7.327 ms  yolo26s_q8gptq_r13bw.dll   6.654 ms  | B - A: mean -0.673 ms (-9.2%), median -0.518
+      pad rows   1- 59:   1 images, A   6.655 ms, B - A +0.025 ms (+0.4%)
+      pad rows  60-119:   1 images, A   6.670 ms, B - A -0.119 ms (-1.8%)
+      pad rows 120-199:  31 images, A   6.709 ms, B - A -0.379 ms (-5.7%)
+      pad rows 200-640:  42 images, A   6.696 ms, B - A -0.435 ms (-6.5%)
+### 2026-12-12 06:54:30 sw: A yolo26s_q8gptq_r13w2r, B yolo26s_q8gptq_r13bw; threads 16, 2 passes/rounds, --n 100 (15 s; gate: up to 20 s of waiting for quiet per round)
+16 threads, 100 images x 2 passes, chunks of 10: 17/20 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.54, max 4.87); waited 10 s of 13 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                       90 images:  yolo26s_q8gptq_r13w2r.dll   5.494 ms  yolo26s_q8gptq_r13bw.dll   5.229 ms  | B - A: mean -0.265 ms (-4.8%), median -0.280
+    landscape (pad rows)      69 images:  yolo26s_q8gptq_r13w2r.dll   5.499 ms  yolo26s_q8gptq_r13bw.dll   5.141 ms  | B - A: mean -0.358 ms (-6.5%), median -0.359
+    portrait (pad columns)    19 images:  yolo26s_q8gptq_r13w2r.dll   5.472 ms  yolo26s_q8gptq_r13bw.dll   5.526 ms  | B - A: mean +0.054 ms (+1.0%), median +0.049
+    square (no padding)        2 images:  yolo26s_q8gptq_r13w2r.dll   5.532 ms  yolo26s_q8gptq_r13bw.dll   5.436 ms  | B - A: mean -0.096 ms (-1.7%), median -0.096
+      pad rows   1- 59:   1 images, A   5.768 ms, B - A +0.031 ms (+0.5%)
+      pad rows  60-119:   1 images, A   5.767 ms, B - A -0.692 ms (-12.0%)
+      pad rows 120-199:  27 images, A   5.519 ms, B - A -0.327 ms (-5.9%)
+      pad rows 200-640:  40 images, A   5.472 ms, B - A -0.380 ms (-6.9%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo26s_q8gptq_r13w2r.dll   5.477 ms  yolo26s_q8gptq_r13bw.dll   5.221 ms  | B - A: mean -0.257 ms (-4.7%), median -0.281
+    landscape (pad rows)      75 images:  yolo26s_q8gptq_r13w2r.dll   5.483 ms  yolo26s_q8gptq_r13bw.dll   5.128 ms  | B - A: mean -0.354 ms (-6.5%), median -0.341
+    portrait (pad columns)    22 images:  yolo26s_q8gptq_r13w2r.dll   5.445 ms  yolo26s_q8gptq_r13bw.dll   5.509 ms  | B - A: mean +0.064 ms (+1.2%), median +0.041
+    square (no padding)        3 images:  yolo26s_q8gptq_r13w2r.dll   5.572 ms  yolo26s_q8gptq_r13bw.dll   5.415 ms  | B - A: mean -0.157 ms (-2.8%), median -0.131
+      pad rows   1- 59:   1 images, A   5.228 ms, B - A +0.535 ms (+10.2%)
+      pad rows  60-119:   1 images, A   5.767 ms, B - A -0.692 ms (-12.0%)
+      pad rows 120-199:  31 images, A   5.507 ms, B - A -0.337 ms (-6.1%)
+      pad rows 200-640:  42 images, A   5.465 ms, B - A -0.380 ms (-7.0%)
+### 2026-12-12 06:54:41 sw: A yolo26s_q8gptq_r13w2r, B yolo26s_q8gptq_r13bw; threads 8, 8 passes/rounds, --single 7,10 --k 10 (11 s; gate: up to 20 s of waiting for quiet per round)
+8 threads, single images, 8 rounds x 10 inferences per build
+  image 7 000000022935.jpg (pad rows 80 + 80, columns 0 + 0): 6/8 rounds of 10 quiet (foreign load per block median 0.84, max 3.95 cores)
+    [quiet rounds] yolo26s_q8gptq_r13w2r.dll      median   6.744 ms  min   6.550  paired vs A   +0.0%  (median - A's median +0.000 ms)
+    [quiet rounds] yolo26s_q8gptq_r13bw.dll       median   6.280 ms  min   6.191  paired vs A   -7.9%  (median - A's median -0.465 ms)
+    [all rounds] yolo26s_q8gptq_r13w2r.dll      median   6.742 ms  min   6.550  paired vs A   +0.0%  (median - A's median +0.000 ms)
+    [all rounds] yolo26s_q8gptq_r13bw.dll       median   6.297 ms  min   6.191  paired vs A   -7.9%  (median - A's median -0.445 ms)
+  image 10 000000030504.jpg (pad rows 0 + 0, columns 80 + 80): 8/8 rounds of 10 quiet (foreign load per block median 0.43, max 1.12 cores)
+    [quiet rounds] yolo26s_q8gptq_r13w2r.dll      median   6.683 ms  min   6.555  paired vs A   +0.0%  (median - A's median +0.000 ms)
+    [quiet rounds] yolo26s_q8gptq_r13bw.dll       median   6.649 ms  min   6.539  paired vs A   -3.6%  (median - A's median -0.034 ms)
+    [all rounds] yolo26s_q8gptq_r13w2r.dll      median   6.683 ms  min   6.555  paired vs A   +0.0%  (median - A's median +0.000 ms)
+    [all rounds] yolo26s_q8gptq_r13bw.dll       median   6.649 ms  min   6.539  paired vs A   -3.6%  (median - A's median -0.034 ms)
+### 2026-12-12 06:54:52 sw: A yolo26s_q8gptq_r13w2r, B yolo26s_q8gptq_r13bw; threads 16, 8 passes/rounds, --single 7,10 --k 10 (11 s; gate: up to 20 s of waiting for quiet per round)
+16 threads, single images, 8 rounds x 10 inferences per build
+  image 7 000000022935.jpg (pad rows 80 + 80, columns 0 + 0): 7/8 rounds of 10 quiet (foreign load per block median 0.55, max 4.60 cores)
+    [quiet rounds] yolo26s_q8gptq_r13w2r.dll      median   5.471 ms  min   5.225  paired vs A   +0.0%  (median - A's median +0.000 ms)
+    [quiet rounds] yolo26s_q8gptq_r13bw.dll       median   5.203 ms  min   4.920  paired vs A   -5.2%  (median - A's median -0.267 ms)
+    [all rounds] yolo26s_q8gptq_r13w2r.dll      median   5.462 ms  min   5.225  paired vs A   +0.0%  (median - A's median +0.000 ms)
+    [all rounds] yolo26s_q8gptq_r13bw.dll       median   5.227 ms  min   4.920  paired vs A   -4.3%  (median - A's median -0.234 ms)
+  image 10 000000030504.jpg (pad rows 0 + 0, columns 80 + 80): 7/8 rounds of 10 quiet (foreign load per block median 0.39, max 5.00 cores)
+    [quiet rounds] yolo26s_q8gptq_r13w2r.dll      median   5.464 ms  min   5.166  paired vs A   +0.0%  (median - A's median +0.000 ms)
+    [quiet rounds] yolo26s_q8gptq_r13bw.dll       median   5.470 ms  min   5.194  paired vs A   +0.2%  (median - A's median +0.006 ms)
+    [all rounds] yolo26s_q8gptq_r13w2r.dll      median   5.491 ms  min   5.166  paired vs A   +0.0%  (median - A's median +0.000 ms)
+    [all rounds] yolo26s_q8gptq_r13bw.dll       median   5.482 ms  min   5.194  paired vs A   -0.9%  (median - A's median -0.009 ms)
+### 2026-12-12 06:56:26 sw: A yolo26s_q8gptq_r13w2r, B yolo26s_q8gptq_r13bw; threads 1, 2 passes/rounds, --n 50 (18 s; gate: up to 20 s of waiting for quiet per round)
+1 threads, 50 images x 2 passes, chunks of 10: 9/10 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.57, max 4.78); waited 7 s of 17 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                       50 images:  yolo26s_q8gptq_r13w2r.dll  43.458 ms  yolo26s_q8gptq_r13bw.dll  39.183 ms  | B - A: mean -4.275 ms (-9.8%), median -4.809
+    landscape (pad rows)      36 images:  yolo26s_q8gptq_r13w2r.dll  43.445 ms  yolo26s_q8gptq_r13bw.dll  38.205 ms  | B - A: mean -5.240 ms (-12.1%), median -5.427
+    portrait (pad columns)    12 images:  yolo26s_q8gptq_r13w2r.dll  43.441 ms  yolo26s_q8gptq_r13bw.dll  41.703 ms  | B - A: mean -1.738 ms (-4.0%), median -1.736
+    square (no padding)        2 images:  yolo26s_q8gptq_r13w2r.dll  43.789 ms  yolo26s_q8gptq_r13bw.dll  41.665 ms  | B - A: mean -2.125 ms (-4.9%), median -2.125
+      pad rows   1- 59:   1 images, A  43.345 ms, B - A -2.076 ms (-4.8%)
+      pad rows  60-119:   1 images, A  43.160 ms, B - A -3.144 ms (-7.3%)
+      pad rows 120-199:  16 images, A  43.471 ms, B - A -4.745 ms (-10.9%)
+      pad rows 200-640:  18 images, A  43.443 ms, B - A -5.973 ms (-13.7%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                       50 images:  yolo26s_q8gptq_r13w2r.dll  43.429 ms  yolo26s_q8gptq_r13bw.dll  39.176 ms  | B - A: mean -4.253 ms (-9.8%), median -4.809
+    landscape (pad rows)      36 images:  yolo26s_q8gptq_r13w2r.dll  43.440 ms  yolo26s_q8gptq_r13bw.dll  38.205 ms  | B - A: mean -5.235 ms (-12.1%), median -5.427
+    portrait (pad columns)    12 images:  yolo26s_q8gptq_r13w2r.dll  43.386 ms  yolo26s_q8gptq_r13bw.dll  41.689 ms  | B - A: mean -1.697 ms (-3.9%), median -1.736
+    square (no padding)        2 images:  yolo26s_q8gptq_r13w2r.dll  43.492 ms  yolo26s_q8gptq_r13bw.dll  41.572 ms  | B - A: mean -1.920 ms (-4.4%), median -1.920
+      pad rows   1- 59:   1 images, A  43.345 ms, B - A -2.076 ms (-4.8%)
+      pad rows  60-119:   1 images, A  43.160 ms, B - A -3.144 ms (-7.3%)
+      pad rows 120-199:  16 images, A  43.471 ms, B - A -4.745 ms (-10.9%)
+      pad rows 200-640:  18 images, A  43.432 ms, B - A -5.962 ms (-13.7%)
+### 2026-12-12 06:56:40 sw: A yolo26s_q8gptq_r13w2r, B yolo26s_q8gptq_r13bw; threads 1, 6 passes/rounds, --single 7,10 --k 5 (14 s; gate: up to 20 s of waiting for quiet per round)
+1 threads, single images, 6 rounds x 5 inferences per build
+  image 7 000000022935.jpg (pad rows 80 + 80, columns 0 + 0): 6/6 rounds of 5 quiet (foreign load per block median 0.65, max 1.26 cores)
+    [quiet rounds] yolo26s_q8gptq_r13w2r.dll      median  42.007 ms  min  41.783  paired vs A   +0.0%  (median - A's median +0.000 ms)
+    [quiet rounds] yolo26s_q8gptq_r13bw.dll       median  38.856 ms  min  38.465  paired vs A   -7.6%  (median - A's median -3.150 ms)
+    [all rounds] yolo26s_q8gptq_r13w2r.dll      median  42.007 ms  min  41.783  paired vs A   +0.0%  (median - A's median +0.000 ms)
+    [all rounds] yolo26s_q8gptq_r13bw.dll       median  38.856 ms  min  38.465  paired vs A   -7.6%  (median - A's median -3.150 ms)
+  image 10 000000030504.jpg (pad rows 0 + 0, columns 80 + 80): 5/6 rounds of 5 quiet (foreign load per block median 0.65, max 7.73 cores)
+    [quiet rounds] yolo26s_q8gptq_r13w2r.dll      median  42.205 ms  min  41.792  paired vs A   +0.0%  (median - A's median +0.000 ms)
+    [quiet rounds] yolo26s_q8gptq_r13bw.dll       median  41.759 ms  min  41.490  paired vs A   -0.8%  (median - A's median -0.446 ms)
+    [all rounds] yolo26s_q8gptq_r13w2r.dll      median  42.215 ms  min  41.792  paired vs A   +0.0%  (median - A's median +0.000 ms)
+    [all rounds] yolo26s_q8gptq_r13bw.dll       median  41.847 ms  min  41.490  paired vs A   +0.3%  (median - A's median -0.368 ms)
+### 2026-12-12 06:58-07:00 sw, 1 thread, wall clock, quiet: 3 more processes x both DLL load orders (30 images x 2 passes each; in 'order B A' runs the printed 'B - A' is A - B). Purpose: in the 06:56 run the images without pad rows (portrait, square) showed B - A = -1.7 ms, which the identical executed work cannot explain.
+### process 1, order A B
+1 threads, 30 images x 2 passes, chunks of 10: 6/6 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.62, max 0.93); waited 3 s of 8 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                       30 images:  yolo26s_q8gptq_r13w2r.dll  41.665 ms  yolo26s_q8gptq_r13bw.dll  39.266 ms  | B - A: mean -2.399 ms (-5.8%), median -2.893
+    landscape (pad rows)      22 images:  yolo26s_q8gptq_r13w2r.dll  41.702 ms  yolo26s_q8gptq_r13bw.dll  38.419 ms  | B - A: mean -3.283 ms (-7.9%), median -3.571
+    portrait (pad columns)     7 images:  yolo26s_q8gptq_r13w2r.dll  41.559 ms  yolo26s_q8gptq_r13bw.dll  41.552 ms  | B - A: mean -0.007 ms (-0.0%), median +0.055
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                       30 images:  yolo26s_q8gptq_r13w2r.dll  41.665 ms  yolo26s_q8gptq_r13bw.dll  39.266 ms  | B - A: mean -2.399 ms (-5.8%), median -2.893
+    landscape (pad rows)      22 images:  yolo26s_q8gptq_r13w2r.dll  41.702 ms  yolo26s_q8gptq_r13bw.dll  38.419 ms  | B - A: mean -3.283 ms (-7.9%), median -3.571
+    portrait (pad columns)     7 images:  yolo26s_q8gptq_r13w2r.dll  41.559 ms  yolo26s_q8gptq_r13bw.dll  41.552 ms  | B - A: mean -0.007 ms (-0.0%), median +0.055
+### process 1, order B A (B - A below means A - B)
+1 threads, 30 images x 2 passes, chunks of 10: 5/6 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.75, max 5.62); waited 3 s of 8 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                       30 images:  yolo26s_q8gptq_r13bw.dll  39.368 ms  yolo26s_q8gptq_r13w2r.dll  41.594 ms  | B - A: mean +2.227 ms (+5.7%), median +2.637
+    landscape (pad rows)      22 images:  yolo26s_q8gptq_r13bw.dll  38.527 ms  yolo26s_q8gptq_r13w2r.dll  41.593 ms  | B - A: mean +3.066 ms (+8.0%), median +3.014
+    portrait (pad columns)     7 images:  yolo26s_q8gptq_r13bw.dll  41.704 ms  yolo26s_q8gptq_r13w2r.dll  41.567 ms  | B - A: mean -0.138 ms (-0.3%), median -0.085
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                       30 images:  yolo26s_q8gptq_r13bw.dll  39.361 ms  yolo26s_q8gptq_r13w2r.dll  41.580 ms  | B - A: mean +2.219 ms (+5.6%), median +2.637
+    landscape (pad rows)      22 images:  yolo26s_q8gptq_r13bw.dll  38.527 ms  yolo26s_q8gptq_r13w2r.dll  41.579 ms  | B - A: mean +3.052 ms (+7.9%), median +3.014
+    portrait (pad columns)     7 images:  yolo26s_q8gptq_r13bw.dll  41.677 ms  yolo26s_q8gptq_r13w2r.dll  41.552 ms  | B - A: mean -0.125 ms (-0.3%), median -0.085
+### process 2, order A B
+1 threads, 30 images x 2 passes, chunks of 10: 4/6 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.47, max 4.26); waited 3 s of 8 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                       30 images:  yolo26s_q8gptq_r13w2r.dll  41.876 ms  yolo26s_q8gptq_r13bw.dll  39.471 ms  | B - A: mean -2.405 ms (-5.7%), median -2.980
+    landscape (pad rows)      22 images:  yolo26s_q8gptq_r13w2r.dll  41.801 ms  yolo26s_q8gptq_r13bw.dll  38.640 ms  | B - A: mean -3.162 ms (-7.6%), median -3.165
+    portrait (pad columns)     7 images:  yolo26s_q8gptq_r13w2r.dll  42.143 ms  yolo26s_q8gptq_r13bw.dll  41.691 ms  | B - A: mean -0.451 ms (-1.1%), median -0.254
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                       30 images:  yolo26s_q8gptq_r13w2r.dll  41.690 ms  yolo26s_q8gptq_r13bw.dll  39.310 ms  | B - A: mean -2.379 ms (-5.7%), median -2.980
+    landscape (pad rows)      22 images:  yolo26s_q8gptq_r13w2r.dll  41.697 ms  yolo26s_q8gptq_r13bw.dll  38.421 ms  | B - A: mean -3.276 ms (-7.9%), median -3.253
+    portrait (pad columns)     7 images:  yolo26s_q8gptq_r13w2r.dll  41.672 ms  yolo26s_q8gptq_r13bw.dll  41.691 ms  | B - A: mean +0.019 ms (+0.0%), median -0.037
+### process 2, order B A (B - A below means A - B)
+1 threads, 30 images x 2 passes, chunks of 10: 5/6 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.66, max 6.05); waited 5 s of 10 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                       30 images:  yolo26s_q8gptq_r13bw.dll  39.381 ms  yolo26s_q8gptq_r13w2r.dll  42.069 ms  | B - A: mean +2.687 ms (+6.8%), median +3.222
+    landscape (pad rows)      22 images:  yolo26s_q8gptq_r13bw.dll  38.537 ms  yolo26s_q8gptq_r13w2r.dll  42.068 ms  | B - A: mean +3.531 ms (+9.2%), median +3.603
+    portrait (pad columns)     7 images:  yolo26s_q8gptq_r13bw.dll  41.696 ms  yolo26s_q8gptq_r13w2r.dll  42.091 ms  | B - A: mean +0.395 ms (+0.9%), median +0.236
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                       30 images:  yolo26s_q8gptq_r13bw.dll  39.381 ms  yolo26s_q8gptq_r13w2r.dll  42.069 ms  | B - A: mean +2.687 ms (+6.8%), median +3.222
+    landscape (pad rows)      22 images:  yolo26s_q8gptq_r13bw.dll  38.537 ms  yolo26s_q8gptq_r13w2r.dll  42.068 ms  | B - A: mean +3.531 ms (+9.2%), median +3.603
+    portrait (pad columns)     7 images:  yolo26s_q8gptq_r13bw.dll  41.696 ms  yolo26s_q8gptq_r13w2r.dll  42.091 ms  | B - A: mean +0.395 ms (+0.9%), median +0.236
+### process 3, order A B
+1 threads, 30 images x 2 passes, chunks of 10: 4/6 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.69, max 5.00); waited 4 s of 9 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                       30 images:  yolo26s_q8gptq_r13w2r.dll  41.936 ms  yolo26s_q8gptq_r13bw.dll  39.624 ms  | B - A: mean -2.312 ms (-5.5%), median -2.852
+    landscape (pad rows)      22 images:  yolo26s_q8gptq_r13w2r.dll  41.929 ms  yolo26s_q8gptq_r13bw.dll  38.733 ms  | B - A: mean -3.195 ms (-7.6%), median -3.196
+    portrait (pad columns)     7 images:  yolo26s_q8gptq_r13w2r.dll  41.949 ms  yolo26s_q8gptq_r13bw.dll  42.082 ms  | B - A: mean +0.133 ms (+0.3%), median -0.029
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                       30 images:  yolo26s_q8gptq_r13w2r.dll  41.869 ms  yolo26s_q8gptq_r13bw.dll  39.388 ms  | B - A: mean -2.481 ms (-5.9%), median -3.185
+    landscape (pad rows)      22 images:  yolo26s_q8gptq_r13w2r.dll  41.838 ms  yolo26s_q8gptq_r13bw.dll  38.411 ms  | B - A: mean -3.427 ms (-8.2%), median -3.611
+    portrait (pad columns)     7 images:  yolo26s_q8gptq_r13w2r.dll  41.949 ms  yolo26s_q8gptq_r13bw.dll  42.082 ms  | B - A: mean +0.133 ms (+0.3%), median -0.029
+### process 3, order B A (B - A below means A - B)
+1 threads, 30 images x 2 passes, chunks of 10: 4/6 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.96, max 8.72); waited 3 s of 8 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                       30 images:  yolo26s_q8gptq_r13bw.dll  39.340 ms  yolo26s_q8gptq_r13w2r.dll  41.952 ms  | B - A: mean +2.612 ms (+6.6%), median +3.001
+    landscape (pad rows)      22 images:  yolo26s_q8gptq_r13bw.dll  38.480 ms  yolo26s_q8gptq_r13w2r.dll  41.861 ms  | B - A: mean +3.381 ms (+8.8%), median +3.689
+    portrait (pad columns)     7 images:  yolo26s_q8gptq_r13bw.dll  41.722 ms  yolo26s_q8gptq_r13w2r.dll  42.296 ms  | B - A: mean +0.574 ms (+1.4%), median +0.100
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                       30 images:  yolo26s_q8gptq_r13bw.dll  39.319 ms  yolo26s_q8gptq_r13w2r.dll  41.611 ms  | B - A: mean +2.292 ms (+5.8%), median +2.648
+    landscape (pad rows)      22 images:  yolo26s_q8gptq_r13bw.dll  38.452 ms  yolo26s_q8gptq_r13w2r.dll  41.607 ms  | B - A: mean +3.155 ms (+8.2%), median +3.252
+    portrait (pad columns)     7 images:  yolo26s_q8gptq_r13bw.dll  41.722 ms  yolo26s_q8gptq_r13w2r.dll  41.635 ms  | B - A: mean -0.087 ms (-0.2%), median -0.186
+    => over the 6 processes (all rounds, sign-corrected): B - A all -2.41 ms (-5.8%), landscape -3.29 ms (-7.9%), portrait -0.01 ms (range -0.40 .. +0.13): the 06:56 offset was a per-process artifact (A ran 1.7 ms slow in that process)

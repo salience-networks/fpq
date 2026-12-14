@@ -1,0 +1,15 @@
+# Round 15, YOLO26n: round-14 build (A) against the twin library running set 0 only (B), 1 and 8 threads.
+# Printed to the console during the run and not saved to a file at the time; copied verbatim from the run log.
+# Command:
+# cd "" && S="<scratch>/"; for T in 1 8; do toolchain/py/Scripts/python.exe research/band_bench.py $T 5 artifacts/qnative/yolo26n_q8gptq_r14r/yolo26n_q8gptq_r14r.dll artifacts/qnative/yolo26n_q8gptq_r15c/yolo26n_q8gptq_r15c.dll --inputs "$S/band_inputs200.npz" --n 100 2>&1 | sed -n 1,5p; done
+
+1 threads, 100 images x 5 passes, chunks of 10: 46/50 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.37, max 8.89); waited 23 s of 39 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo26n_q8gptq_r14r.dll  12.507 ms  yolo26n_q8gptq_r15c.dll  12.464 ms  | B - A: mean -0.044 ms (-0.3%), median -0.041
+    landscape (pad rows)      75 images:  yolo26n_q8gptq_r14r.dll  12.177 ms  yolo26n_q8gptq_r15c.dll  12.130 ms  | B - A: mean -0.047 ms (-0.4%), median -0.038
+    portrait (pad columns)    22 images:  yolo26n_q8gptq_r14r.dll  13.503 ms  yolo26n_q8gptq_r15c.dll  13.462 ms  | B - A: mean -0.041 ms (-0.3%), median -0.048
+8 threads, 100 images x 5 passes, chunks of 10: 45/50 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.67, max 5.42); waited 22 s of 26 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo26n_q8gptq_r14r.dll   1.983 ms  yolo26n_q8gptq_r15c.dll   1.978 ms  | B - A: mean -0.005 ms (-0.3%), median -0.006
+    landscape (pad rows)      75 images:  yolo26n_q8gptq_r14r.dll   1.947 ms  yolo26n_q8gptq_r15c.dll   1.941 ms  | B - A: mean -0.006 ms (-0.3%), median -0.006
+    portrait (pad columns)    22 images:  yolo26n_q8gptq_r14r.dll   2.093 ms  yolo26n_q8gptq_r15c.dll   2.089 ms  | B - A: mean -0.004 ms (-0.2%), median -0.005

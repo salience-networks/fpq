@@ -1,0 +1,40 @@
+WARNING This model has no one-to-one head; using one-to-many outputs.
+YOLO11n summary (fused): 100 layers, 2,616,248 parameters, 0 gradients, 6.5 GFLOPs
+<home>\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\contextlib.py:144: UserWarning: The tensor attributes self.model.23.anchors, self.model.23.strides were assigned during export. Such attributes must be registered as buffers using the `register_buffer` API (https://pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module.register_buffer).
+  next(self.gen)
+yolo11n_q8_prof: total 16.104 ms (1 thread), MACs 3.193 G
+    8.985 ms   55.8%  conv dense 3x3 int8
+    5.769 ms   35.8%  conv dense 1x1 int8
+    0.407 ms    2.5%  softmax
+    0.393 ms    2.4%  conv grouped/dw 3x3
+    0.292 ms    1.8%  cat
+    0.153 ms    1.0%  matmul
+    0.086 ms    0.5%  maxpool
+    0.016 ms    0.1%  binary
+    0.003 ms    0.0%  copy
+top nodes:
+    0.912 ms    258.8 GMAC/s  conv 3x3 s1 g1 silu                      [1, 64, 80, 80] -> [1, 64, 80, 80]  n555
+    0.862 ms    273.6 GMAC/s  conv 3x3 s2 g1 silu                      [1, 64, 160, 160] -> [1, 64, 80, 80]  n210
+    0.848 ms    278.1 GMAC/s  conv 3x3 s2 g1 silu                      [1, 128, 80, 80] -> [1, 128, 40, 40]  n238
+    0.847 ms    278.4 GMAC/s  conv 3x3 s1 g1 silu                      [1, 64, 80, 80] -> [1, 64, 80, 80]  n559
+    0.772 ms     57.3 GMAC/s  conv 3x3 s2 g1 silu                      [1, 3, 640, 640] -> [1, 16, 320, 320]  n178
+    0.656 ms    119.9 GMAC/s  conv 1x1 s1 g1 silu                      [1, 48, 160, 160] -> [1, 64, 160, 160]  n206
+    0.556 ms    212.3 GMAC/s  conv 3x3 s2 g1 silu                      [1, 16, 320, 320] -> [1, 32, 160, 160]  n182
+    0.472 ms    249.7 GMAC/s  conv 3x3 s2 g1 silu                      [1, 128, 40, 40] -> [1, 256, 20, 20]  n290
+    0.420 ms    280.7 GMAC/s  conv 3x3 s1 g1 silu                      [1, 128, 40, 40] -> [1, 64, 40, 40]  n567
+    0.417 ms    188.6 GMAC/s  conv 1x1 s1 g1 silu                      [1, 96, 80, 80] -> [1, 128, 80, 80]  n234
+    0.331 ms      0.0 GMAC/s  softmax                                  [1, 16, 4, 8400] -> [1, 16, 4, 8400]  n702
+    0.289 ms      0.0 GMAC/s  cat                                      [1, 80, 6400] -> [1, 80, 8400]  n653
+    0.281 ms    145.7 GMAC/s  conv 1x1 s1 g1 silu                      [1, 80, 80, 80] -> [1, 80, 80, 80]  n605
+    0.269 ms    109.7 GMAC/s  conv 3x3 s1 g1 silu                      [1, 16, 160, 160] -> [1, 8, 160, 160]  n192
+    0.267 ms     98.3 GMAC/s  conv 1x1 s1 g1 silu                      [1, 32, 160, 160] -> [1, 32, 160, 160]  n186
+    0.260 ms    201.8 GMAC/s  conv 1x1 s1 g1 silu +res                 [1, 128, 80, 80] -> [1, 64, 80, 80]  n447
+    0.244 ms    168.2 GMAC/s  conv 1x1 s1 g1 sigmoid                   [1, 80, 80, 80] -> [1, 80, 80, 80]  n609
+    0.242 ms    121.7 GMAC/s  conv 3x3 s1 g1 silu +res                 [1, 8, 160, 160] -> [1, 16, 160, 160]  n196
+    0.240 ms    245.9 GMAC/s  conv 3x3 s2 g1 silu                      [1, 128, 40, 40] -> [1, 128, 20, 20]  n501
+    0.234 ms    252.2 GMAC/s  conv 3x3 s2 g1 silu                      [1, 64, 80, 80] -> [1, 64, 40, 40]  n471
+    0.223 ms    264.1 GMAC/s  conv 3x3 s1 g1 silu                      [1, 256, 20, 20] -> [1, 64, 20, 20]  n579
+    0.222 ms    147.8 GMAC/s  conv 1x1 s1 g1 silu                      [1, 64, 80, 80] -> [1, 80, 80, 80]  n597
+    0.217 ms    181.3 GMAC/s  conv 1x1 s1 g1 silu                      [1, 96, 80, 80] -> [1, 64, 80, 80]  n467
+    0.216 ms    273.5 GMAC/s  conv 3x3 s1 g1 silu                      [1, 64, 40, 40] -> [1, 64, 40, 40]  n571
+    0.203 ms    257.9 GMAC/s  conv 1x1 s1 g1 silu                      [1, 512, 20, 20] -> [1, 256, 20, 20]  n354

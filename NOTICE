@@ -1,0 +1,18 @@
+FPQ: Lean-checked int8 inference for YOLO26 on CPUs
+Copyright 2026 Jession Diwangan (Dibytes Digital Corporation)
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE), except as stated below.
+
+The repository contains no third-party code, model checkpoints, compiled models or datasets. Its scripts download
+or use other projects' software and data, each under its own license and terms, among them Ultralytics YOLO
+(AGPL-3.0) and the official YOLO checkpoints, PyTorch and torchvision with torchvision's pretrained weights, ONNX
+Runtime, OpenVINO and NNCF, Mathlib, and the COCO, DOTA, NYU Depth V2, ImageNetV2 and Cityscapes data. Compiled
+models and converted weights you make with these scripts are derived from those checkpoints and remain subject to
+their licenses.
+
+Checkpoint-derived values. The per-model certificate modules proofs/Proofs/Cert/Yolo26n.lean, Yolo26s.lean and
+Yolo26m.lean, and the records research/results/fp_cert_yolo26n.jsonl and fp_cert_yolo26{n,s,m}_bits.jsonl, contain
+numbers computed from the Ultralytics YOLO26n, YOLO26s and YOLO26m checkpoints: for each output channel of the
+quantized layers, the bit patterns of its bias, folded bias and weight scale, and sums of its int8 weight codes. They
+do not contain the convolution weights, and the models cannot be rebuilt from them. These values remain subject to
+the checkpoints' license (AGPL-3.0).

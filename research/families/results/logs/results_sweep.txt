@@ -1,0 +1,241 @@
+[sweep] 20:26:02 waiting for quiet: 15.6 busy cores
+[sweep] 20:30:26 quiet after 266 s (1.9 busy cores)
+[sweep] 1: YOLO n + CNNs ['--gate-wait', '300', '--gate-budget', '600']
+[yolo] 6 models, missing libraries: none
+run 20261213T203027: 6 models x threads 1,8, engines torch,ort,ov,native,native_f32, 8 rounds x 10 iters, gate True
+  yolov5nu         T=1  torch  [quiet n=57] min    71.79  median    72.14  p90    72.65 ms  foreign load 0.5 cores
+  yolov5nu         T=1  ort    [quiet n=57] min    56.90  median    57.05  p90    57.42 ms  foreign load 0.4 cores
+  yolov5nu         T=1  ov     [quiet n=57] min    58.16  median    58.41  p90    59.07 ms  foreign load 0.7 cores
+  yolov5nu         T=1  native [quiet n=57] min    18.07  median    18.13  p90    18.25 ms  foreign load 0.6 cores
+  yolov5nu         T=1  native_f32 [quiet n=57] min    35.72  median    35.86  p90    36.16 ms  foreign load 0.3 cores
+  yolov8n          T=1  torch  [quiet n=95] min    79.51  median    80.61  p90    83.70 ms  foreign load 1.1 cores
+  yolov8n          T=1  ort    [quiet n=95] min    65.52  median    66.21  p90    69.78 ms  foreign load 1.2 cores
+  yolov8n          T=1  ov     [quiet n=95] min    65.66  median    66.06  p90    66.81 ms  foreign load 0.9 cores
+  yolov8n          T=1  native [quiet n=95] min    18.74  median    18.92  p90    19.17 ms  foreign load 0.5 cores
+  yolov8n          T=1  native_f32 [quiet n=95] min    39.92  median    40.27  p90    40.69 ms  foreign load 1.1 cores
+  yolov9t          T=1  torch  [quiet n=119] min    88.13  median    88.57  p90    91.92 ms  foreign load 1.6 cores
+  yolov9t          T=1  ort    [quiet n=119] min    65.99  median    66.24  p90    66.65 ms  foreign load 0.7 cores
+  yolov9t          T=1  ov     [quiet n=119] min    64.93  median    65.23  p90    65.54 ms  foreign load 0.3 cores
+  yolov9t          T=1  native [quiet n=119] min    20.88  median    21.00  p90    21.26 ms  foreign load 0.5 cores
+  yolov9t          T=1  native_f32 [quiet n=119] min    37.20  median    37.44  p90    37.69 ms  foreign load 0.6 cores
+  yolov10n         T=1  torch  [quiet n=126] min    70.79  median    71.26  p90    74.32 ms  foreign load 1.5 cores
+  yolov10n         T=1  ort    [quiet n=126] min    55.56  median    55.85  p90    56.49 ms  foreign load 0.5 cores
+  yolov10n         T=1  ov     [quiet n=126] min    54.78  median    55.03  p90    55.32 ms  foreign load 0.4 cores
+  yolov10n         T=1  native [quiet n=126] min    16.24  median    16.33  p90    16.47 ms  foreign load 0.2 cores
+  yolov10n         T=1  native_f32 [quiet n=126] min    36.15  median    36.34  p90    36.64 ms  foreign load 0.5 cores
+  yolo11n          T=1  torch  [quiet n=126] min    68.14  median    69.31  p90    70.26 ms  foreign load 0.4 cores
+  yolo11n          T=1  ort    [quiet n=126] min    53.31  median    53.76  p90    54.80 ms  foreign load 1.2 cores
+  yolo11n          T=1  ov     [quiet n=126] min    52.85  median    53.17  p90    54.63 ms  foreign load 0.6 cores
+  yolo11n          T=1  native [quiet n=126] min    15.78  median    15.89  p90    16.04 ms  foreign load 0.3 cores
+  yolo11n          T=1  native_f32 [quiet n=126] min    38.84  median    39.06  p90    39.47 ms  foreign load 0.5 cores
+  yolo12n          T=1  torch  [quiet n=95] min    77.83  median    78.76  p90    80.85 ms  foreign load 1.3 cores
+  yolo12n          T=1  ort    [quiet n=95] min    63.16  median    63.61  p90    64.52 ms  foreign load 0.5 cores
+  yolo12n          T=1  ov     [quiet n=95] min    63.79  median    64.24  p90    65.59 ms  foreign load 0.5 cores
+  yolo12n          T=1  native [quiet n=95] min    23.82  median    24.02  p90    24.47 ms  foreign load 0.8 cores
+  yolo12n          T=1  native_f32 [quiet n=95] min    50.28  median    50.68  p90    51.22 ms  foreign load 0.5 cores
+  yolov5nu         T=8  torch  [quiet n=200] min    15.54  median    16.32  p90    18.19 ms  foreign load 1.0 cores
+  yolov5nu         T=8  ort    [quiet n=200] min    10.25  median    10.44  p90    11.78 ms  foreign load 0.4 cores
+  yolov5nu         T=8  ov     [quiet n=200] min     8.71  median     9.04  p90    10.37 ms  foreign load 0.6 cores
+  yolov5nu         T=8  native [quiet n=200] min     2.46  median     2.50  p90     2.75 ms  foreign load 0.7 cores
+  yolov5nu         T=8  native_f32 [quiet n=200] min     5.66  median     5.76  p90     6.25 ms  foreign load 0.6 cores
+  yolov8n          T=8  torch  [quiet n=150] min    16.02  median    16.72  p90    17.98 ms  foreign load 0.7 cores
+  yolov8n          T=8  ort    [quiet n=150] min    12.07  median    12.29  p90    13.43 ms  foreign load 0.6 cores
+  yolov8n          T=8  ov     [quiet n=150] min     9.77  median    10.21  p90    11.69 ms  foreign load 0.7 cores
+  yolov8n          T=8  native [quiet n=150] min     2.57  median     2.62  p90     2.97 ms  foreign load 0.7 cores
+  yolov8n          T=8  native_f32 [quiet n=150] min     6.27  median     6.39  p90     7.28 ms  foreign load 0.7 cores
+  yolov9t          T=8  torch  [quiet n=250] min    25.09  median    26.35  p90    28.02 ms  foreign load 0.8 cores
+  yolov9t          T=8  ort    [quiet n=250] min    13.83  median    14.13  p90    15.60 ms  foreign load 0.7 cores
+  yolov9t          T=8  ov     [quiet n=250] min    10.28  median    10.72  p90    12.03 ms  foreign load 0.5 cores
+  yolov9t          T=8  native [quiet n=250] min     2.97  median     3.02  p90     3.27 ms  foreign load 0.5 cores
+  yolov9t          T=8  native_f32 [quiet n=250] min     6.91  median     7.09  p90     8.09 ms  foreign load 0.7 cores
+  yolov10n         T=8  torch  [quiet n=300] min    16.84  median    17.67  p90    19.50 ms  foreign load 0.6 cores
+  yolov10n         T=8  ort    [quiet n=300] min    11.76  median    12.08  p90    13.09 ms  foreign load 0.7 cores
+  yolov10n         T=8  ov     [quiet n=300] min     8.28  median     8.62  p90     9.97 ms  foreign load 0.8 cores
+  yolov10n         T=8  native [quiet n=300] min     2.34  median     2.38  p90     2.61 ms  foreign load 0.6 cores
+  yolov10n         T=8  native_f32 [quiet n=300] min     5.70  median     5.81  p90     6.44 ms  foreign load 0.5 cores
+  yolo11n          T=8  torch  [quiet n=100] min    16.62  median    18.08  p90    19.42 ms  foreign load 0.9 cores
+  yolo11n          T=8  ort    [quiet n=100] min    10.71  median    10.95  p90    11.97 ms  foreign load 0.7 cores
+  yolo11n          T=8  ov     [quiet n=100] min     8.40  median     8.74  p90     9.99 ms  foreign load 0.7 cores
+  yolo11n          T=8  native [quiet n=100] min     2.27  median     2.30  p90     2.52 ms  foreign load 0.7 cores
+  yolo11n          T=8  native_f32 [quiet n=100] min     6.04  median     6.16  p90     6.94 ms  foreign load 0.8 cores
+  yolo12n          T=8  torch  [quiet n=200] min    21.14  median    22.44  p90    24.20 ms  foreign load 2.3 cores
+  yolo12n          T=8  ort    [quiet n=200] min    13.30  median    13.61  p90    14.99 ms  foreign load 0.7 cores
+  yolo12n          T=8  ov     [quiet n=200] min    10.41  median    10.73  p90    12.31 ms  foreign load 0.6 cores
+  yolo12n          T=8  native [quiet n=200] min     3.80  median     3.88  p90     4.27 ms  foreign load 0.5 cores
+  yolo12n          T=8  native_f32 [quiet n=200] min     7.88  median     8.02  p90     8.67 ms  foreign load 0.4 cores
+appended to research\families\results\bench.jsonl
+[yolo] exit 0
+[tv] 6 models, missing libraries: none
+run 20261213T204040: 6 models x threads 1,8, engines torch,ort,ov,native,native_f32, 8 rounds x 10 iters, gate True
+  resnet18         T=1  torch  [quiet n=132] min    32.72  median    33.11  p90    33.73 ms  foreign load 0.8 cores
+  resnet18         T=1  ort    [quiet n=132] min    23.10  median    23.24  p90    23.44 ms  foreign load 0.6 cores
+  resnet18         T=1  ov     [quiet n=132] min    23.30  median    23.44  p90    23.69 ms  foreign load 0.4 cores
+  resnet18         T=1  native [quiet n=132] min     8.42  median     8.54  p90     8.82 ms  foreign load 0.3 cores
+  resnet18         T=1  native_f32 [quiet n=132] min    18.29  median    18.49  p90    18.80 ms  foreign load 0.4 cores
+  resnet50         T=1  torch  [quiet n=126] min    69.02  median    71.34  p90    75.08 ms  foreign load 1.3 cores
+  resnet50         T=1  ort    [quiet n=126] min    52.68  median    52.85  p90    53.53 ms  foreign load 0.5 cores
+  resnet50         T=1  ov     [quiet n=126] min    53.59  median    53.85  p90    54.10 ms  foreign load 0.3 cores
+  resnet50         T=1  native [quiet n=126] min    17.93  median    18.08  p90    18.25 ms  foreign load 0.2 cores
+  resnet50         T=1  native_f32 [quiet n=126] min    50.71  median    50.93  p90    51.22 ms  foreign load 0.7 cores
+  mobilenet_v2     T=1  torch  [quiet n=200] min     7.60  median     7.76  p90     8.07 ms  foreign load 0.4 cores
+  mobilenet_v2     T=1  ort    [quiet n=200] min     4.63  median     4.70  p90     4.86 ms  foreign load 0.3 cores
+  mobilenet_v2     T=1  ov     [quiet n=200] min     4.58  median     4.64  p90     4.76 ms  foreign load 0.5 cores
+  mobilenet_v2     T=1  native [quiet n=200] min     2.62  median     2.63  p90     2.70 ms  foreign load 0.6 cores
+  mobilenet_v2     T=1  native_f32 [quiet n=200] min     5.01  median     5.09  p90     5.29 ms  foreign load 0.4 cores
+  mobilenet_v3_large T=1  torch  [quiet n=200] min     6.37  median     6.53  p90     6.75 ms  foreign load 0.5 cores
+  mobilenet_v3_large T=1  ort    [quiet n=200] min     3.97  median     4.05  p90     4.19 ms  foreign load 0.4 cores
+  mobilenet_v3_large T=1  ov     [quiet n=200] min     3.79  median     3.87  p90     4.05 ms  foreign load 0.7 cores
+  mobilenet_v3_large T=1  native [quiet n=200] min     2.35  median     2.37  p90     2.41 ms  foreign load 0.2 cores
+  mobilenet_v3_large T=1  native_f32 [quiet n=200] min     4.19  median     4.27  p90     4.48 ms  foreign load 0.5 cores
+  efficientnet_b0  T=1  torch  [quiet n=200] min    12.57  median    12.82  p90    13.60 ms  foreign load 0.4 cores
+  efficientnet_b0  T=1  ort    [quiet n=200] min     8.79  median     8.90  p90     9.09 ms  foreign load 0.9 cores
+  efficientnet_b0  T=1  ov     [quiet n=200] min     8.63  median     8.76  p90     9.01 ms  foreign load 1.1 cores
+  efficientnet_b0  T=1  native [quiet n=200] min     4.71  median     4.75  p90     4.88 ms  foreign load 0.4 cores
+  efficientnet_b0  T=1  native_f32 [quiet n=200] min     8.51  median     8.67  p90     8.77 ms  foreign load 0.4 cores
+  convnext_tiny    T=1  torch  [quiet n=160] min    73.98  median    74.46  p90    75.68 ms  foreign load 0.7 cores
+  convnext_tiny    T=1  ort    [quiet n=160] min    70.92  median    71.38  p90    72.52 ms  foreign load 0.6 cores
+  convnext_tiny    T=1  ov     [quiet n=160] min    72.22  median    72.67  p90    74.19 ms  foreign load 0.9 cores
+  convnext_tiny    T=1  native [quiet n=160] min    29.32  median    29.49  p90    29.95 ms  foreign load 0.7 cores
+  convnext_tiny    T=1  native_f32 [quiet n=160] min    71.53  median    72.05  p90    73.76 ms  foreign load 0.8 cores
+  resnet18         T=8  torch  [quiet n=300] min     5.80  median     6.27  p90     7.32 ms  foreign load 0.6 cores
+  resnet18         T=8  ort    [quiet n=300] min     3.56  median     3.62  p90     3.94 ms  foreign load 0.7 cores
+  resnet18         T=8  ov     [quiet n=300] min     3.29  median     3.45  p90     3.94 ms  foreign load 0.5 cores
+  resnet18         T=8  native [quiet n=300] min     1.26  median     1.28  p90     1.52 ms  foreign load 0.6 cores
+  resnet18         T=8  native_f32 [quiet n=300] min     2.87  median     2.98  p90     3.30 ms  foreign load 0.7 cores
+  resnet50         T=8  torch  [quiet n=200] min    14.56  median    15.36  p90    16.76 ms  foreign load 0.8 cores
+  resnet50         T=8  ort    [quiet n=200] min     8.13  median     8.29  p90     9.18 ms  foreign load 0.4 cores
+  resnet50         T=8  ov     [quiet n=200] min     7.85  median     8.20  p90     9.24 ms  foreign load 0.7 cores
+  resnet50         T=8  native [quiet n=200] min     3.74  median     4.10  p90     4.64 ms  foreign load 0.6 cores
+  resnet50         T=8  native_f32 [quiet n=200] min     7.79  median     7.96  p90     8.92 ms  foreign load 0.9 cores
+  mobilenet_v2     T=8  torch  [quiet n=300] min     3.87  median     4.29  p90     5.32 ms  foreign load 0.5 cores
+  mobilenet_v2     T=8  ort    [quiet n=300] min     0.90  median     0.93  p90     1.16 ms  foreign load 0.6 cores
+  mobilenet_v2     T=8  ov     [quiet n=300] min     0.85  median     0.89  p90     1.59 ms  foreign load 0.4 cores
+  mobilenet_v2     T=8  native [quiet n=300] min     0.54  median     0.55  p90     0.60 ms  foreign load 0.8 cores
+  mobilenet_v2     T=8  native_f32 [quiet n=300] min     0.89  median     0.91  p90     1.18 ms  foreign load 0.6 cores
+  mobilenet_v3_large T=8  torch  [quiet n=250] min     3.98  median     4.32  p90     5.42 ms  foreign load 0.6 cores
+  mobilenet_v3_large T=8  ort    [quiet n=250] min     1.06  median     1.10  p90     1.22 ms  foreign load 1.1 cores
+  mobilenet_v3_large T=8  ov     [quiet n=250] min     0.89  median     0.97  p90     4.17 ms  foreign load 1.1 cores
+  mobilenet_v3_large T=8  native [quiet n=250] min     0.63  median     0.65  p90     0.71 ms  foreign load 0.8 cores
+  mobilenet_v3_large T=8  native_f32 [quiet n=250] min     0.87  median     0.89  p90     1.01 ms  foreign load 1.4 cores
+  efficientnet_b0  T=8  torch  [quiet n=350] min     5.46  median     5.80  p90     6.57 ms  foreign load 0.6 cores
+  efficientnet_b0  T=8  ort    [quiet n=350] min     2.26  median     2.35  p90     2.68 ms  foreign load 0.5 cores
+  efficientnet_b0  T=8  ov     [quiet n=350] min     1.66  median     1.75  p90     2.25 ms  foreign load 0.7 cores
+  efficientnet_b0  T=8  native [quiet n=350] min     1.15  median     1.19  p90     1.30 ms  foreign load 0.2 cores
+  efficientnet_b0  T=8  native_f32 [quiet n=350] min     1.67  median     1.71  p90     1.81 ms  foreign load 0.5 cores
+  convnext_tiny    T=8  torch  [quiet n=150] min    13.10  median    13.86  p90    15.41 ms  foreign load 0.6 cores
+  convnext_tiny    T=8  ort    [quiet n=150] min    14.20  median    14.62  p90    16.55 ms  foreign load 0.7 cores
+  convnext_tiny    T=8  ov     [quiet n=150] min    11.30  median    11.72  p90    13.05 ms  foreign load 1.2 cores
+  convnext_tiny    T=8  native [quiet n=150] min     6.19  median     6.56  p90     7.13 ms  foreign load 0.8 cores
+  convnext_tiny    T=8  native_f32 [quiet n=150] min    10.72  median    10.92  p90    12.68 ms  foreign load 0.6 cores
+appended to research\families\results\bench.jsonl
+[tv] exit 0
+[sweep] 20:48:33 waiting for quiet: 1.5 busy cores
+[sweep] 20:53:33 waiting for quiet: 0.4 busy cores
+[sweep] 20:55:05 quiet after 394 s (1.8 busy cores)
+[sweep] 2: YOLO s ['--gate-wait', '300', '--gate-budget', '600']
+[yolos] 6 models, missing libraries: none
+run 20261213T205507: 6 models x threads 1,8, engines torch,ort,ov,native,native_f32, 8 rounds x 10 iters, gate True
+  yolov5su         T=1  torch  [quiet n=35] min   197.41  median   201.63  p90   211.48 ms  foreign load 0.6 cores
+  yolov5su         T=1  ort    [quiet n=35] min   162.66  median   163.27  p90   164.81 ms  foreign load 0.4 cores
+  yolov5su         T=1  ov     [quiet n=35] min   169.09  median   169.65  p90   170.40 ms  foreign load 0.6 cores
+  yolov5su         T=1  native [quiet n=35] min    47.83  median    48.08  p90    48.48 ms  foreign load 0.5 cores
+  yolov5su         T=1  native_f32 [quiet n=35] min   109.33  median   109.83  p90   111.64 ms  foreign load 0.8 cores
+  yolov8s          T=1  torch  [quiet n=24] min   233.86  median   238.37  p90   244.51 ms  foreign load 0.5 cores
+  yolov8s          T=1  ort    [quiet n=24] min   197.15  median   197.52  p90   198.24 ms  foreign load 0.4 cores
+  yolov8s          T=1  ov     [quiet n=24] min   200.74  median   201.20  p90   204.92 ms  foreign load 2.2 cores
+  yolov8s          T=1  native [quiet n=24] min    53.91  median    54.14  p90    54.29 ms  foreign load 1.0 cores
+  yolov8s          T=1  native_f32 [quiet n=24] min   122.08  median   122.62  p90   124.01 ms  foreign load 0.5 cores
+  yolov9s          T=1  torch  [quiet n=42] min   237.29  median   243.10  p90   246.97 ms  foreign load 0.7 cores
+  yolov9s          T=1  ort    [quiet n=42] min   191.28  median   192.08  p90   198.08 ms  foreign load 1.0 cores
+  yolov9s          T=1  ov     [quiet n=42] min   195.12  median   195.61  p90   197.05 ms  foreign load 0.6 cores
+  yolov9s          T=1  native [quiet n=42] min    56.38  median    56.73  p90    57.17 ms  foreign load 0.5 cores
+  yolov9s          T=1  native_f32 [quiet n=42] min   110.72  median   111.46  p90   112.34 ms  foreign load 0.4 cores
+  yolov10s         T=1  torch  [quiet n=28] min   197.88  median   202.84  p90   203.51 ms  foreign load 0.6 cores
+  yolov10s         T=1  ort    [quiet n=28] min   159.10  median   159.66  p90   160.69 ms  foreign load 0.6 cores
+  yolov10s         T=1  ov     [quiet n=28] min   159.98  median   160.59  p90   162.24 ms  foreign load 0.5 cores
+  yolov10s         T=1  native [quiet n=28] min    44.65  median    44.85  p90    45.14 ms  foreign load 0.7 cores
+  yolov10s         T=1  native_f32 [quiet n=28] min   111.60  median   111.93  p90   112.30 ms  foreign load 1.5 cores
+  yolo11s          T=1  torch  [quiet n=28] min   198.53  median   204.67  p90   208.30 ms  foreign load 0.6 cores
+  yolo11s          T=1  ort    [quiet n=28] min   158.15  median   159.09  p90   162.23 ms  foreign load 0.8 cores
+  yolo11s          T=1  ov     [quiet n=28] min   160.58  median   162.12  p90   163.60 ms  foreign load 0.4 cores
+  yolo11s          T=1  native [quiet n=28] min    43.74  median    43.95  p90    44.46 ms  foreign load 0.5 cores
+  yolo11s          T=1  native_f32 [quiet n=28] min   125.97  median   126.77  p90   128.01 ms  foreign load 0.4 cores
+  yolo12s          T=1  torch  [quiet n=56] min   221.21  median   230.12  p90   235.06 ms  foreign load 0.5 cores
+  yolo12s          T=1  ort    [quiet n=56] min   177.89  median   178.68  p90   181.83 ms  foreign load 1.4 cores
+  yolo12s          T=1  ov     [quiet n=56] min   181.73  median   182.62  p90   184.09 ms  foreign load 0.5 cores
+  yolo12s          T=1  native [quiet n=56] min    61.33  median    62.05  p90    62.87 ms  foreign load 0.5 cores
+  yolo12s          T=1  native_f32 [quiet n=56] min   150.72  median   151.54  p90   153.83 ms  foreign load 0.7 cores
+  yolov5su         T=8  torch  [quiet n=180] min    32.32  median    33.73  p90    36.30 ms  foreign load 0.6 cores
+  yolov5su         T=8  ort    [quiet n=180] min    23.77  median    24.62  p90    29.90 ms  foreign load 1.3 cores
+  yolov5su         T=8  ov     [quiet n=180] min    23.66  median    24.87  p90    28.60 ms  foreign load 0.7 cores
+  yolov5su         T=8  native [quiet n=180] min     6.65  median     6.83  p90     7.36 ms  foreign load 0.8 cores
+  yolov5su         T=8  native_f32 [quiet n=180] min    16.17  median    16.54  p90    20.05 ms  foreign load 0.8 cores
+  yolov8s          T=8  torch  [quiet n=76] min    36.01  median    38.57  p90    41.83 ms  foreign load 2.1 cores
+  yolov8s          T=8  ort    [quiet n=76] min    29.19  median    29.84  p90    32.14 ms  foreign load 0.5 cores
+  yolov8s          T=8  ov     [quiet n=76] min    28.15  median    29.29  p90    31.18 ms  foreign load 0.5 cores
+  yolov8s          T=8  native [quiet n=76] min     7.66  median     7.84  p90     8.34 ms  foreign load 1.0 cores
+  yolov8s          T=8  native_f32 [quiet n=76] min    18.51  median    18.79  p90    21.03 ms  foreign load 0.7 cores
+  yolov9s          T=8  torch  [quiet n=90] min    46.65  median    49.20  p90    51.62 ms  foreign load 0.9 cores
+  yolov9s          T=8  ort    [quiet n=90] min    31.42  median    32.05  p90    35.06 ms  foreign load 0.6 cores
+  yolov9s          T=8  ov     [quiet n=90] min    28.07  median    28.85  p90    32.05 ms  foreign load 0.9 cores
+  yolov9s          T=8  native [quiet n=90] min     7.70  median     7.87  p90     8.39 ms  foreign load 0.3 cores
+  yolov9s          T=8  native_f32 [quiet n=90] min    18.31  median    18.64  p90    20.27 ms  foreign load 0.5 cores
+  yolov10s         T=8  torch  [quiet n=114] min    34.73  median    36.34  p90    39.83 ms  foreign load 0.5 cores
+  yolov10s         T=8  ort    [quiet n=114] min    25.47  median    26.14  p90    28.14 ms  foreign load 0.5 cores
+  yolov10s         T=8  ov     [quiet n=114] min    22.66  median    23.49  p90    25.21 ms  foreign load 0.6 cores
+  yolov10s         T=8  native [quiet n=114] min     6.32  median     6.48  p90     6.90 ms  foreign load 0.5 cores
+  yolov10s         T=8  native_f32 [quiet n=114] min    16.34  median    16.57  p90    18.12 ms  foreign load 0.8 cores
+  yolo11s          T=8  torch  [quiet n=41] min    34.42  median    36.15  p90    38.02 ms  foreign load 1.3 cores
+  yolo11s          T=8  ort    [quiet n=41] min    25.14  median    25.77  p90    27.88 ms  foreign load 0.7 cores
+  yolo11s          T=8  ov     [quiet n=41] min    23.33  median    24.08  p90    25.21 ms  foreign load 1.0 cores
+  yolo11s          T=8  native [quiet n=41] min     6.40  median     6.52  p90     6.71 ms  foreign load 0.8 cores
+  yolo11s          T=8  native_f32 [quiet n=41] min    18.51  median    18.68  p90    20.10 ms  foreign load 0.7 cores
+  yolo12s          T=8  torch  [quiet n=102] min    40.66  median    43.22  p90    58.34 ms  foreign load 1.5 cores
+  yolo12s          T=8  ort    [quiet n=102] min    28.80  median    29.52  p90    32.31 ms  foreign load 0.7 cores
+  yolo12s          T=8  ov     [quiet n=102] min    26.46  median    27.37  p90    29.11 ms  foreign load 0.7 cores
+  yolo12s          T=8  native [quiet n=102] min     9.16  median     9.36  p90     9.99 ms  foreign load 0.7 cores
+  yolo12s          T=8  native_f32 [quiet n=102] min    21.87  median    22.30  p90    23.83 ms  foreign load 0.7 cores
+appended to research\families\results\bench.jsonl
+[yolos] exit 0
+[sweep] 21:07:24 waiting for quiet: 1.2 busy cores
+[sweep] 21:08:30 quiet after 68 s (0.4 busy cores)
+[sweep] 3: variants ['resnet18', 'resnet50', 'convnext_tiny'] ['--gate-wait', '300', '--gate-budget', '600']
+run 20261213T210830: 3 models x threads 1,8, engines native,native_var, 8 rounds x 10 iters, gate True
+  resnet18         T=1  native [quiet n=300] min     8.41  median     8.56  p90     8.94 ms  foreign load 0.4 cores
+  resnet18         T=1  native_var [quiet n=300] min     7.71  median     7.82  p90     8.10 ms  foreign load 0.3 cores
+  resnet50         T=1  native [quiet n=250] min    17.86  median    18.07  p90    18.41 ms  foreign load 0.3 cores
+  resnet50         T=1  native_var [quiet n=250] min    16.39  median    16.57  p90    16.83 ms  foreign load 0.5 cores
+  convnext_tiny    T=1  native [quiet n=400] min    29.35  median    29.58  p90    30.33 ms  foreign load 0.7 cores
+  convnext_tiny    T=1  native_var [quiet n=400] min    29.08  median    29.27  p90    29.87 ms  foreign load 0.6 cores
+  resnet18         T=8  native [quiet n=250] min     1.26  median     1.29  p90     1.44 ms  foreign load 0.2 cores
+  resnet18         T=8  native_var [quiet n=250] min     1.21  median     1.23  p90     1.33 ms  foreign load 0.2 cores
+  resnet50         T=8  native [quiet n=300] min     3.76  median     4.07  p90     4.49 ms  foreign load 0.7 cores
+  resnet50         T=8  native_var [quiet n=300] min     3.70  median     4.03  p90     4.58 ms  foreign load 0.8 cores
+  convnext_tiny    T=8  native [quiet n=300] min     6.28  median     6.59  p90     7.11 ms  foreign load 0.7 cores
+  convnext_tiny    T=8  native_var [quiet n=300] min     6.19  median     6.53  p90     6.98 ms  foreign load 0.8 cores
+appended to research\families\results\bench.jsonl
+[ab_gate] ['resnet18', 'resnet50', 'mobilenet_v3_large', 'efficientnet_b0', 'yolov8n']
+run 20261213T211035: 5 models x threads 1,8, engines native,native_var, 8 rounds x 10 iters, gate True
+  resnet18         T=1  native [quiet n=350] min     8.46  median     8.78  p90     9.10 ms  foreign load 0.6 cores
+  resnet18         T=1  native_var [quiet n=350] min     8.44  median     8.78  p90     9.06 ms  foreign load 0.7 cores
+  resnet50         T=1  native [quiet n=300] min    17.87  median    18.24  p90    18.92 ms  foreign load 1.0 cores
+  resnet50         T=1  native_var [quiet n=300] min    17.96  median    18.29  p90    18.73 ms  foreign load 0.7 cores
+  mobilenet_v3_large T=1  native [quiet n=350] min     2.35  median     2.38  p90     2.49 ms  foreign load 0.7 cores
+  mobilenet_v3_large T=1  native_var [quiet n=350] min     2.34  median     2.37  p90     2.54 ms  foreign load 0.6 cores
+  efficientnet_b0  T=1  native [quiet n=350] min     4.70  median     4.75  p90     4.91 ms  foreign load 0.8 cores
+  efficientnet_b0  T=1  native_var [quiet n=350] min     4.69  median     4.73  p90     4.87 ms  foreign load 0.5 cores
+  yolov8n          T=1  native [quiet n=400] min    18.69  median    18.79  p90    18.88 ms  foreign load 0.5 cores
+  yolov8n          T=1  native_var [quiet n=400] min    18.68  median    18.80  p90    18.98 ms  foreign load 0.8 cores
+  resnet18         T=8  native [quiet n=350] min     1.26  median     1.29  p90     1.49 ms  foreign load 0.5 cores
+  resnet18         T=8  native_var [quiet n=350] min     1.27  median     1.29  p90     1.45 ms  foreign load 0.3 cores
+  resnet50         T=8  native [quiet n=400] min     3.74  median     4.09  p90     4.63 ms  foreign load 0.6 cores
+  resnet50         T=8  native_var [quiet n=400] min     3.75  median     4.09  p90     4.49 ms  foreign load 0.4 cores
+  mobilenet_v3_large T=8  native [quiet n=300] min     0.62  median     0.65  p90     0.72 ms  foreign load 0.8 cores
+  mobilenet_v3_large T=8  native_var [quiet n=300] min     0.64  median     0.66  p90     0.71 ms  foreign load 0.7 cores
+  efficientnet_b0  T=8  native [quiet n=400] min     1.15  median     1.18  p90     1.28 ms  foreign load 0.7 cores
+  efficientnet_b0  T=8  native_var [quiet n=400] min     1.15  median     1.18  p90     1.37 ms  foreign load 0.3 cores
+  yolov8n          T=8  native [quiet n=350] min     2.57  median     2.62  p90     2.88 ms  foreign load 0.4 cores
+  yolov8n          T=8  native_var [quiet n=350] min     2.57  median     2.61  p90     2.89 ms  foreign load 0.3 cores
+appended to research\families\results\bench.jsonl
+[ab_gate] exit 0
+[sweep] done

@@ -1,0 +1,3 @@
+{"engine": "torch.compile", "mode": "fp32", "torch": "2.15.0+cpu", "latency_ms": {"1": {"min": 57.229, "median": 58.403}, "8": {"min": 16.539, "median": 18.895}, "16": {"min": 15.64, "median": 17.063}}}
+{"engine": "torch.compile", "mode": "int8", "torch": "2.15.0+cpu", "latency_ms": {"1": {"min": 24.77, "median": 26.237}, "8": {"min": 5.97, "median": 7.166}, "16": {"min": 6.997, "median": 7.764}}}
+{"engine": "torch.compile", "mode": "int8", "torch": "2.15.0+cpu", "latency_ms": {"1": {"min": 25.799, "median": 27.283}, "8": {"min": 8.044, "median": 9.87}, "16": {"min": 8.28, "median": 9.164}}, "map50_95": 0.39015858985758906, "map50": 0.544668957906908}

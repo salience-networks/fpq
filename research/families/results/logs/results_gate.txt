@@ -1,0 +1,2 @@
+-DQ8_2PHASE_ALL_KXK {"stem": "resnet50", "a": "artifacts\\families\\resnet50_q8\\resnet50_q8.dll", "b": "artifacts\\families\\resnet50_q8_gk\\resnet50_q8_gk.dll", "comparisons": 10, "bitexact": 0, "max_abs": 4.424456357955933}
+-DQ8_2PHASE_ALL_PWX {"stem": "resnet50", "a": "artifacts\\families\\resnet50_q8\\resnet50_q8.dll", "b": "artifacts\\families\\resnet50_q8_gp\\resnet50_q8_gp.dll", "comparisons": 10, "bitexact": 0, "max_abs": 0.32328248023986816}

@@ -1,0 +1,19 @@
+16 threads, 100 images x 6 passes, chunks of 10: 43/60 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.59, max 8.31); waited 29 s of 42 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo26s_q8gptq_r14r.dll   4.879 ms  yolo26s_q8gptq_r18d.dll   4.852 ms  yolo26s_q8gptq_r18s.dll   4.761 ms  | B - A: mean -0.027 ms (-0.6%), median -0.037  | B - A: mean -0.118 ms (-2.4%), median -0.129
+    landscape (pad rows)      75 images:  yolo26s_q8gptq_r14r.dll   4.814 ms  yolo26s_q8gptq_r18d.dll   4.772 ms  yolo26s_q8gptq_r18s.dll   4.687 ms  | B - A: mean -0.042 ms (-0.9%), median -0.045  | B - A: mean -0.127 ms (-2.6%), median -0.130
+    portrait (pad columns)    22 images:  yolo26s_q8gptq_r14r.dll   5.066 ms  yolo26s_q8gptq_r18d.dll   5.083 ms  yolo26s_q8gptq_r18s.dll   4.973 ms  | B - A: mean +0.017 ms (+0.3%), median -0.031  | B - A: mean -0.093 ms (-1.8%), median -0.131
+    square (no padding)        3 images:  yolo26s_q8gptq_r14r.dll   5.146 ms  yolo26s_q8gptq_r18d.dll   5.152 ms  yolo26s_q8gptq_r18s.dll   5.069 ms  | B - A: mean +0.006 ms (+0.1%), median +0.061  | B - A: mean -0.077 ms (-1.5%), median -0.091
+      pad rows   1- 59:   1 images, A   5.106 ms, B - A +0.036 ms (+0.7%)
+      pad rows  60-119:   1 images, A   4.932 ms, B - A +0.148 ms (+3.0%)
+      pad rows 120-199:  31 images, A   4.874 ms, B - A -0.031 ms (-0.6%)
+      pad rows 200-640:  42 images, A   4.760 ms, B - A -0.055 ms (-1.2%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo26s_q8gptq_r14r.dll   4.864 ms  yolo26s_q8gptq_r18d.dll   4.823 ms  yolo26s_q8gptq_r18s.dll   4.736 ms  | B - A: mean -0.040 ms (-0.8%), median -0.040  | B - A: mean -0.127 ms (-2.6%), median -0.137
+    landscape (pad rows)      75 images:  yolo26s_q8gptq_r14r.dll   4.800 ms  yolo26s_q8gptq_r18d.dll   4.753 ms  yolo26s_q8gptq_r18s.dll   4.664 ms  | B - A: mean -0.046 ms (-1.0%), median -0.045  | B - A: mean -0.136 ms (-2.8%), median -0.142
+    portrait (pad columns)    22 images:  yolo26s_q8gptq_r14r.dll   5.048 ms  yolo26s_q8gptq_r18d.dll   5.029 ms  yolo26s_q8gptq_r18s.dll   4.939 ms  | B - A: mean -0.019 ms (-0.4%), median -0.019  | B - A: mean -0.109 ms (-2.2%), median -0.124
+    square (no padding)        3 images:  yolo26s_q8gptq_r14r.dll   5.110 ms  yolo26s_q8gptq_r18d.dll   5.060 ms  yolo26s_q8gptq_r18s.dll   5.069 ms  | B - A: mean -0.050 ms (-1.0%), median -0.023  | B - A: mean -0.041 ms (-0.8%), median +0.017
+      pad rows   1- 59:   1 images, A   5.106 ms, B - A +0.036 ms (+0.7%)
+      pad rows  60-119:   1 images, A   4.932 ms, B - A +0.148 ms (+3.0%)
+      pad rows 120-199:  31 images, A   4.868 ms, B - A -0.048 ms (-1.0%)
+      pad rows 200-640:  42 images, A   4.739 ms, B - A -0.052 ms (-1.1%)

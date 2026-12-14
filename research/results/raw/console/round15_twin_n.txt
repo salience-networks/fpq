@@ -1,0 +1,19 @@
+# Round 15, YOLO26n: round-14 build (A) against the one-library twin (B, --select), 1 and 8 threads.
+# Printed to the console during the run and not saved to a file at the time; copied verbatim from the run log.
+# Command:
+# cd "" && S="<scratch>/"; for T in 1 8; do toolchain/py/Scripts/python.exe research/band_bench.py $T 6 artifacts/qnative/yolo26n_q8gptq_r14r/yolo26n_q8gptq_r14r.dll artifacts/qnative/yolo26n_q8gptq_r15c/yolo26n_q8gptq_r15c.dll --inputs "$S/band_inputs200.npz" --n 100 --select 2>&1 | sed -n 2,8p; done
+
+1 threads, 100 images x 6 passes, chunks of 10: 53/60 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.37, max 12.97); waited 23 s of 41 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo26n_q8gptq_r14r.dll  12.484 ms  yolo26n_q8gptq_r15c.dll+select  12.297 ms  | B - A: mean -0.186 ms (-1.5%), median +0.052
+    landscape (pad rows)      75 images:  yolo26n_q8gptq_r14r.dll  12.153 ms  yolo26n_q8gptq_r15c.dll+select  12.218 ms  | B - A: mean +0.065 ms (+0.5%), median +0.064
+    portrait (pad columns)    22 images:  yolo26n_q8gptq_r14r.dll  13.476 ms  yolo26n_q8gptq_r15c.dll+select  12.389 ms  | B - A: mean -1.087 ms (-8.1%), median -1.058
+    square (no padding)        3 images:  yolo26n_q8gptq_r14r.dll  13.455 ms  yolo26n_q8gptq_r15c.dll+select  13.601 ms  | B - A: mean +0.146 ms (+1.1%), median +0.143
+      pad rows   1- 59:   1 images, A  13.372 ms, B - A +0.119 ms (+0.9%)
+8 threads, 100 images x 6 passes, chunks of 10: 47/60 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.24, max 4.63); waited 26 s of 30 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo26n_q8gptq_r14r.dll   1.979 ms  yolo26n_q8gptq_r15c.dll+select   1.980 ms  | B - A: mean +0.001 ms (+0.0%), median +0.006
+    landscape (pad rows)      75 images:  yolo26n_q8gptq_r14r.dll   1.943 ms  yolo26n_q8gptq_r15c.dll+select   1.954 ms  | B - A: mean +0.012 ms (+0.6%), median +0.009
+    portrait (pad columns)    22 images:  yolo26n_q8gptq_r14r.dll   2.088 ms  yolo26n_q8gptq_r15c.dll+select   2.041 ms  | B - A: mean -0.048 ms (-2.3%), median -0.068
+    square (no padding)        3 images:  yolo26n_q8gptq_r14r.dll   2.082 ms  yolo26n_q8gptq_r15c.dll+select   2.167 ms  | B - A: mean +0.085 ms (+4.1%), median +0.068
+      pad rows   1- 59:   1 images, A   2.059 ms, B - A +0.017 ms (+0.8%)

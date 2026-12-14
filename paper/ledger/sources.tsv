@@ -1,0 +1,81 @@
+id	tier	type	year	title	venue	locator	depth	status
+S-01	T1	conference	2024	PyTorch 2: Faster Machine Learning Through Dynamic Python Bytecode Transformation and Graph Compilation	ASPLOS 2024	doi:10.1145/3620665.3640366	full	cited
+S-02	T3	documentation	2026	torch.compile (PyTorch 2.15 documentation)	PyTorch documentation	url:https://docs.pytorch.org/docs/2.15/generated/torch.compile.html	full	cited
+S-03	T3	documentation	2026	PyTorch 2 Export Quantization with X86 Backend through Inductor	torchao documentation	url:https://docs.pytorch.org/ao/main/pt2e_quantization/pt2e_quant_x86_inductor.html	full	cited
+S-04	T3	documentation	2026	Quantize ONNX Models	ONNX Runtime documentation	url:https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html	full	cited
+S-05	T2	preprint	2020	Neural Network Compression Framework for fast model inference	arXiv	arxiv:2002.08679	full	cited
+S-06	T3	documentation	2026	NNCF repository README (openvinotoolkit/nncf)	OpenVINO toolkit documentation (GitHub)	url:https://github.com/openvinotoolkit/nncf	full	cited
+S-07	T3	documentation	2026	Nuances of int8 Computations (oneDNN v3.16 developer guide)	oneDNN documentation	url:https://uxlfoundation.github.io/oneDNN/dev_guide_int8_computations.html	full	cited
+S-08	T2	preprint	2017	Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference	arXiv	arxiv:1712.05877	full	cited
+S-09	T2	preprint	2021	A White Paper on Neural Network Quantization	arXiv	arxiv:2106.08295	full	cited
+S-10	T3	documentation	2026	Ultralytics YOLO26	Ultralytics documentation	url:https://docs.ultralytics.com/models/yolo26/	full	cited
+S-11	T2	preprint	2026	Ultralytics YOLO26: Unified Real-Time End-to-End Vision Models	arXiv	arxiv:2606.03748	abstract	cited
+S-12	T2	preprint	2014	Microsoft COCO: Common Objects in Context	arXiv	arxiv:1405.0312	full	cited
+S-13	T2	preprint	2017	Sigmoid-Weighted Linear Units for Neural Network Function Approximation in Reinforcement Learning	arXiv	arxiv:1702.03118	full	cited
+S-14	T1	conference	2023	GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers	ICLR 2023	arxiv:2210.17323	full	cited
+S-15	T1	conference	2022	Optimal Brain Compression: A Framework for Accurate Post-Training Quantization and Pruning	NeurIPS 2022	arxiv:2208.11580	full	cited
+S-16	T1	workshop	2020	LSQ+: Improving low-bit quantization through learnable offsets and better initialization	CVPR 2020 Workshops	arxiv:2004.09576	full	cited
+S-17	T1	conference	2023	PowerQuant: Automorphism Search for Non-Uniform Quantization	ICLR 2023	arxiv:2301.09858	full	cited
+S-18	T1	conference	2021	VS-Quant: Per-vector Scaled Quantization for Accurate Low-Precision Neural Network Inference	MLSys 2021	arxiv:2102.04503	full	cited
+S-19	T2	patent	2024	Fine-grained per-vector scaling for neural network quantization (US12045307B2)	USPTO granted patent (NVIDIA)	url:https://patents.google.com/patent/US12045307B2/en	full	cited
+S-20	T2	preprint	2022	ZeroQuant: Efficient and Affordable Post-Training Quantization for Large-Scale Transformers	arXiv	arxiv:2206.01861	full	cited
+S-21	T2	preprint	2023	Q-YOLO: Efficient Inference for Real-time Object Detection	arXiv	arxiv:2307.04816	full	cited
+S-22	T2	patent	2025	Dynamic quantization (WO2025250327A1)	WIPO published application (AMD)	url:https://patents.google.com/patent/WO2025250327A1/en	abstract	cited
+S-23	T2	preprint	2026	MicroQonv: Reshaping Convolution Tensors for Efficient Microscaling in Training and Inference	arXiv	arxiv:2609.28358	full	cited
+S-24	T1	conference	2018	Computation Error Analysis of Block Floating Point Arithmetic Oriented Convolution Neural Network Accelerator Design	AAAI 2018	arxiv:1709.07776	full	cited
+S-25	T1	conference	2023	With Shared Microexponents, A Little Shifting Goes a Long Way	ISCA 2023	arxiv:2302.08007	full	cited
+S-26	T2	preprint	2023	Microscaling Data Formats for Deep Learning	arXiv	arxiv:2310.10537	full	cited
+S-27	T2	preprint	2025	FP8-Flow-MoE: A Casting-Free FP8 Recipe without Double Quantization Error	arXiv (MLSys 2026 per conference listing)	arxiv:2511.02302	full	cited
+S-28	T1	journal	2026	Enabling Fully Integer-Only Inference for Lightweight Detection Transformers	Journal of Systems Architecture	arxiv:2607.24981	full	cited
+S-29	T2	preprint	2015	Fast Algorithms for Convolutional Neural Networks	arXiv	arxiv:1509.09308	full	cited
+S-30	T2	preprint	2018	Error Analysis and Improving the Accuracy of Winograd Convolution for Deep Neural Networks	arXiv	arxiv:1803.10986	full	cited
+S-31	T1	conference	2020	Searching for Winograd-aware Quantized Networks	MLSys 2020	arxiv:2002.10711	abstract	cited
+S-32	T1	conference	2020	Efficient Residue Number System Based Winograd Convolution	ECCV 2020	arxiv:2007.12216	full	cited
+S-33	T2	preprint	2019	Efficient Winograd Convolution via Integer Arithmetic	arXiv	arxiv:1901.01965	abstract	cited
+S-34	T1	conference	2021	LoWino: Towards Efficient Low-Precision Winograd Convolutions on Modern CPUs	ICPP 2021	url:https://cdn.amazon.science/af/1b/5bfd9be3427a9c96c515114acdaf/lowino-towards-efficient-low-precision-winograd-convolutions-on-modern-cpus.pdf	full	cited
+S-35	T1	journal	1969	Gaussian Elimination is not Optimal	Numerische Mathematik 13	doi:10.1007/BF02165411	secondary	cited
+S-36	T1	conference	2019	Incremental and Approximate Inference for Faster Occlusion-based Deep CNN Explanations	SIGMOD 2019	url:https://adalabucsd.github.io/papers/TR_2019_Krypton.pdf	full	cited
+S-37	T1	conference	2022	Efficient Spatially Sparse Inference for Conditional GANs and Diffusion Models	NeurIPS 2022	arxiv:2211.02048	full	cited
+S-38	T1	conference	2022	DeltaCNN: End-to-End CNN Inference of Sparse Frame Differences in Videos	CVPR 2022	arxiv:2203.03996	full	cited
+S-39	T2	preprint	2018	CBinfer: Exploiting Frame-to-Frame Locality for Faster Convolutional Network Inference on Video Streams	arXiv	arxiv:1808.05488	full	cited
+S-40	T1	conference	2025	LeAD-M3D: Leveraging Asymmetric Distillation for Real-Time Monocular 3D Detection	ECCV 2026	arxiv:2512.05663	full	cited
+S-41	T1	conference	2023	LAProof: A Library of Formal Proofs of Accuracy and Correctness for Linear Algebra Programs	ARITH 2023	doi:10.1109/ARITH58626.2023.00021	full	cited
+S-42	T1	conference	2018	A Verified Certificate Checker for Finite-Precision Error Bounds in Coq and HOL4	FMCAD 2018	arxiv:1707.02115	full	cited
+S-43	T2	report	2021	RLIBM-32: High Performance Correctly Rounded Math Libraries for 32-bit Floating Point Representations	Rutgers DCS-TR-754 (extended version of a PLDI 2021 paper)	arxiv:2104.04043	full	cited
+S-44	T1	conference	2025	Bean: A Language for Backward Error Analysis	PLDI 2025 (PACMPL 9)	arxiv:2501.14550	full	cited
+S-45	T2	preprint	2026	TorchLean: Formalizing Neural Networks in Lean	arXiv	arxiv:2602.22631	full	cited
+S-46	T2	preprint	2026	LePallas: Lean-Assisted Formal Verification of TPU Pallas Kernels	arXiv	arxiv:2612.14168	full	cited
+S-47	T2	preprint	2026	Proving LLM-Generated GPU Kernels Correct and Safe: Floating-Point Verification in Lean and VerCors	arXiv	arxiv:2610.24548	full	cited
+S-48	T4	repository	2026	QuantCert: Formally verified quantization (README)	GitHub repository	url:https://github.com/jordanrule/QuantCert	full	cited
+S-49	T2	preprint	2023	A2Q: Accumulator-Aware Quantization with Guaranteed Overflow Avoidance	arXiv	arxiv:2308.13504	full	cited
+S-50	T1	conference	2021	The Lean 4 Theorem Prover and Programming Language	CADE-28 (LNAI 12699)	url:https://lean-lang.org/papers/lean4.pdf	full	cited
+S-51	T1	conference	2020	The Lean Mathematical Library	CPP 2020	arxiv:1910.09336	full	cited
+S-52	T1	conference	2019	TASO: Optimizing Deep Learning Computation with Automatic Generation of Graph Substitutions	SOSP 2019	url:https://sands.kaust.edu.sa/classes/CS290E/F19/papers/taso.pdf	full	cited
+S-53	T1	conference	2021	I-BERT: Integer-only BERT Quantization	ICML 2021	arxiv:2101.01321	full	cited
+S-54	T1	conference	2025	SageAttention: Accurate 8-Bit Attention for Plug-and-play Inference Acceleration	ICLR 2025	arxiv:2410.02367	full	cited
+S-55	T2	preprint	2024	(reported in an earlier round as 'BASS', producer-fused dynamic quantization)	arXiv	arxiv:2404.15778	secondary	unverified
+S-56	T2	preprint	2026	(reported in an earlier round as 'Ando & Nakashima, wrap plus sparse exact correction')	arXiv	arxiv:2609.27453	secondary	unverified
+S-57	T1	journal	2024	Deterministic and probabilistic backward error analysis of neural networks in floating-point arithmetic	IMA Journal of Numerical Analysis (unconfirmed)	url:https://hal.science/hal-04663142	secondary	unverified
+S-58	T1	conference	2018	An Abstract Interpretation Framework for the Round-Off Error Analysis of Floating-Point Programs	VMCAI 2018	doi:10.1007/978-3-319-73721-8_24	secondary	unverified
+S-59	T3	documentation	2025	OpenVINO: Basic Quantization Flow	OpenVINO documentation	url:https://docs.openvino.ai/2025/openvino-workflow/model-optimization-guide/quantizing-models-post-training/basic-quantization-flow.html	secondary	unverified
+S-60	T1	conference	2018	DOTA: A Large-scale Dataset for Object Detection in Aerial Images	CVPR 2018	arxiv:1711.10398	abstract	cited
+S-61	T2	preprint	2014	Depth Map Prediction from a Single Image using a Multi-Scale Deep Network	arXiv	arxiv:1406.2283	abstract	read
+S-62	T2	dataset	2012	NYU Depth Dataset V2	Dataset page, New York University	url:https://cs.nyu.edu/~fergus/datasets/nyu_depth_v2.html	full	cited
+S-63	T2	preprint	2016	The Cityscapes Dataset for Semantic Urban Scene Understanding	arXiv	arxiv:1604.01685	abstract	cited
+S-64	T2	preprint	2014	ImageNet Large Scale Visual Recognition Challenge	arXiv	arxiv:1409.0575	abstract	cited
+S-65	T2	preprint	2019	Do ImageNet Classifiers Generalize to ImageNet?	arXiv	arxiv:1902.10811	abstract	cited
+S-66	T3	documentation	2026	Monocular Depth Estimation with Ultralytics YOLO	Ultralytics documentation	url:https://docs.ultralytics.com/tasks/depth/	full	cited
+S-67	T3	documentation	2026	Oriented Bounding Box Detection with Ultralytics YOLO	Ultralytics documentation	url:https://docs.ultralytics.com/tasks/obb/	full	cited
+S-68	T3	documentation	2026	Semantic Segmentation with Ultralytics YOLO	Ultralytics documentation	url:https://docs.ultralytics.com/tasks/semantic/	full	cited
+S-69	T3	documentation	2026	Ultralytics YOLOv5	Ultralytics documentation	url:https://docs.ultralytics.com/models/yolov5/	full	cited
+S-70	T3	documentation	2026	YOLOv8 Models, Benchmarks and Usage Examples	Ultralytics documentation	url:https://docs.ultralytics.com/models/yolov8/	full	cited
+S-71	T2	preprint	2024	YOLOv9: Learning What You Want to Learn Using Programmable Gradient Information	arXiv	arxiv:2402.13616	abstract	cited
+S-72	T2	preprint	2024	YOLOv10: Real-Time End-to-End Object Detection	arXiv (NeurIPS 2024 camera-ready per the record)	arxiv:2405.14458	abstract	cited
+S-73	T3	documentation	2026	YOLO11 Models, Benchmarks and Usage Examples	Ultralytics documentation	url:https://docs.ultralytics.com/models/yolo11/	full	cited
+S-74	T2	preprint	2025	YOLOv12: Attention-Centric Real-Time Object Detectors	arXiv	arxiv:2502.12524	abstract	cited
+S-75	T2	preprint	2015	Deep Residual Learning for Image Recognition	arXiv	arxiv:1512.03385	abstract	cited
+S-76	T1	conference	2018	MobileNetV2: Inverted Residuals and Linear Bottlenecks	CVPR 2018	arxiv:1801.04381	abstract	cited
+S-77	T2	preprint	2019	Searching for MobileNetV3	arXiv (ICCV 2019 per the record)	arxiv:1905.02244	abstract	cited
+S-78	T1	conference	2019	EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks	ICML 2019	arxiv:1905.11946	abstract	cited
+S-79	T2	preprint	2022	A ConvNet for the 2020s	arXiv (CVPR 2022 per the record)	arxiv:2201.03545	abstract	cited
+S-80	T3	documentation	2026	Models and pre-trained weights (Torchvision 0.29 documentation)	PyTorch documentation	url:https://docs.pytorch.org/vision/stable/models.html	full	cited

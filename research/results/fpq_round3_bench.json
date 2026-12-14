@@ -1,0 +1,6 @@
+{"lib": "yolo26n_q8gptq_final.dll", "threads": 1, "median_ms": 21.284449998347554, "min_ms": 21.0808999981964, "p90_ms": 21.57230000011623, "n": 188}
+{"lib": "yolo26n_q8gptq_c12.dll", "threads": 1, "median_ms": 17.63409998966381, "min_ms": 17.43569999234751, "p90_ms": 17.86839999840595, "n": 227}
+{"lib": "yolo26n_q8gptq_final.dll", "threads": 8, "median_ms": 3.3960500004468486, "min_ms": 3.3096999977715313, "p90_ms": 3.933400003006682, "n": 1092}
+{"lib": "yolo26n_q8gptq_c12.dll", "threads": 8, "median_ms": 2.9620999994222075, "min_ms": 2.886300004320219, "p90_ms": 3.4358999982941896, "n": 1256}
+{"lib": "yolo26n_q8gptq_final.dll", "threads": 16, "median_ms": 2.6776000013342127, "min_ms": 2.547199997934513, "p90_ms": 2.9021999944234267, "n": 1470}
+{"lib": "yolo26n_q8gptq_c12.dll", "threads": 16, "median_ms": 2.4434000079054385, "min_ms": 2.3127000022213906, "p90_ms": 2.7065000031143427, "n": 1591}

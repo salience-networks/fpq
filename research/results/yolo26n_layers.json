@@ -1,0 +1,1838 @@
+[
+{
+"name": "model.0.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 2,
+"ic": 3,
+"oc": 16,
+"groups": 1,
+"in_hw": [
+640,
+640
+],
+"out_hw": [
+320,
+320
+],
+"macs": 44236800
+},
+{
+"name": "model.1.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 2,
+"ic": 16,
+"oc": 32,
+"groups": 1,
+"in_hw": [
+320,
+320
+],
+"out_hw": [
+160,
+160
+],
+"macs": 117964800
+},
+{
+"name": "model.2.cv1.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 32,
+"oc": 32,
+"groups": 1,
+"in_hw": [
+160,
+160
+],
+"out_hw": [
+160,
+160
+],
+"macs": 26214400
+},
+{
+"name": "model.2.m.0.cv1.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 1,
+"ic": 16,
+"oc": 8,
+"groups": 1,
+"in_hw": [
+160,
+160
+],
+"out_hw": [
+160,
+160
+],
+"macs": 29491200
+},
+{
+"name": "model.2.m.0.cv2.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 1,
+"ic": 8,
+"oc": 16,
+"groups": 1,
+"in_hw": [
+160,
+160
+],
+"out_hw": [
+160,
+160
+],
+"macs": 29491200
+},
+{
+"name": "model.2.cv2.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 48,
+"oc": 64,
+"groups": 1,
+"in_hw": [
+160,
+160
+],
+"out_hw": [
+160,
+160
+],
+"macs": 78643200
+},
+{
+"name": "model.3.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 2,
+"ic": 64,
+"oc": 64,
+"groups": 1,
+"in_hw": [
+160,
+160
+],
+"out_hw": [
+80,
+80
+],
+"macs": 235929600
+},
+{
+"name": "model.4.cv1.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 64,
+"oc": 64,
+"groups": 1,
+"in_hw": [
+80,
+80
+],
+"out_hw": [
+80,
+80
+],
+"macs": 26214400
+},
+{
+"name": "model.4.m.0.cv1.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 1,
+"ic": 32,
+"oc": 16,
+"groups": 1,
+"in_hw": [
+80,
+80
+],
+"out_hw": [
+80,
+80
+],
+"macs": 29491200
+},
+{
+"name": "model.4.m.0.cv2.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 1,
+"ic": 16,
+"oc": 32,
+"groups": 1,
+"in_hw": [
+80,
+80
+],
+"out_hw": [
+80,
+80
+],
+"macs": 29491200
+},
+{
+"name": "model.4.cv2.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 96,
+"oc": 128,
+"groups": 1,
+"in_hw": [
+80,
+80
+],
+"out_hw": [
+80,
+80
+],
+"macs": 78643200
+},
+{
+"name": "model.5.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 2,
+"ic": 128,
+"oc": 128,
+"groups": 1,
+"in_hw": [
+80,
+80
+],
+"out_hw": [
+40,
+40
+],
+"macs": 235929600
+},
+{
+"name": "model.6.cv1.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 128,
+"oc": 128,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 26214400
+},
+{
+"name": "model.6.m.0.cv1.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 64,
+"oc": 32,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 3276800
+},
+{
+"name": "model.6.m.0.m.0.cv1.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 1,
+"ic": 32,
+"oc": 32,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 14745600
+},
+{
+"name": "model.6.m.0.m.0.cv2.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 1,
+"ic": 32,
+"oc": 32,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 14745600
+},
+{
+"name": "model.6.m.0.m.1.cv1.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 1,
+"ic": 32,
+"oc": 32,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 14745600
+},
+{
+"name": "model.6.m.0.m.1.cv2.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 1,
+"ic": 32,
+"oc": 32,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 14745600
+},
+{
+"name": "model.6.m.0.cv2.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 64,
+"oc": 32,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 3276800
+},
+{
+"name": "model.6.m.0.cv3.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 64,
+"oc": 64,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 6553600
+},
+{
+"name": "model.6.cv2.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 192,
+"oc": 128,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 39321600
+},
+{
+"name": "model.7.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 2,
+"ic": 128,
+"oc": 256,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+20,
+20
+],
+"macs": 117964800
+},
+{
+"name": "model.8.cv1.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 256,
+"oc": 256,
+"groups": 1,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 26214400
+},
+{
+"name": "model.8.m.0.cv1.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 128,
+"oc": 64,
+"groups": 1,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 3276800
+},
+{
+"name": "model.8.m.0.m.0.cv1.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 1,
+"ic": 64,
+"oc": 64,
+"groups": 1,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 14745600
+},
+{
+"name": "model.8.m.0.m.0.cv2.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 1,
+"ic": 64,
+"oc": 64,
+"groups": 1,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 14745600
+},
+{
+"name": "model.8.m.0.m.1.cv1.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 1,
+"ic": 64,
+"oc": 64,
+"groups": 1,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 14745600
+},
+{
+"name": "model.8.m.0.m.1.cv2.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 1,
+"ic": 64,
+"oc": 64,
+"groups": 1,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 14745600
+},
+{
+"name": "model.8.m.0.cv2.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 128,
+"oc": 64,
+"groups": 1,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 3276800
+},
+{
+"name": "model.8.m.0.cv3.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 128,
+"oc": 128,
+"groups": 1,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 6553600
+},
+{
+"name": "model.8.cv2.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 384,
+"oc": 256,
+"groups": 1,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 39321600
+},
+{
+"name": "model.9.cv1.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 256,
+"oc": 128,
+"groups": 1,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 13107200
+},
+{
+"name": "model.9.cv2.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 512,
+"oc": 256,
+"groups": 1,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 52428800
+},
+{
+"name": "model.10.cv1.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 256,
+"oc": 256,
+"groups": 1,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 26214400
+},
+{
+"name": "model.10.m.0.attn.qkv.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 128,
+"oc": 256,
+"groups": 1,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 13107200
+},
+{
+"name": "model.10.m.0.attn.pe.conv",
+"kind": "dw",
+"k": "3x3",
+"s": 1,
+"ic": 128,
+"oc": 128,
+"groups": 128,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 460800
+},
+{
+"name": "model.10.m.0.attn.proj.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 128,
+"oc": 128,
+"groups": 1,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 6553600
+},
+{
+"name": "model.10.m.0.ffn.0.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 128,
+"oc": 256,
+"groups": 1,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 13107200
+},
+{
+"name": "model.10.m.0.ffn.1.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 256,
+"oc": 128,
+"groups": 1,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 13107200
+},
+{
+"name": "model.10.cv2.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 256,
+"oc": 256,
+"groups": 1,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 26214400
+},
+{
+"name": "model.13.cv1.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 384,
+"oc": 128,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 78643200
+},
+{
+"name": "model.13.m.0.cv1.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 64,
+"oc": 32,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 3276800
+},
+{
+"name": "model.13.m.0.m.0.cv1.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 1,
+"ic": 32,
+"oc": 32,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 14745600
+},
+{
+"name": "model.13.m.0.m.0.cv2.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 1,
+"ic": 32,
+"oc": 32,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 14745600
+},
+{
+"name": "model.13.m.0.m.1.cv1.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 1,
+"ic": 32,
+"oc": 32,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 14745600
+},
+{
+"name": "model.13.m.0.m.1.cv2.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 1,
+"ic": 32,
+"oc": 32,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 14745600
+},
+{
+"name": "model.13.m.0.cv2.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 64,
+"oc": 32,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 3276800
+},
+{
+"name": "model.13.m.0.cv3.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 64,
+"oc": 64,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 6553600
+},
+{
+"name": "model.13.cv2.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 192,
+"oc": 128,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 39321600
+},
+{
+"name": "model.16.cv1.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 256,
+"oc": 64,
+"groups": 1,
+"in_hw": [
+80,
+80
+],
+"out_hw": [
+80,
+80
+],
+"macs": 104857600
+},
+{
+"name": "model.16.m.0.cv1.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 32,
+"oc": 16,
+"groups": 1,
+"in_hw": [
+80,
+80
+],
+"out_hw": [
+80,
+80
+],
+"macs": 3276800
+},
+{
+"name": "model.16.m.0.m.0.cv1.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 1,
+"ic": 16,
+"oc": 16,
+"groups": 1,
+"in_hw": [
+80,
+80
+],
+"out_hw": [
+80,
+80
+],
+"macs": 14745600
+},
+{
+"name": "model.16.m.0.m.0.cv2.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 1,
+"ic": 16,
+"oc": 16,
+"groups": 1,
+"in_hw": [
+80,
+80
+],
+"out_hw": [
+80,
+80
+],
+"macs": 14745600
+},
+{
+"name": "model.16.m.0.m.1.cv1.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 1,
+"ic": 16,
+"oc": 16,
+"groups": 1,
+"in_hw": [
+80,
+80
+],
+"out_hw": [
+80,
+80
+],
+"macs": 14745600
+},
+{
+"name": "model.16.m.0.m.1.cv2.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 1,
+"ic": 16,
+"oc": 16,
+"groups": 1,
+"in_hw": [
+80,
+80
+],
+"out_hw": [
+80,
+80
+],
+"macs": 14745600
+},
+{
+"name": "model.16.m.0.cv2.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 32,
+"oc": 16,
+"groups": 1,
+"in_hw": [
+80,
+80
+],
+"out_hw": [
+80,
+80
+],
+"macs": 3276800
+},
+{
+"name": "model.16.m.0.cv3.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 32,
+"oc": 32,
+"groups": 1,
+"in_hw": [
+80,
+80
+],
+"out_hw": [
+80,
+80
+],
+"macs": 6553600
+},
+{
+"name": "model.16.cv2.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 96,
+"oc": 64,
+"groups": 1,
+"in_hw": [
+80,
+80
+],
+"out_hw": [
+80,
+80
+],
+"macs": 39321600
+},
+{
+"name": "model.17.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 2,
+"ic": 64,
+"oc": 64,
+"groups": 1,
+"in_hw": [
+80,
+80
+],
+"out_hw": [
+40,
+40
+],
+"macs": 58982400
+},
+{
+"name": "model.19.cv1.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 192,
+"oc": 128,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 39321600
+},
+{
+"name": "model.19.m.0.cv1.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 64,
+"oc": 32,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 3276800
+},
+{
+"name": "model.19.m.0.m.0.cv1.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 1,
+"ic": 32,
+"oc": 32,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 14745600
+},
+{
+"name": "model.19.m.0.m.0.cv2.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 1,
+"ic": 32,
+"oc": 32,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 14745600
+},
+{
+"name": "model.19.m.0.m.1.cv1.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 1,
+"ic": 32,
+"oc": 32,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 14745600
+},
+{
+"name": "model.19.m.0.m.1.cv2.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 1,
+"ic": 32,
+"oc": 32,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 14745600
+},
+{
+"name": "model.19.m.0.cv2.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 64,
+"oc": 32,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 3276800
+},
+{
+"name": "model.19.m.0.cv3.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 64,
+"oc": 64,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 6553600
+},
+{
+"name": "model.19.cv2.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 192,
+"oc": 128,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 39321600
+},
+{
+"name": "model.20.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 2,
+"ic": 128,
+"oc": 128,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+20,
+20
+],
+"macs": 58982400
+},
+{
+"name": "model.22.cv1.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 384,
+"oc": 256,
+"groups": 1,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 39321600
+},
+{
+"name": "model.22.m.0.0.cv1.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 1,
+"ic": 128,
+"oc": 64,
+"groups": 1,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 29491200
+},
+{
+"name": "model.22.m.0.0.cv2.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 1,
+"ic": 64,
+"oc": 128,
+"groups": 1,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 29491200
+},
+{
+"name": "model.22.m.0.1.attn.qkv.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 128,
+"oc": 256,
+"groups": 1,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 13107200
+},
+{
+"name": "model.22.m.0.1.attn.pe.conv",
+"kind": "dw",
+"k": "3x3",
+"s": 1,
+"ic": 128,
+"oc": 128,
+"groups": 128,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 460800
+},
+{
+"name": "model.22.m.0.1.attn.proj.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 128,
+"oc": 128,
+"groups": 1,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 6553600
+},
+{
+"name": "model.22.m.0.1.ffn.0.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 128,
+"oc": 256,
+"groups": 1,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 13107200
+},
+{
+"name": "model.22.m.0.1.ffn.1.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 256,
+"oc": 128,
+"groups": 1,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 13107200
+},
+{
+"name": "model.22.cv2.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 384,
+"oc": 256,
+"groups": 1,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 39321600
+},
+{
+"name": "model.23.one2one_cv2.0.0.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 1,
+"ic": 64,
+"oc": 16,
+"groups": 1,
+"in_hw": [
+80,
+80
+],
+"out_hw": [
+80,
+80
+],
+"macs": 58982400
+},
+{
+"name": "model.23.one2one_cv2.0.1.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 1,
+"ic": 16,
+"oc": 16,
+"groups": 1,
+"in_hw": [
+80,
+80
+],
+"out_hw": [
+80,
+80
+],
+"macs": 14745600
+},
+{
+"name": "model.23.one2one_cv2.0.2",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 16,
+"oc": 4,
+"groups": 1,
+"in_hw": [
+80,
+80
+],
+"out_hw": [
+80,
+80
+],
+"macs": 409600
+},
+{
+"name": "model.23.one2one_cv2.1.0.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 1,
+"ic": 128,
+"oc": 16,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 29491200
+},
+{
+"name": "model.23.one2one_cv2.1.1.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 1,
+"ic": 16,
+"oc": 16,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 3686400
+},
+{
+"name": "model.23.one2one_cv2.1.2",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 16,
+"oc": 4,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 102400
+},
+{
+"name": "model.23.one2one_cv2.2.0.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 1,
+"ic": 256,
+"oc": 16,
+"groups": 1,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 14745600
+},
+{
+"name": "model.23.one2one_cv2.2.1.conv",
+"kind": "dense",
+"k": "3x3",
+"s": 1,
+"ic": 16,
+"oc": 16,
+"groups": 1,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 921600
+},
+{
+"name": "model.23.one2one_cv2.2.2",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 16,
+"oc": 4,
+"groups": 1,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 25600
+},
+{
+"name": "model.23.one2one_cv3.0.0.0.conv",
+"kind": "dw",
+"k": "3x3",
+"s": 1,
+"ic": 64,
+"oc": 64,
+"groups": 64,
+"in_hw": [
+80,
+80
+],
+"out_hw": [
+80,
+80
+],
+"macs": 3686400
+},
+{
+"name": "model.23.one2one_cv3.0.0.1.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 64,
+"oc": 80,
+"groups": 1,
+"in_hw": [
+80,
+80
+],
+"out_hw": [
+80,
+80
+],
+"macs": 32768000
+},
+{
+"name": "model.23.one2one_cv3.0.1.0.conv",
+"kind": "dw",
+"k": "3x3",
+"s": 1,
+"ic": 80,
+"oc": 80,
+"groups": 80,
+"in_hw": [
+80,
+80
+],
+"out_hw": [
+80,
+80
+],
+"macs": 4608000
+},
+{
+"name": "model.23.one2one_cv3.0.1.1.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 80,
+"oc": 80,
+"groups": 1,
+"in_hw": [
+80,
+80
+],
+"out_hw": [
+80,
+80
+],
+"macs": 40960000
+},
+{
+"name": "model.23.one2one_cv3.0.2",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 80,
+"oc": 80,
+"groups": 1,
+"in_hw": [
+80,
+80
+],
+"out_hw": [
+80,
+80
+],
+"macs": 40960000
+},
+{
+"name": "model.23.one2one_cv3.1.0.0.conv",
+"kind": "dw",
+"k": "3x3",
+"s": 1,
+"ic": 128,
+"oc": 128,
+"groups": 128,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 1843200
+},
+{
+"name": "model.23.one2one_cv3.1.0.1.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 128,
+"oc": 80,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 16384000
+},
+{
+"name": "model.23.one2one_cv3.1.1.0.conv",
+"kind": "dw",
+"k": "3x3",
+"s": 1,
+"ic": 80,
+"oc": 80,
+"groups": 80,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 1152000
+},
+{
+"name": "model.23.one2one_cv3.1.1.1.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 80,
+"oc": 80,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 10240000
+},
+{
+"name": "model.23.one2one_cv3.1.2",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 80,
+"oc": 80,
+"groups": 1,
+"in_hw": [
+40,
+40
+],
+"out_hw": [
+40,
+40
+],
+"macs": 10240000
+},
+{
+"name": "model.23.one2one_cv3.2.0.0.conv",
+"kind": "dw",
+"k": "3x3",
+"s": 1,
+"ic": 256,
+"oc": 256,
+"groups": 256,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 921600
+},
+{
+"name": "model.23.one2one_cv3.2.0.1.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 256,
+"oc": 80,
+"groups": 1,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 8192000
+},
+{
+"name": "model.23.one2one_cv3.2.1.0.conv",
+"kind": "dw",
+"k": "3x3",
+"s": 1,
+"ic": 80,
+"oc": 80,
+"groups": 80,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 288000
+},
+{
+"name": "model.23.one2one_cv3.2.1.1.conv",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 80,
+"oc": 80,
+"groups": 1,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 2560000
+},
+{
+"name": "model.23.one2one_cv3.2.2",
+"kind": "dense",
+"k": "1x1",
+"s": 1,
+"ic": 80,
+"oc": 80,
+"groups": 1,
+"in_hw": [
+20,
+20
+],
+"out_hw": [
+20,
+20
+],
+"macs": 2560000
+}
+]

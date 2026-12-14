@@ -1,0 +1,8 @@
+YOLO26n summary (fused): 122 layers, 2,408,932 parameters, 0 gradients, 5.5 GFLOPs
+Traceback (most recent call last):
+  File "research\eval\native_map.py", line 109, in <module>
+    main()
+  File "research\eval\native_map.py", line 90, in main
+    assert os.path.exists(data), f"run coco_map.py --subset {a.subset} once to create {data}"
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: run coco_map.py --subset 500 once to create research\eval\coco_val_first500.yaml

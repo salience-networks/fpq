@@ -1,0 +1,1561 @@
+% FPQ: Lean-checked int8 inference for YOLO26 on CPUs -- arXiv preprint.
+% Compile: pdflatex main && bibtex main && pdflatex main && pdflatex main   (or: tectonic main.tex)
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[numbers,sort&compress]{natbib}
+\renewcommand{\bibfont}{\raggedright}
+\usepackage{authblk}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={FPQ: Lean-Checked Int8 Inference for YOLO26 on CPUs},pdfauthor={Jession Diwangan},
+  pdfkeywords={int8 quantization, CPU inference, object detection, YOLO, Lean 4, formal verification}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+% Lean identifiers in typewriter type, breakable after "_" and "." (url.sty), so long names do not overrun lines.
+\DeclareUrlCommand\lean{\urlstyle{tt}}
+% Ragged-right paragraph column for tables with long cells.
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\silu}{\operatorname{silu}}
+\newcommand{\rne}{\operatorname{rne}}
+\newcommand{\clampq}{\operatorname{clamp8}}
+
+\setlist{itemsep=2pt,topsep=4pt}
+
+\title{FPQ: Lean-Checked Int8 Inference for YOLO26 on CPUs\\[0.4em]
+\large Floor-pinned quantize-once grids, accelerations with proofs,\\
+and multiplication lower bounds for convolution on 8-bit multipliers}
+
+\author{Jession Diwangan}
+\affil{Dibytes Digital Corporation}
+\date{Preprint, 14 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fast object detection on desktop CPUs usually relies on int8 with activation scales calibrated once for all
+inputs; on YOLO26n, the standard static int8 flows lose 0.95--2.94 COCO mAP points. We argue that int8 inference
+should instead quantize each activation tensor once, in its producer, on per-pixel grids pinned at the
+activation's proven lower bound, and present FPQ, an ahead-of-time int8 compiler and runtime for x86 CPUs with
+AVX-VNNI. The fixed floor folds the zero-point into the next layer's bias, and every integer dot product is
+exact. Further accelerations remove or move work: receptive-field row windows, letterbox band reuse, a
+transposed twin for portrait images, a sparse box head and carry-sparse Winograd. A Lean~4 development (193
+theorems, standard axioms only) bounds the arithmetic error of each int8 layer, including int32 wraparound and
+the binary32 epilogue; proves band reuse, the sparse head and carry-sparse Winograd exact; and shows that on
+8-bit multipliers no exact algorithm with affine operands uses fewer products than direct convolution. On an
+Intel Core Ultra~7 270K Plus with letterboxed COCO images, YOLO26n takes 11.8, 1.92 and 1.65\,ms at 1, 8
+and 16 threads at 0.4018 mAP (fp32: 0.4028), $4.8$--$9.4\times$ faster than torch.compile and
+$2.1$--$4.2\times$ faster than PyTorch's int8 path. Across 53 models (all 35 YOLO26 checkpoints, 12 older YOLO
+detectors and 6 ImageNet classifiers), FPQ is $2.0$--$4.1\times$ faster than ONNX Runtime fp32 (geometric means
+per group and thread count; $1.7$--$6.2\times$ per model) and changes each model's main metric by at most 0.25
+points.
+\end{abstract}
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Introduction}
+\label{sec:intro}
+
+This paper is about running a modern object detector, YOLO26~\cite{S-10,S-11}, at low latency on a desktop x86
+CPU, with a precise, machine-checked statement of what the integer arithmetic computes. Two standard routes
+exist.
+\begin{itemize}
+\item \textbf{Compile the fp32 model.} TorchInductor, torch.compile's default backend, generates C++/OpenMP code
+  for CPUs from PyTorch's operators~\cite{S-01,S-02}.
+\item \textbf{Quantize it to int8 after training.} The usual tools are PyTorch's export-based flow
+  (PT2E)~\cite{S-03}, ONNX Runtime~\cite{S-04} and OpenVINO with its compression framework
+  (NNCF)~\cite{S-05,S-06}. All three calibrate activation scales and
+  zero-points offline and share them across inputs, in the affine form $r = S(q-Z)$ with int32
+  accumulation~\cite{S-08,S-09}.
+\end{itemize}
+On our test machine these int8 flows are $1.9$--$2.3\times$ faster than the corresponding fp32 runtimes at one
+thread, but they cost $0.95$--$2.94$ mAP points on YOLO26n (Section~\ref{sec:eval}).
+
+\paragraph{Gaps.} Four gaps separate these routes from int8 inference that is fast, accurate and verified:
+\begin{enumerate}[label=\textbf{G\arabic*}]
+\item \textbf{Static activation scales cost accuracy.} A per-tensor scale must cover the range of a whole tensor
+  over the calibration set. Per-input-channel scales do not help an integer matrix multiplication (GEMM),
+  because the accumulator would
+  have to be rescaled per input channel~\cite{S-09}.
+\item \textbf{Finer scales do not fit convolutions directly.} Scales over small vectors, with integer partial
+  sums~\cite{S-18,S-19}, and dynamic per-token scales fused into the producing kernel~\cite{S-20} recover
+  accuracy, but they have mostly been studied for Transformers and accelerators. A $K\times K$ convolution mixes
+  the codes of many pixels in one dot product, so per-pixel scales do not share a single factor across it.
+\item \textbf{No machine-checked bound covers a deployed int8 kernel.} Recent Lean~4 work formalizes network
+  semantics with a rounding model~\cite{S-45}, certifies the execution safety of accelerator
+  kernels~\cite{S-46}, proves float32 equivalence of generated kernels~\cite{S-47}, and bounds int8 accumulators
+  for affine/ReLU hardware~\cite{S-48}. In the work we read, none bounds the error of an int8 convolution kernel
+  as deployed: wraparound accumulation, a re-grid between scales, and the fp32 epilogue around them.
+\item \textbf{It is unclear where more exact speed can come from.} Fast convolution algorithms save
+  multiplications, but on 8-bit dot-product hardware the int8 Winograd, Karatsuba and Toom-Cook variants we
+  tried gained at most 2\% (Section~\ref{sec:observations}).
+\end{enumerate}
+
+\paragraph{Thesis.} For convolutional networks at batch size one on x86 CPUs with 8-bit dot-product
+instructions, int8 inference should quantize each activation tensor once, in its producer, on per-pixel grids
+pinned at a proven lower bound of the activation. This representation keeps int8 speed, loses far less accuracy
+than static scales, and is simple enough for the integer and binary32 arithmetic of each int8 layer to be bounded
+by machine-checked proofs.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=10mm and 7mm,
+  every node/.style={font=\small},
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=4pt, minimum height=12mm},
+  data/.style={draw, fill=black!8, align=center, inner sep=4pt, minimum height=12mm},
+  note/.style={draw, dashed, align=center, inner sep=4pt, minimum height=12mm},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[box, text width=3.3cm] (prod) {producer convolution\\u8\,$\times$\,s8 products,\\exact int32 sums};
+\node[box, text width=3.7cm, right=of prod] (epi) {epilogue: bias, SiLU,\\largest output $m_p$\\of each pixel $p$};
+\node[data, text width=5.1cm, right=of epi] (codes) {u8 codes $U$, written once,\\one step $D_p$ per pixel,\\floor $L=-0.28$ (proven)};
+\node[note, text width=3.3cm, below=of prod] (fold) {offline bias fold\\$b'_o=b_o+s_oL\sum_kW_{ok}$};
+\node[box, text width=3.7cm, below=of epi] (pw) {$1\times1$ consumer: codes are GEMM rows, no copy;\\$z=s_oD_p\,\mathrm{acc}+b'_o$};
+\node[box, text width=5.1cm, below=of codes] (kxk) {$K\times K$ consumer: re-grid a tile to the step $D_T=\max_p D_p$ with one \texttt{vpmulhrsw}, or read row windows (Section~\ref{sec:accel})};
+\draw[arr] (prod) -- (epi);
+\draw[arr] (epi) -- (codes);
+\draw[arr] (codes) -- (kxk);
+\draw[arr] ([xshift=-1.9cm]codes.south) |- ([yshift=5mm]pw.north) -- (pw.north);
+\draw[arr, dashed] (fold.east) -- (fold.east -| pw.west);
+\end{tikzpicture}
+\caption{One int8 layer in FPQ (u8 and s8: unsigned and signed 8-bit integers). The producer's epilogue finds
+each pixel's largest output and writes u8 codes on that pixel's grid, whose floor is the proven lower bound $L$
+of the SiLU activation $z/(1+e^{-z})$; the offset $L$ is folded into each consumer's bias offline. $1\times1$
+consumers multiply the codes as stored, and $K\times K$ consumers first move a tile's codes to a common step with
+one rounding multiply-high (Section~\ref{sec:fpq}). Every integer dot product is exact, and
+Theorem~\ref{thm:layer} bounds the error of each int8 layer.}
+\label{fig:overview}
+\end{figure}
+
+\paragraph{This paper.} FPQ (floor-pinned quantize-once) implements this thesis (Figure~\ref{fig:overview}). It
+represents every activation tensor that feeds an int8 convolution as u8 codes on a grid with one step per pixel.
+The grid's floor is pinned at a proven lower bound of YOLO26's activation, the SiLU $z/(1+e^{-z})$, so the
+affine offset becomes a constant that folds into the next layer's bias. Each tensor is quantized once, by its producer, and every integer dot product is
+exact. The contributions are:
+\begin{enumerate}
+\item \textbf{The representation and its runtime} (Section~\ref{sec:fpq}; G1, G2). The floor fold; per-pixel
+  grids written once; zero-copy $1\times1$ consumers; a one-instruction code-to-code re-grid for $K\times K$
+  consumers; and an activation approximation whose accuracy target is derived from the grid geometry and checked
+  on all $2^{32}$ float inputs.
+\item \textbf{Accelerations with proofs} (Section~\ref{sec:accel}; G3, G4). Letterbox band reuse and a sparse
+  box head are proven exact and were checked bit for bit against the engine without them. Carry-sparse Winograd
+  is proven exact and matches direct convolution bit for bit on its own grids, which two output rows share. A
+  transposed twin for portrait images is exact in real arithmetic, and receptive-field row windows provably stay
+  within half of the re-grid's worst-case error bound. Winograd, the twin and row windows round differently from
+  the engine without them.
+\item \textbf{A Lean~4 development} of 193 theorem and lemma declarations, standard axioms only
+  (Section~\ref{sec:formal}; G3). It contains:
+  \begin{itemize}
+  \item per-layer error bounds that model the integer kernels bit-exactly and the binary32 operations by the
+    standard model with flush-to-zero;
+  \item per-model bias certificates for 5,988 to 17,916 output channels, decided by the Lean kernel;
+  \item exactness proofs for band reuse, the sparse box head and carry-sparse Winograd, real-arithmetic
+    equivariance of the twin, and an error bound for row windows.
+  \end{itemize}
+  Exhaustive float32 checks outside Lean complement the proofs; one of them found a real bug in an earlier fast
+  SiLU.
+\item \textbf{Lower bounds for exact fast convolution on 8-bit multipliers} (Section~\ref{sec:bounds}; G4):
+  \begin{itemize}
+  \item an operand-width barrier, under which direct convolution is optimal for 8-bit affine operands;
+  \item lower bounds for wrapped operands that stay carry-free on every narrow window of codes: $m+r$ products
+    for $F(m,r)$ and $(m+r-1)^2+1$ for $F(m\times m, r\times r)$, attained for $F(2,3)$ (5 products) and
+    $F(2\times2,3\times3)$ (17);
+  \item the matching statements for $1\times1$ layers.
+  \end{itemize}
+\item \textbf{An evaluation} on YOLO26n/s/m against torch.compile, PT2E int8, ONNX Runtime and OpenVINO, with
+  an accuracy ablation and the negative results (Section~\ref{sec:eval}); on all 35 YOLO26 checkpoints, seven
+  tasks at five scales (Section~\ref{sec:tasks}); and on 12 older Ultralytics detectors and 6 ImageNet
+  classifiers (Section~\ref{sec:families}), against ONNX Runtime, OpenVINO and PyTorch.
+\end{enumerate}
+
+\paragraph{What is not new.} Every ingredient has precedents:
+\begin{itemize}
+\item the SiLU's lower bound as a quantizer floor~\cite{S-16,S-17,S-21};
+\item folding activation offsets into biases~\cite{S-09,S-16};
+\item fine-grained and dynamic activation scales~\cite{S-18,S-20,S-22,S-23};
+\item aligning integer codes to a group's largest scale~\cite{S-24,S-26,S-27,S-28};
+\item exact reuse of unchanged regions~\cite{S-36} and classifier-driven sparse heads~\cite{S-40}.
+\end{itemize}
+We claim the combination, the proofs and the measurements. Section~\ref{sec:novelty} lists, component by
+component, what we consider new and what is known.
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Background and motivation}
+\label{sec:background}
+
+\subsection{CPU inference stacks and int8 post-training quantization}
+\begin{itemize}
+\item \textbf{torch.compile.} TorchInductor translates PyTorch programs into C++/OpenMP for CPUs and into Triton
+  for GPUs~\cite{S-01}. Its documented modes are default, reduce-overhead, max-autotune and
+  max-autotune-no-cudagraphs~\cite{S-02}.
+\item \textbf{PT2E.} PyTorch~2's export-based quantization flow (PT2E) with the X86 Inductor quantizer uses 8-bit
+  activations and weights and is static by default. oneDNN executes the int8 kernels, and Inductor's weight
+  freezing has to be enabled explicitly~\cite{S-03}.
+\item \textbf{ONNX Runtime.} It calibrates scales and zero-points offline with MinMax, Entropy or Percentile and
+  stores them as constants. Signed 8-bit activations and weights (S8S8) in the quantize-dequantize (QDQ) format
+  are the CPU default~\cite{S-04}.
+\item \textbf{NNCF.} OpenVINO's Neural Network Compression Framework supports symmetric and asymmetric schemes
+  and per-channel weights~\cite{S-05}, and its
+  post-training flow needs about 300 calibration samples~\cite{S-06}.
+\end{itemize}
+These flows share the integer-only formulation of Jacob et al.~\cite{S-08}: an affine map $r=S(q-Z)$, int32
+accumulators, and a fixed-point requantization multiplier $M=2^{-n}M_0$. With asymmetric activations, the
+weight-only terms can be precomputed into the bias, but one data-dependent term remains per
+inference~\cite{S-09}. A practical pitfall on x86 is that, without the Vector Neural Network Instructions (VNNI,
+whose 8-bit dot products accumulate into int32), u8\,$\times$\,s8 products pass through
+a saturating 16-bit intermediate (\texttt{VPMADDUBSW}). oneDNN leaves it to the user to choose quantization
+parameters that cannot overflow~\cite{S-07}.
+
+\subsection{Three observations}
+\label{sec:observations}
+Three measurements on YOLO26n shaped the design; Sections~\ref{sec:bounds} and~\ref{sec:eval} give the details.
+\begin{enumerate}[label=\textbf{O\arabic*}]
+\item \textbf{Static int8 saves time but costs accuracy.} The static int8 flows are $1.9$--$2.3\times$ faster
+  than the corresponding fp32 runtimes at one thread, but they lose 0.95--2.94 mAP points
+  (Tables~\ref{tab:acc}--\ref{tab:torch}).
+\item \textbf{Most of the time is spent around the multiplications.} At the measured int8 peak of one P-core,
+  about 333\,G multiply-accumulates per second, YOLO26n's 2.587\,G dense multiply-adds take at least 7.8\,ms. Our
+  first int8 build, with a dynamic grid computed by each consumer, took 21.8\,ms (Table~\ref{tab:progress}); the
+  rest went to quantization, epilogues, data movement and the fp32 layers.
+\item \textbf{Exact algebraic shortcuts barely help on 8-bit multipliers.} An int8 Winograd variant, Karatsuba
+  and a polyphase Toom-Cook scheme gained $1.02\times$, $1.00\times$ and at most $1.01\times$. A transformed
+  operand mixes several codes and no longer fits the 8-bit port (Section~\ref{sec:bounds}).
+\end{enumerate}
+O1 calls for per-pixel grids computed at run time (Section~\ref{sec:fpq}). O2 calls for quantizing each tensor
+once and for accelerations that skip work exactly (Sections~\ref{sec:fpq} and~\ref{sec:accel}). O3 calls for an
+account of what exact algorithms can save on this hardware, and for the one scheme that escapes it
+(Sections~\ref{sec:wino} and~\ref{sec:bounds}).
+
+% ---------------------------------------------------------------------------------------------------------
+\section{FPQ: floor-pinned, quantize-once int8}
+\label{sec:fpq}
+
+\subsection{Setting}
+A convolution with output channel $o$ computes $y_o=\sum_k x_k\,s_o W_{ok} + b_o$. The index $k$ runs over input
+channels and kernel taps. The weights are GPTQ~\cite{S-14} codes $W_{ok}\in[-127,127]$ with one fp32 scale $s_o$
+per output channel, and the activation is the SiLU. The hardware primitive is \texttt{vpdpbusd}: groups of four
+u8\,$\times$\,s8 products added into int32 lanes, with wraparound. On one P-core of the test CPU we measured an
+int8 peak of about 333\,G multiply-accumulates per second.
+
+\subsection{The floor and the bias fold}
+\begin{theorem}[\lean{QOnce.silu_floor}]
+For every real $z$, $\silu(z)=z/(1+e^{-z})\ge -0.28$.
+\end{theorem}
+The true minimum is $-0.27846\ldots$. The proof uses a degree-5 Taylor lower bound of $e^u$. Every SiLU output
+therefore lies above $L=-0.28$, and a code $U\in\{0,\dots,255\}$ represents $L+\Delta U$. With the converted
+bias
+\begin{equation}
+b'_o \;=\; b_o + s_o L \textstyle\sum_k W_{ok},
+\label{eq:fold}
+\end{equation}
+the kernel's output equals the dot product with the grid values exactly (\lean{QOnce.floor_fold}, any
+commutative ring):
+\begin{equation}
+s_o\,\Delta \sum_k U_k W_{ok} + b'_o \;=\; \sum_k (L+\Delta U_k)\,s_o W_{ok} + b_o .
+\end{equation}
+The zero-point term of asymmetric quantization becomes a constant per output channel, computed offline. A
+residual sum of two SiLU outputs has floor $L+L_r$ (\lean{residual_floor}). A concatenated input gives each
+segment its own producer's floor.
+
+\subsection{Per-pixel grids, written once}
+Each int8 convolution writes its output once, as u8 codes plus one step per output pixel:
+\begin{equation}
+D_p = \frac{\max(m_p,0)-L}{255},\qquad U = \rne\!\Big(\frac{y-L}{D_p}\Big),
+\end{equation}
+where $m_p$ is the largest output at pixel $p$. The producer tracks $m_p$ with a running vector maximum in its
+epilogue, then quantizes the tile's outputs while they are still in L1. The code never saturates and its error
+is at most $D_p/2$ (\lean{floor_grid_err}).
+
+Because every grid contains 0, the steps satisfy $D_p\ge -L/255$ (\lean{step_ge}), and zero padding always has a
+code in range (\lean{pad_code}). In YOLO26n, 45 of the 64 quantize-once tensors exist only as u8 codes. The other
+19 also keep an fp32 copy for readers that are not convolutions: max pooling, attention and residual inputs.
+
+\subsection{Consumers}
+\label{sec:consumers}
+\paragraph{$1\times1$ convolutions} use the producer's codes as GEMM rows, without a copy. All taps share one
+pixel's step, so the result is $z=s_o D_p\,\mathrm{acc}+b'_o$ with an exact int32 accumulator. A concatenated
+input is accumulated segment by segment (split-K), each segment on its own step (\lean{splitK_error}).
+
+\paragraph{$K\times K$ convolutions} read pixels with different steps. For a tile of 6 output pixels, FPQ takes
+the tile step $D_T=\max D_p$ over the tile's receptive field and re-grids each pixel's codes with one rounding
+multiply-high (\texttt{vpmulhrsw}):
+\begin{equation}
+U' = (U\cdot M + 2^{14}) \gg 15,\qquad M=\min\!\big(2^{15}-1,\ \rne(2^{15}D_p/D_T)\big).
+\end{equation}
+The Lean development proves four properties of this step:
+\begin{itemize}
+\item the result never saturates (\lean{regrid_le_255});
+\item it is the identity on the pixel that set $D_T$ (\lean{regrid_identity});
+\item it adds at most $D_T/2+255\,D_T/2^{15}$ to a tap's error (\lean{regrid_err}, \lean{kernel_multiplier});
+\item padding taps take the code $\rne(-L/D_T)$, which is always in $[0,255]$ (\lean{pad_code}).
+\end{itemize}
+A per-tap variant instead treats every tap as its own split-K segment on its own pixel's step. It needs no
+re-grid but more scaling work per tap. In an early round it matched the re-grid in speed and accuracy. After
+later kernel work the re-grid was faster on YOLO26n (18.0 against 18.8--19.1\,ms at one thread), but the per-tap
+path was never vectorized as carefully, so part of that gap is engineering effort.
+
+\subsection{The per-layer bound}
+\begin{theorem}[\lean{QOnce.layer_error}; \lean{pointwise_error}, \lean{kxk_error}, \lean{splitK_error}]
+\label{thm:layer}
+Let a segment of $K\le 65{,}793$ taps have u8 codes $c_k$ on a grid $(L,\Delta)$ with
+$|L+\Delta c_k - x_k|\le e_k$, and int8 weights $W_k\in[-128,127]$. Let $\mathrm{acc}$ be the wrapping int32
+accumulation of $c_kW_k$. Then
+\[
+\Big|\,s\,\Delta\,\mathrm{acc} + \big(b + sL\textstyle\sum_k W_k\big) - \big(\sum_k x_k\,sW_k + b\big)\Big|
+\;\le\; |s|\sum_k |W_k|\,e_k .
+\]
+\end{theorem}
+The int32 accumulation is exact because the exact sum fits (\lean{Wrap.dot_fits_i32}:
+$65{,}793\cdot128\cdot255<2^{31}$), and wraparound inside the lanes is then invisible
+(\lean{Wrap.accum_eq_wrap_sum}, \lean{accum_exact_i32}). The per-tap error $e_k$ depends on the consumer:
+\begin{itemize}
+\item $D/2$ for $1\times1$ consumers;
+\item $D_k/2+D_T/2+255D_T/2^{15}$ for re-gridded $K\times K$ taps;
+\item $D_T/2$ for padding taps.
+\end{itemize}
+
+\subsection{An activation with a grid-derived accuracy target}
+FPQ evaluates $\silu(z)=\max(z,0)-\varphi(|z|)$ with $\varphi(t)=t/(1+e^t)\in[0,0.28]$ (\lean{silu_split},
+\lean{phi_bounds}). Only the bounded correction $\varphi$ is approximated:
+\begin{itemize}
+\item the argument $t'=\min(|z|,15)+1\in[1,16)$ is split into 8 segments, two per power-of-two interval
+  (half-binades);
+\item the segment index is read from the exponent and top mantissa bits, so no comparisons are needed;
+\item each segment uses a cubic in three fused multiply-adds (FMAs).
+\end{itemize}
+The accuracy target comes from the grid:
+\begin{proposition}[\lean{QOnce.surrogate_licence}]
+If the computed activation $s$ satisfies $|s-y|\le\varepsilon$ and is coded within half a step on a floor-pinned
+grid, so that $D\ge -L/255$, then the code is within $D\,(1/2+255\varepsilon/|L|)$ of the true value $y$, on
+every pixel.
+\end{proposition}
+An exhaustive check over all $2^{32}$ float32 inputs gives three results:
+\begin{itemize}
+\item the minimum output is $-0.278444$, above the floor;
+\item no finite input produces a non-finite output;
+\item the absolute error is at most $\varepsilon=6.79\times10^{-5}$, that is, at most 0.062 code steps.
+\end{itemize}
+A degree-2 version would cost 1.23 steps and was rejected.
+
+\subsection{Alternatives we measured}
+\label{sec:alternatives}
+Each choice above replaced an alternative that we built or measured first:
+\begin{itemize}
+\item \textbf{Static calibrated scales}, the toolchains' choice, need no run-time work, but the toolchains' flows
+  lose 0.95--2.94 mAP points on YOLO26n (Table~\ref{tab:acc}). Part of that loss may come from their weight
+  quantization: round-to-nearest int8 weights alone cost 0.42 points (Table~\ref{tab:ablation}).
+\item \textbf{A dynamic grid computed by each consumer}, our first int8 engine (\lean{Q8}), is as accurate
+  (0.40227 against FPQ's 0.40212) but quantizes a tensor once per reader. Quantizing once in the producer was
+  2.4\% faster at one thread and 5\% at eight (Table~\ref{tab:progress}).
+\item \textbf{Per-tap scaling} needs no re-grid but more scaling work per tap (Section~\ref{sec:consumers}).
+  After later kernel work it was slower than the re-grid, 18.8--19.1 against 18.0\,ms, partly because the
+  per-tap path was vectorized less carefully.
+\item \textbf{Cheaper activations} did not pay: a degree-2 correction costs 1.23 code steps, and a clamp-free
+  variant, 15\% cheaper in isolation, made YOLO26n 1.2\% faster at one thread but cost YOLO26s 0.076 mAP points
+  and would change the certified bits (Section~\ref{sec:negative}).
+\end{itemize}
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Accelerations with proofs}
+\label{sec:accel}
+This section describes five accelerations. Two are exact: band reuse leaves every output unchanged, and the
+sparse box head every output the COCO evaluator reads. Carry-sparse Winograd computes exactly what direct
+convolution computes on the same grid, but its layers use grids shared by two output rows, which changes
+4.5--17.6\% of their codes. The other two also change the rounding and come with proofs of their own: the
+transposed twin is exact in real arithmetic, and row windows stay within half of the re-grid's worst-case error
+bound.
+
+\subsection{Receptive-field row windows (RFW)}
+The re-grid costs about 112 core cycles per 6-pixel tile. RFW moves that work into the producer:
+\begin{itemize}
+\item \textbf{Layout.} For every input row and every consumer tile, the producer stores the pixels that one
+  kernel row of the tile reads (6 pixels plus a one-pixel halo at stride 1) on that window's own floor-pinned
+  grid. Halo pixels are coded once per window, which costs 1.35--1.4 times the bytes.
+\item \textbf{Consumer.} It accumulates each kernel row exactly on its window's grid and combines the three rows
+  as split-K.
+\item \textbf{Proofs.} A window's step is never coarser than any receptive field containing it
+  (\lean{Rfw.window_le_tile}). The consumer's error bound is $|s|\sum_r (D_{w,r}/2)\sum|W|$
+  (\lean{rfw_kxk_error}), at most half of the re-grid's worst-case bound (\lean{rfw_tap_bound_half}).
+\item \textbf{Measured on one edge} (16$\to$16, $80\times80$): the consumer drops from 91.4 to 75.3\,$\mu$s, and
+  its RMS error is 0.75 times the re-grid's.
+\item \textbf{In the network,} 30 of YOLO26n's 64 quantize-once tensors are stored as windows.
+\end{itemize}
+
+\subsection{Letterbox band reuse}
+A letterboxed image has bands of constant padding at the top and bottom. Any output whose receptive field lies
+inside a band equals the same output for an all-padding reference image (\lean{Band.band_reuse}). The proof works
+on plain functions with dependency sets:
+\begin{itemize}
+\item receptive fields compose by union through stacked and two-input layers (\lean{DependsOn.comp},
+  \lean{DependsOn.comb}$_2$);
+\item outputs that share a grid depend on everything that sets the grid (\lean{dependsOn_shared});
+\item \lean{rows_comp}, \lean{rows_top} and \lean{rows_bottom} give the row arithmetic of stacked layers.
+\end{itemize}
+The engine's four C row-plan functions are transcribed into Lean and proven to skip exactly the rows the theorem
+allows (\lean{topC_spec}, \lean{botC_spec}, \lean{gtop_spec}, \lean{gbot_spec}, \lean{read_spec},
+\lean{top_reuse}, \lean{bottom_reuse}). The transcription was checked against the C code on 211,320 argument
+combinations.
+
+Band reuse applies to the 32 backbone convolutions up to the spatial pyramid pooling block (SPPF), which hold 51--53\% of the multiply-adds in n and
+s. On 100 letterboxed COCO images it skips 7.1\% of n's multiply-adds. The predictions are byte-identical to
+the build without it on all 5,000 validation images.
+
+\subsection{A transposed twin for portrait images}
+A portrait image letterboxed into a square input has its padding in columns, which band reuse does not skip.
+YOLO26's spatial operators are all square: $3\times3$ and $1\times1$ convolutions with equal strides, a $5\times5$
+max pool, nearest $\times2$ upsampling, and attention over all tokens. So the network with every kernel
+transposed and the box channels $(l,t,r,b)$ permuted to $(t,l,b,r)$, run on the transposed image, computes the
+original output transposed. This holds exactly in real arithmetic (\lean{Twin.lean}, 15 theorems). In int8 the
+twin rounds differently, because its tiles group pixels along the other axis. Both weight sets live in one
+library.
+
+\subsection{A contract-exact sparse box head}
+The COCO evaluator keeps, among the first 300 output rows, those with confidence above 0.001. Because the rows
+are sorted by confidence, these rows form a prefix (\lean{Sparse.visible_prefix}). The engine therefore:
+\begin{itemize}
+\item moves the box branch (conv $3\times3$, conv $3\times3$, conv $1\times1$ per scale) after the top-k
+  selection;
+\item evaluates it only on masks built from the visible rows' anchor pixels;
+\item for the first convolution, widens the masks to cover the row windows that the second convolution reads
+  (\lean{closure}).
+\end{itemize}
+The proof that the visible boxes equal the dense ones is \lean{sparse_box_exact}. The window producer's flush
+rule for partial runs is also proven (\lean{w0_first_col}, \lean{w0_le}, \lean{wend_spec}).
+
+Over the 5,000 validation images, every visible row is bit-identical to the dense build's: 738,421 rows for n,
+629,024 for s and 553,019 for m. Rows beyond the visible prefix keep their score and class but carry a zero box,
+which is a change of output contract.
+
+\subsection{Carry-sparse Winograd}
+\label{sec:wino}
+A $3\times3$ kernel is split into four parts:
+\begin{itemize}
+\item a $2\times2$ part, computed with the nested minimal filtering algorithm $F(2,2)$~\cite{S-29} on points
+  $\{0,1,\infty\}$ (9 products);
+\item a vertical and a horizontal 2-tap part ($6+6$);
+\item a single tap (4).
+\end{itemize}
+That is 25 products per $2\times2$ output block and input channel, instead of 36 (\lean{Wino.core_exact},
+\lean{wino25_stride1}, \lean{wino25_stride2}, \lean{wino25_channels}). Every activation operand is a raw code or
+a same-channel difference of codes; every sum of weights is computed offline.
+
+A difference $t$ of u8 codes needs 9--10 bits. It is fed to the 8-bit port as $(t+128)\bmod 256$ and repaired
+exactly with the carry $\lfloor(t+128)/256\rfloor$, which is zero whenever $t$ fits a signed byte
+(\lean{carry_split}, \lean{no_carry_iff}). Weight sums outside int8 become an int8 part plus static residual
+tiles. Each class of products is then one u8\,$\times$\,s8 GEMM, plus residuals, a sparse list of carry
+corrections and a bias (\lean{class_sum_split}); the GEMM is int32-exact (\lean{main_fits_i32}).
+
+The operand map is not affine (\lean{operand_not_affine}), so the barrier of Section~\ref{sec:bounds} does not
+apply. The scheme is exact on every input, but it is cheaper only when carries are rare. On real COCO codes the
+YOLO26m layers that gain have between 0.007 and 0.13 carries per block and channel.
+
+\subsection{Two smaller rewrites}
+\begin{itemize}
+\item \textbf{Upsample commute.} In the neck,
+  $\mathrm{conv}_{1\times1}(\mathrm{cat}(\mathrm{up}_2 x, y))$ is rewritten as
+  $\mathrm{conv}_{1\times1}(y;W_{hi}) + \mathrm{up}_2(\mathrm{conv}_{1\times1}(x;W_{lo}))$
+  (\lean{QOnce.commute_upsample}). The rewrite removes 78.6\,M multiply-adds, an upsample and a concatenation.
+\item \textbf{int8 attention.} A dynamic int8 GEMM uses per-row floor-pinned u8 grids and per-column symmetric
+  s8 grids (\lean{Attn.dgemm_fold}, \lean{dgemm_error}). The softmax writes $P$'s codes directly, since its
+  grid does not depend on the normalizer (\lean{smq_grid_err}). The attention takes 0.47\,ms instead of
+  1.04\,ms at one thread.
+\end{itemize}
+
+% ---------------------------------------------------------------------------------------------------------
+\section{The formal development}
+\label{sec:formal}
+
+\subsection{What is modeled, and what is trusted}
+\begin{itemize}
+\item \textbf{Bit-exact parts.} The integer parts of the kernels are modeled bit-exactly: u8\,$\times$\,s8
+  products, wrapping int32 lanes, \texttt{vpmulhrsw}, and the carry split.
+\item \textbf{Floating point.} Every binary32 operation in the epilogues and grid computations is modeled by
+  the standard model with an underflow term: a result $r$ for an exact $x$ satisfies $|r-x|\le u|x|+\eta$, with
+  $u=2^{-24}$ and $\eta=2^{-126}$. The runtime sets flush-to-zero and denormals-are-zero on every thread.
+\item \textbf{Trusted base.} Lean has no C semantics, so the correspondence between kernel lines and hypotheses
+  is checked by inspection. The certificate generator is trusted to emit the arrays it stores.
+\item \textbf{Not modeled.} GPTQ's weight error is measured, not bounded, and the fp32 layers (depthwise
+  convolutions, the stem's image grid, the attention's fp32 parts) are unproven.
+\end{itemize}
+
+\subsection{Deployed layers}
+\lean{Fp32.lean} (19 theorems) composes the integer theorems with the binary32 model:
+\begin{itemize}
+\item \lean{quant_fp}: output quantization stays within $D(1/2+10^{-4})$, never clamps, and keeps
+  $255D\ge -L(1-10^{-6})$;
+\item \lean{dequant_fp}, \lean{fma_chain}, \lean{splitK_fp}: the epilogues;
+\item \lean{multiplier_fp}, \lean{pad_code_fp}: the re-grid setup;
+\item \lean{silu_lipschitz}: the SiLU is $32/25$-Lipschitz, which carries pre-activation error through the
+  activation.
+\end{itemize}
+The whole-layer statement for a re-gridded $K\times K$ layer is \lean{deployed_kxk}. The output code represents
+$\silu\big(\sum_k x_k sW_k+b\big)$ within
+\begin{multline}
+d\big(\tfrac12+10^{-4}\big) + \varepsilon_a + \tfrac{32}{25}\Big(D_T\big(1+10^{-4}+\tfrac{255}{2^{15}}\big)
+|s|\textstyle\sum_k|W_k| + \varepsilon_b \\
++ \big((1+u)^3-1\big)|D_T s\,\mathrm{acc}| + u|b_s| + \big((1+u)^2|\mathrm{acc}|+1\big)\eta\Big).
+\end{multline}
+Here $d$ is the output step, $\varepsilon_a$ is the activation's certified error and $\varepsilon_b$ is the
+stored bias's error.
+
+\subsection{Per-model certificates}
+For every quantize-once consumer and output channel, the converter emits the binary32 bit patterns of the stored
+bias $b_s$, the model bias, the weight scale and each segment's floor, together with the integer column sums.
+\begin{itemize}
+\item \lean{Fp32Cert.z} decodes a bit pattern exactly, as an integer multiple of $2^{-149}$.
+\item An integer \texttt{check} decides the bias hypothesis of the deployed theorems, the range of $b_s$, and
+  that no operand is subnormal.
+\item The Lean kernel evaluates \texttt{check} by \texttt{decide +kernel}.
+\end{itemize}
+\begin{itemize}
+\item \textbf{YOLO26n:} 82 consumers and 5,988 channels, bias error at most $7\times10^{-7}$, $|b_s|\le 21$.
+\item \textbf{YOLO26s:} 82 consumers and 11,724 channels, at most $10^{-6}$, $|b_s|\le28$.
+\item \textbf{YOLO26m:} 92 consumers and 17,916 channels, at most $7\times10^{-7}$, $|b_s|\le21$.
+\end{itemize}
+
+\subsection{Exhaustive float32 checks}
+Lean reasons about reals; the activation runs in float32, so it is also checked on all $2^{32}$ inputs.
+\begin{itemize}
+\item \textbf{A real bug.} An earlier fast SiLU returned values down to $-3\times10^{12}$ for inputs below about
+  $-10^{25}$, because only the exponent argument was clamped. A zero-cost fix moved the minimum to $-0.278464$.
+\item \textbf{That routine's accuracy.} Its relative error is at most $3.50\times10^{-6}$ where
+  $|\silu|\ge10^{-30}$, which is at most 0.0009 code steps by the relative form of the licence.
+\item \textbf{The deployed SiLU,} certified as in Section~\ref{sec:fpq}.
+\item \textbf{The exponential} used for the fused softmax codes has relative error at most
+  $6.43\times10^{-6}$ on $[-86,0]$.
+\end{itemize}
+
+\subsection{Lower bounds for exact fast convolution on 8-bit multipliers}
+\label{sec:bounds}
+Early in the project, three exact algebraic shortcuts gained almost nothing on the hardware: an int8 Winograd
+variant ($1.02\times$), Karatsuba ($1.00\times$) and a polyphase Toom-Cook ($\le1.01\times$). The following
+theorems explain why.
+\begin{definition}
+A \emph{bilinear algorithm} with $R$ products computes
+\[
+y_j=\sum_{k=1}^R\lambda_{jk}\,a_k(x)\,b_k(w)+p_j(x)+q_j(w).
+\]
+It is \emph{exact} if $y$ equals the target bilinear map for all activation codes $x\in\{0,\dots,Q\}^n$ and all
+int8 weights $w$. An activation operand $a_k$ is \emph{$B$-affine} if it is an integer affine form that takes at
+most $B+1$ consecutive values on the input box.
+\end{definition}
+\begin{theorem}[8-bit exactness barrier; \lean{Barrier.structured_tradeoff}, \lean{conv2d_direct_optimal}]
+\label{thm:barrier}
+Consider any convolution (any stride, dilation and channel count) or matrix product whose direct algorithm uses
+$N$ multiplications. Every exact bilinear algorithm for it with $B$-affine activation operands and arbitrary
+weight operands satisfies $Q\,N\le B\,R$. For u8 codes into an 8-bit operand ($Q=B=255$), the direct algorithm
+is optimal. For a 2-D convolution this means $R\ge OC\cdot H\cdot W\cdot IC\cdot KH\cdot KW$.
+\end{theorem}
+\noindent\emph{Idea.} An operand that fits for every input reads inputs with $Q\sum_i|c_{ki}|\le B$
+(\lean{operand_l1}); with $Q=B$ it reads a single input. For each input, the products whose operand reads it
+factor an identity matrix indexed by the (output, weight) pairs that use the input, so there are at least that
+many of them. The bound is attained (\lean{conv1d_direct_attains}).
+
+Carry-sparse Winograd escapes Theorem~\ref{thm:barrier} through wrapping. We call an operand
+\emph{wraparound-safe} if it is a multiple of a single code or has coefficient sum zero. These are exactly the
+operands that cannot carry on any narrow window of codes, because a nonzero coefficient sum moves with the local
+image level.
+\begin{theorem}[\lean{WrapClass.wrap_lower}, \lean{wrap_lower_2d}, \lean{f2x2_3x3_wrap_min}]
+\label{thm:wrap}
+The following bounds hold over $\mathbb{Q}$, for any weight functions.
+\begin{enumerate}[label=(\alph*)]
+\item For $F(m,r)$ with $m,r\ge2$ and $m+r\ge5$, every exact algorithm with wraparound-safe activation operands
+  uses at least $m+r$ products. This holds even with affine operands and with extra activation-only and
+  weight-only terms; the deployed 5-product $F(2,3)$ attains it.
+\item For $F(m\times m, r\times r)$ with the same conditions on $m$ and $r$ and with linear wraparound-safe
+  operands, at least $(m+r-1)^2+1$ products are
+  needed: 17 for $F(2\times2,3\times3)$, against Winograd's 16~\cite{S-29} and our deployed 25.
+\item For $F(2\times2,3\times3)$ the bound in (b) is attained: Winograd's algorithm has exactly one operand that
+  is not zero-sum, and splitting it gives 17 safe products (\lean{wrap_attains_2d}). For other sizes we have
+  not shown that (a) or (b) is tight.
+\end{enumerate}
+\end{theorem}
+\noindent\emph{Idea.} With at most as many products as inputs, the operands form a basis, and the dual vectors
+have product form. Each row and column of a dual vector is then a rank-one Hankel sequence, and a sequence with
+a zero vanishes at two fixed positions (\lean{hankel_vanish}). Some operand must be a single code, and the
+reconstruction identity at those positions gives a contradiction.
+
+A weight-side budget completes the picture (\lean{weight_support}, \lean{weight_single_tap}). With any activation
+operands, linear weight operands have total support at least $m\cdot r$. If every weight operand reads one tap,
+as an int8 operand must for every int8 weight, then direct is optimal. An exact fast $3\times3$ algorithm on
+8-bit multipliers must therefore wrap the activations \emph{and} let the weight operands overflow int8. Our
+scheme pays for the overflow offline, with residual tiles. Its gap from 17 to 25 products comes from weight
+growth, not from the activation transform.
+
+\begin{theorem}[$1\times1$ layers; \lean{gemm_weight_support}, \lean{gemm_single_entry},
+\lean{gemm_channel_local}]
+\label{thm:gemm}
+Let $y_{po}=\sum_c x_{pc}w_{co}$ with $M$ pixels, $K$ input channels and $N$ output channels.
+\begin{enumerate}[label=(\alph*)]
+\item With any activation functions and linear weight operands, every weight entry is read by at least $M$
+  weight operands, so their total support is at least $MKN$.
+\item If every weight operand reads a single entry, then $R\ge MKN$.
+\item If every activation operand reads a single input channel, at any pixels and with any coefficients, and the
+  weight functions are arbitrary, then $R\ge KMN$.
+\end{enumerate}
+\end{theorem}
+An exact saving for a $1\times1$ layer therefore needs activation operands that mix channels and weight operands
+that add several int8 entries, as Strassen's algorithm~\cite{S-35} has. Section~\ref{sec:negative} measures why this does not
+pay on the deployed weights. All three results are elementary rank arguments; we state them as engineering
+facts about this hardware class, not as deep results.
+
+\subsection{Inventory}
+Table~\ref{tab:inventory} counts the declarations; Appendix~\ref{app:inventory} gives the counting rule. A fresh
+\texttt{lake build} on 13 December 2026 completed without errors, and no file contains \texttt{sorry}. The
+axioms used are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\begin{table}[t]
+\centering\small
+\caption{Lean~4 theorem and lemma declarations per module (193 in total).}
+\label{tab:inventory}
+\begin{tabular}{@{}lrP{11.4cm}@{}}
+\toprule
+Module & Count & Content \\
+\midrule
+\lean{Wrap} & 6 & wraparound int32 accumulation; u8$\times$s8 dot products of length $\le65{,}793$ fit int32\\
+\lean{QOnce} & 30 & floor, grids, re-grid, bias fold, layer bounds, activation licences, upsample rewrite\\
+\lean{Fp32} & 19 & deployed binary32 arithmetic under the standard model with flush-to-zero\\
+\lean{Fp32Cert} & 3 & exact binary32 decoding; certificate checker\\
+\lean{Cert.Yolo26n/s/m} & 6 & kernel-decided per-model bias certificates\\
+\lean{Q8} & 6 & an earlier per-consumer dynamic-grid engine\\
+\lean{Barrier} & 8 & Theorem~\ref{thm:barrier}\\
+\lean{WrapClass} & 18 & Theorem~\ref{thm:wrap}; two-anchor $F(4,3)$ variants\\
+\lean{Gemm} & 5 & Theorem~\ref{thm:gemm}\\
+\lean{Wino} & 24 & carry-sparse Winograd exactness, carries, class split\\
+\lean{Rfw} & 7 & row windows\\
+\lean{Band} & 16 & band reuse and the deployed row plan\\
+\lean{Sparse} & 7 & sparse box head\\
+\lean{Head} & 11 & exact top-$k$ head rewrites\\
+\lean{Twin} & 15 & transposed-twin equivariance\\
+\lean{Attn} & 5 & int8 attention arithmetic\\
+\lean{Sched} & 7 & scheduler task partition\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Implementation}
+\label{sec:impl}
+The converter imports the model through \texttt{torch.export}, rewrites the graph (the head rewrites, the
+upsample commute, the sparse head) and emits C code. The C code is compiled with Clang, through \texttt{zig cc},
+at \texttt{-O3 -march=native} into one standalone shared library with no Python or framework at run time. The
+runtime has five main parts:
+\begin{itemize}
+\item int8 weights packed into VNNI panels, and a $6\times16$ \texttt{vpdpbusd} microkernel;
+\item per-layer tasks compiled with their shapes as constants;
+\item tiles run in two phases, microkernels and then epilogues;
+\item a banded thread scheduler, with equal shares when the threads fit on the P-cores;
+\item a static arena, and flush-to-zero set on every thread.
+\end{itemize}
+The converter is about 5,400 lines of Python, plus about 500 for GPTQ. The hand-written runtime is about 8,600
+lines of C in header files, compiled together with each model's generated code. The Lean development has 4,222
+hand-written lines in 16 modules, plus 36,835 lines of generated certificate modules. Calibration uses 32 COCO128
+training images for GPTQ. The builds for the other YOLO26 tasks (Section~\ref{sec:tasks}) and the other networks
+(Section~\ref{sec:families}) use the same 32 images, preprocessed for each model's input.
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Evaluation}
+\label{sec:eval}
+
+\subsection{Setup}
+\begin{itemize}
+\item \textbf{Hardware.} Intel Core Ultra~7 270K Plus: 8 Lion Cove P-cores and 16 Skymont E-cores, AVX-VNNI,
+  no AVX-512. Windows~11; the PyTorch baselines run under the Windows Subsystem for Linux (WSL; Ubuntu 24.04, torch 2.15.0+cpu).
+\item \textbf{Models.} YOLO26n/s/m at $640\times640$, with the end-to-end head that needs no non-maximum suppression (NMS) and top-$k$, output
+  $[1,1000,6]$.
+\item \textbf{Accuracy.} Full COCO val2017~\cite{S-12} (5,000 images) through the Ultralytics validator. Our fp32
+  engine reproduces PyTorch's 0.40278 for YOLO26n exactly. The end-to-end figures in the YOLO26 documentation
+  are 40.1, 47.8 and 52.5 for n, s and m~\cite{S-10}.
+\item \textbf{Timing.} Three protocols, depending on the comparison:
+  \begin{itemize}
+  \item \emph{Shared harness} (ONNX Runtime and OpenVINO): 1 thread on one P-core, 8 threads on the P-cores, 16
+    unpinned; the median of at least 2\,s after warm-up, on a square input.
+  \item \emph{Letterboxed stream} (later FPQ rounds): builds interleaved in one process; 100 letterboxed COCO
+    images; per image the minimum over its passes, then the mean.
+  \item \emph{PyTorch}: one letterboxed image, 15 warm-up runs, then the fastest and the median of 30.
+  \end{itemize}
+\item \textbf{Background load.} Another process on the machine bursts to 11--17 cores, so the A/B runs start a
+  round only when other load stays below 1.5 cores.
+\end{itemize}
+
+\subsection{Accuracy}
+If static scales cause most of the toolchains' accuracy loss (O1), per-pixel grids should close most of the gap
+to fp32.
+\begin{table}[t]
+\centering\small
+\caption{FPQ loses 0.07--0.10 mAP points against fp32; the static int8 flows lose 0.95--2.94 points on YOLO26n.
+COCO val2017 mAP$_{50\text{-}95}$ (5,000 images). FPQ's final builds run portrait images on the transposed twin.}
+\label{tab:acc}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Engine & YOLO26n & YOLO26s & YOLO26m\\
+\midrule
+fp32 reference & 0.40278 & 0.47730 & 0.52506\\
+FPQ int8 (final builds) & \textbf{0.40176} & \textbf{0.47648} & \textbf{0.52437}\\
+OpenVINO 2026.5.1 + NNCF 3.5 int8 & 0.39326 & 0.46364 & 0.51216\\
+PyTorch PT2E int8 (X86 Inductor quantizer) & 0.39016 & -- & --\\
+ONNX Runtime 1.32 static int8 (QDQ) & 0.37335 & -- & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:acc} gives the accuracies. FPQ loses 0.07--0.10 mAP points against fp32. The static int8 flows
+lose 0.95--2.94 points on YOLO26n, and OpenVINO, the only flow run on s and m, loses 1.37 and 1.29 points there.
+FPQ thus closes 89--97\% of the static flows' gap on YOLO26n. This does not isolate the grids: FPQ also uses
+GPTQ weights, which the toolchains' recipes do not, and round-to-nearest weights alone cost 0.42 points
+(Table~\ref{tab:ablation}). Section~\ref{sec:ablation} attributes FPQ's remaining loss.
+
+\subsection{Latency against the CPU int8 toolchains}
+The int8 engines run on the same 8-bit dot-product hardware, so we expect their speed to differ mainly in the
+work around the multiplications (O2): compilation, quantization and data movement.
+\begin{table}[t]
+\centering\small
+\caption{In one shared harness and session, FPQ is the fastest engine and the most accurate int8 engine on
+YOLO26n: $1.35\times$ and $1.47\times$ faster than OpenVINO int8 at 1 and 8 threads, and 0.88 mAP points more
+accurate.
+Square input; ms. FPQ is the build of that session.}
+\label{tab:toolchains}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Engine & 1 thread & 8 threads & 16 threads & mAP$_{50\text{-}95}$ & mAP$_{50}$\\
+\midrule
+ONNX Runtime 1.32, fp32 & 46.95 & 9.90 & 9.16 & -- & --\\
+ONNX Runtime 1.32, static int8 (QDQ) & 24.29 & 8.41 & 8.25 & 0.37335 & 0.52959\\
+OpenVINO 2026.5.1, fp32 & 46.46 & 7.66 & 8.71 & -- & --\\
+OpenVINO 2026.5.1 + NNCF 3.5, int8 & 21.68 & 4.05 & 5.53 & 0.39326 & 0.55197\\
+FPQ int8 (that session's build) & \textbf{16.02} & \textbf{2.76} & \textbf{2.32} & \textbf{0.40207} & \textbf{0.55769}\\
+\bottomrule
+\end{tabular}
+\end{table}
+The toolchains ran in the shared harness on the same exported graph, with the same calibration pool (all 128
+COCO128 images; FPQ's GPTQ used 32 of them, and NNCF's documentation asks for about 300) and their standard
+recipes (Table~\ref{tab:toolchains}):
+\begin{itemize}
+\item \textbf{OpenVINO} followed Ultralytics' OpenVINO int8 export, with the NNCF MIXED preset. It also quantizes
+  the attention's matrix products, which that FPQ build kept in fp32.
+\item \textbf{ONNX Runtime} used u8 activations, per-channel s8 weights and MinMax calibration.
+\end{itemize}
+Against OpenVINO int8, FPQ was $1.35\times$ and $1.47\times$ faster at 1 and 8 threads, and $1.74\times$ comparing
+each engine's best configuration; OpenVINO's own default configuration takes 4.03\,ms. Against ONNX Runtime int8
+it was $1.52\times$ and $3.05\times$ faster. FPQ is 0.88 and 2.87 mAP points more accurate than the two.
+
+Later FPQ builds are faster on the same square input. The build with row windows takes 13.51--13.57\,/\,2.13--2.14\,/\,1.78\,ms, at mAP 0.40178. The toolchains were not re-measured against these builds.
+
+\subsection{Latency against PyTorch}
+We expect FPQ to beat fp32 torch.compile by more than the toolchains' int8 speed-up of about $2\times$ (O1),
+because it also removes work around the multiplications (O2), and to beat PyTorch's own int8 path for the same
+reason.
+\begin{table}[t]
+\centering\small
+\caption{FPQ is $4.8\times$, $8.6\times$ and $9.4\times$ faster than fp32 torch.compile at 1, 8 and 16 threads,
+and $2.1$--$4.2\times$ faster than PyTorch's int8 path with 1.16 mAP points more. YOLO26n; ms, with medians in
+brackets for PyTorch. PyTorch timings: one letterboxed image, fastest of 30 runs. FPQ timings: 100 letterboxed
+images, mean of per-image minima.}
+\label{tab:torch}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Engine & 1 thread & 8 threads & 16 threads & mAP$_{50\text{-}95}$\\
+\midrule
+torch eager (best memory layout) & 70.2 & 29.6 & 21.2 & 0.4028\\
+torch.compile fp32, freezing on & 57.2 (58.4) & 16.5 (18.9) & 15.6 (17.1) & 0.4028\\
+PT2E int8 + torch.compile & 25.8 (27.3) & 8.04 (9.87) & 8.28 (9.16) & 0.39016\\
+PT2E int8 + AOTInductor & 24.8 (26.2) & 5.97 (7.17) & 7.00 (7.76) & 0.39016\\
+\midrule
+FPQ int8, with band reuse and twin & 12.30 & 1.98 & 1.67 & 0.40176\\
+FPQ int8, + sparse box head & \textbf{11.80} & \textbf{1.92} & \textbf{1.65} & \textbf{0.40176}\\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:torch} gives the PyTorch comparison. The PT2E model uses static per-tensor u8 activations and
+per-channel s8 weights, calibrated on 64 COCO val2017 images, which belong to the evaluation set and can only
+favour it. Running it under torch 2.15 needed four workarounds. Three do not change the computation; the fourth
+turns off the quantizer's conv+add fusion, so residual additions are not fused into the int8 convolutions. Every
+convolution still runs in int8.
+
+FPQ is $4.8\times$, $8.6\times$ and $9.4\times$ faster than fp32 torch.compile with freezing, and $2.1\times$,
+$3.1\times$ and $4.2\times$ faster than PT2E int8 through AOTInductor, with 1.16 points more mAP. Two of FPQ's
+accelerations, band reuse and the twin, help only letterboxed inputs. On the square input, the row-window build
+in the previous subsection is $4.2\times$, $7.7\times$ and $8.8\times$ faster than torch.compile with freezing,
+across harnesses and operating systems; PyTorch's fastest-of-30 timing favours it.
+An earlier torch.compile configuration without freezing took 78.2\,/\,33.3\,/\,17.5\,ms; we compare against the
+faster configuration.
+
+\subsection{YOLO26s and YOLO26m}
+Larger models spend more of their time in large int8 convolutions, where every engine approaches the
+instruction's peak, so FPQ's lead should narrow with model size.
+\begin{table}[t]
+\centering\small
+\caption{In the shared harness, FPQ's lead over OpenVINO int8 narrows with model size, from $1.35\times$ on n
+(Table~\ref{tab:toolchains}) to $1.23\times$ on s and $1.18\times$ on m at one thread, while its accuracy lead
+is 1.2--1.3 points. YOLO26s and YOLO26m (ms). OpenVINO: square input, shared harness. FPQ final builds: int8
+attention, carry-sparse Winograd, row windows, band reuse and the sparse head, timed on the letterboxed stream
+without the twin; their mAP is scored with portrait images on the twin (without it, the same builds before the
+sparse head scored 0.47672 and 0.52460).}
+\label{tab:sm}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Model & Engine & 1 thread & 8 threads & 16 threads & mAP$_{50\text{-}95}$\\
+\midrule
+s & OpenVINO + NNCF int8 & 57.28 & 9.28 & 11.26 & 0.46364\\
+s & FPQ, shared-harness build & 46.62 & 7.70 & 6.04 & 0.47669\\
+s & FPQ, final build & \textbf{38.16} & \textbf{5.907} & \textbf{4.761} & 0.47648\\
+\midrule
+m & OpenVINO + NNCF int8 & 156.30 & 23.36 & 24.22 & 0.51216\\
+m & FPQ, shared-harness build & 132.71 & 20.31 & 14.77 & 0.52460\\
+m & FPQ, final build & \textbf{107.10} & \textbf{16.33} & \textbf{12.41} & 0.52437\\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:sm} gives the larger models. As expected, in the shared harness FPQ's lead over OpenVINO int8
+narrows with model size, from $1.35\times$ (n) to $1.18\times$ (m) at one thread. The final builds add
+carry-sparse Winograd and the other accelerations; they were timed on the letterboxed stream, so the table does
+not compare them with OpenVINO directly.
+
+The same comparison exposed a bug in our planner, in a tile-count product that overflowed 32 bits under Windows' LLP64 data model, where
+\texttt{long} is 32 bits. Fixing it took m from 42.96 to 20.31\,ms at 8 threads, and left the outputs bit-identical.
+
+\subsection{Where the speed comes from}
+O2 predicts that, once the model is compiled and its arithmetic is int8, most of the remaining time goes to the
+work around the multiplications.
+\begin{table}[t]
+\centering\small
+\caption{Ahead-of-time compilation and exact int8 arithmetic give most of FPQ's speed; the FPQ representation
+itself gains 2.4\% at one thread, and kernel work and the accelerations give the rest. YOLO26n speed progression
+(ms). The upper rows use the square input and the lower rows the letterboxed stream. Rows come from different
+sessions, so differences between rows are indicative only; Table~\ref{tab:accel} gives same-session effects (row
+windows: 13.80--14.00\,$\to$\,13.51--13.57\,ms at one thread, none at eight; twin: 12.48\,$\to$\,12.30\,ms).}
+\label{tab:progress}
+\begin{tabular}{@{}P{9.8cm}ccc@{}}
+\toprule
+Step & 1 thread & 8 threads & mAP$_{50\text{-}95}$\\
+\midrule
+torch.compile fp32, no freezing & 78.2 & 33.3 & 0.4028\\
+our ahead-of-time compiler, fp32 & 37.6 & 6.5 & 0.40278\\
+int8 VNNI, a dynamic grid per consumer & 21.8 & 3.59 & 0.40227\\
+FPQ: floor-pinned grids written once by the producer & 21.3 & 3.40 & 0.40212\\
++ grid-certified SiLU, small-channel path, upsample commute & 17.6 & 2.96 & 0.40207\\
++ stem and pointwise loops & 16.0 & 2.73 & 0.40207\\
++ scheduler, int8 attention, head rewrites, two-phase tiles, per-layer tasks & 14.03--14.10 & 2.36--2.51 & 0.40191\\
++ receptive-field row windows & 13.51--13.57 & 2.13--2.14 & 0.40178\\
+\midrule
+letterboxed stream: + band reuse, finer tasks & 12.53 & 1.98 & 0.40178\\
++ transposed twin & 12.30 & 1.98 & 0.40176\\
++ sparse box head & 11.80 & 1.92 & 0.40176\\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:progress} breaks the speed down.
+\begin{itemize}
+\item \textbf{Compilation.} Ahead-of-time compilation alone, with whole-graph lowering, fused epilogues and a
+  static arena, takes the fp32 time from 78.2\,ms (torch.compile without freezing) to 37.6\,ms. That is also
+  $1.5\times$ faster than torch.compile with freezing, across harnesses and operating systems.
+\item \textbf{Integer arithmetic.} Exact int8 arithmetic with dynamic grids gives the next $1.7\times$.
+\item \textbf{The FPQ step.} Floor pinning, quantize-once and zero-copy consumers gain only 2.4\% at one thread
+  and 5\% at eight. Its main effect is on $K\times K$ layers: 1.40$\to$1.04\,ms for a stride-2 64$\to$64 layer.
+\item \textbf{The rest} is engineering around the multiplications. YOLO26n's dense convolutions need 2.587\,G
+  multiply-adds; at the measured peak that is at least 7.8\,ms at one thread, before epilogues and data
+  movement. Theorem~\ref{thm:barrier} shows that no exact algorithm in the affine class does with fewer products.
+\end{itemize}
+
+\subsection{The accelerations, measured}
+Each acceleration removes or moves one kind of work, so each should help where that work is large: band reuse
+and the twin on letterboxed images, Winograd on the wide layers of the larger models.
+\begin{table}[t]
+\centering\small
+\caption{Each acceleration in the table helps at one thread; band reuse helps YOLO26n most ($-7.5\%$) and
+carry-sparse Winograd helps YOLO26m ($-5.6\%$). Each effect is measured against the same build without the acceleration, in
+the same session.}
+\label{tab:accel}
+\begin{tabular}{@{}P{3.1cm}P{3.3cm}P{8.2cm}@{}}
+\toprule
+Acceleration & Outputs & Effect\\
+\midrule
+Row windows & rounding changes; at most half the worst-case bound & n, 1 thread: 13.80--14.00 $\to$ 13.51--13.57\,ms; 8 threads within noise\\
+Band reuse & byte-identical (5,000 images) & n: 13.54$\to$12.53 / 2.18$\to$2.09 / 1.85$\to$1.78\,ms; landscape images $-9.9\%$ at 1 thread\\
+Transposed twin & exact in reals & n mixed stream: 12.48$\to$12.30\,ms at 1 thread (portrait $-8.1\%$); no gain at 8 threads\\
+Sparse box head & bit-identical visible rows & n: 12.256$\to$11.803 / 1.977$\to$1.920 / 1.695$\to$1.651\,ms; m: $-4.3\%$ at 1 thread\\
+Carry-sparse Winograd & bit-identical to direct on the same grid & m: $-5.6\%$ / $-3.6\%$ / $-0.4\%$ at 1/8/16 threads; layers: 512$\to$512 s2 $1.23\times$, 256$\to$256 s2 $1.18\times$\\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:accel} measures each acceleration. Two caveats apply to carry-sparse Winograd.
+\begin{itemize}
+\item \textbf{Grids.} Its layers use grids shared by two output rows, so 4.5--17.6\% of their output codes
+  change, by 1.0--1.5 codes on average, relative to the per-row grid.
+\item \textbf{Memory layout.} Its first multi-threaded version lost at 8 and 16 threads. The cause was memory
+  latency: the tables were stored class-major, so a pass jumped between sections. Re-laying out the tables in
+  read order, prefetching 16\,KB ahead, and giving each thread its own scratch buffer removed most of the loss.
+  On m, Winograd now gains 3.6\% at 8 threads and is neutral at 16. On s, with row windows, it is level at 8
+  threads and 1.5\% slower at 16 (3.9\% without row windows). The outputs are bit-identical to the first
+  version.
+\end{itemize}
+
+\subsection{Where the accuracy goes}
+\label{sec:ablation}
+FPQ's activation grids adapt to every pixel, so we expect most of its remaining loss to come from the int8
+weights.
+\begin{table}[t]
+\centering\small
+\caption{Most of FPQ's int8 loss comes from the weights: GPTQ weights alone lose 0.080 points, the activation
+grids alone 0.028. Sources of the int8 loss, from a PyTorch emulation of FPQ (COCO val2017).}
+\label{tab:ablation}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Variant & mAP$_{50\text{-}95}$ & $\Delta$ (points)\\
+\midrule
+fp32 reference & 0.40278 & --\\
+GPTQ int8 weights only & 0.40198 & $-0.080$\\
+floor-pinned per-pixel activation grids only & 0.40250 & $-0.028$\\
+round-to-nearest int8 weights only & 0.39855 & $-0.42$\\
+GPTQ weights and activation grids (emulation) & 0.40151 & $-0.127$\\
+the engine & 0.40178 & $-0.100$\\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:ablation} attributes the loss. Most of it comes from the weights, and GPTQ matters: round-to-nearest
+weights lose 0.42 points. Running GPTQ on four different 32-image calibration slices gives a standard deviation
+of 0.028 points, so differences below about 0.05 points between int8 variants are not measurable on COCO val.
+The loss is spread over many layers: quantizing only the backbone, neck or head shows no single culprit.
+
+\subsection{Negative results}
+\label{sec:negative}
+\begin{itemize}
+\item \textbf{Strassen for $1\times1$ layers.} Strassen's weight sums leave int8 in only 1.76\%, 0.94\% and
+  0.70\% of entries (n, s, m), but they touch 66.4\%, 65.5\% and 60.3\% of the input-channel rows. Splitting
+  them offline costs about 10.2 products' worth of work against 8 for direct. Not built.
+\item \textbf{Carry-sparse Winograd on YOLO26n.} $-0.3\%$ at 1 thread and $+1.7\%$ at 8 threads: band reuse
+  already skips those layers' padding rows, and the larger tables cost more than the products saved. Not
+  adopted for n.
+\item \textbf{4:8 structured sparsity without retraining.} mAP 0.0004 with all eligible layers pruned, and 0.082
+  with only the wide layers, against 0.403.
+\item \textbf{Folding constant channels.} 0 of 6,424 post-SiLU channels are constant within 2 code steps.
+\item \textbf{Certified head pruning.} Score bounds prune only 0.2\% of the anchors.
+\item \textbf{A clamp-free SiLU variant.} 15\% cheaper in isolation and 1.2\% faster on YOLO26n at one thread, but $-0.076$ points on YOLO26s; kept
+  opt-in.
+\item \textbf{Zeroing idioms.} Removing 1,223 zeroing idioms before permutes gave bit-identical outputs and no
+  speed-up.
+\end{itemize}
+
+% ---------------------------------------------------------------------------------------------------------
+\section{All seven YOLO26 tasks at five scales}
+\label{sec:tasks}
+The YOLO26 documentation lists seven task variants, each at five scales: detection, instance segmentation,
+semantic segmentation, depth estimation, classification, pose and oriented detection~\cite{S-10}. The YOLO26
+paper's abstract names five of them~\cite{S-11}. We compiled all 35 checkpoints with FPQ, timed them against
+three fp32 engines, and scored int8 against fp32 with each task's validator. The tasks share YOLO26's backbone
+design and differ in their heads, so if FPQ's representation is not tied to the detection head, they should see
+similar speed-ups and similarly small losses.
+
+\paragraph{Compiler support.} The detection rewrites carry over to segmentation, pose and oriented boxes. The
+other heads needed a few new operators:
+\begin{itemize}
+\item \textbf{Instance segmentation:} the prototype branch's transposed convolution ($k=2$, $s=2$) becomes two
+  int8 $1\times1$ convolutions that write their output rows in place.
+\item \textbf{Oriented boxes:} $\cos$ and $\sin$ for the angle decode.
+\item \textbf{Semantic segmentation and depth:}
+  \begin{itemize}
+  \item bilinear upsampling, bit-identical to PyTorch in both corner conventions;
+  \item a fused $8\times$ upsample and argmax, which never builds the $19\times1024\times2048$ logit tensor and,
+    given the same logits, returns PyTorch's class map bit for bit;
+  \item a fused depth tail (clamp, exp, $4\times$ upsample) with a correctly rounded exp; its $768\times768$ map
+    equals PyTorch's on 94--97\% of pixels and stays within 3 units in the last place (ulp) elsewhere.
+  \end{itemize}
+\item \textbf{Classification:} int8 convolutions with more than 512 output channels are split.
+\end{itemize}
+The builds use int8 attention and row windows, plus carry-sparse Winograd from m up. The detection-only
+accelerations (band reuse, the twin and the sparse head) are off, so detection-n takes 13.7\,ms at one thread
+here, close to the square-input row-window build of Table~\ref{tab:progress}.
+
+\paragraph{Setup.} The machine of Section~\ref{sec:eval}, batch 1, at the documented input sizes.
+\begin{itemize}
+\item \textbf{Timing.} Four engines run each model:
+  \begin{itemize}
+  \item PyTorch 2.15, eager, fp32;
+  \item ONNX Runtime 1.32, fp32, on the official export (the NMS-free head with 1000 output rows);
+  \item OpenVINO 2026.5.1, fp32;
+  \item FPQ int8.
+  \end{itemize}
+  OpenVINO cannot compile the 15 instance-segmentation, pose and oriented-box exports as shipped, so it runs a copy with
+  one Slice rewritten as a Gather; ONNX Runtime gives bit-identical outputs on that copy. One thread is pinned to
+  a P-core and eight threads run unpinned. Each model and thread count runs 8 rounds with the engine order
+  rotated, and we report medians. Outside load had a median of 0.6--0.7 cores.
+\item \textbf{Accuracy.} Both engines run through the same Ultralytics validator, with the same data loader,
+  preprocessing, decoding and metric code. For int8, the harness replaces only the ONNX Runtime session's call
+  with the compiled library, which takes and returns the export's tensors. Settings: square inputs, confidence
+  0.001, IoU 0.7, at most 300 detections, no test-time augmentation.
+\item \textbf{Data.} Four tasks could not be scored on the documented protocol (Table~\ref{tab:tasks-data}).
+  Cityscapes and the ImageNet validation set require registration and were not downloaded. For oriented boxes
+  and depth we ran the validator's single-scale protocol. On those tasks only the change from fp32 to int8 is
+  meaningful.
+\item \textbf{Metrics.} Each task's main metric is the validator's: mAP$_{50\text{-}95}$ for the box, mask, pose
+  and oriented tasks, mIoU for semantic segmentation, top-1 accuracy for classification, and for depth $\delta_1$,
+  the mean per-image fraction of pixels whose predicted depth is within a factor of 1.25 of the true depth.
+\end{itemize}
+
+\begin{table}[t]
+\centering\small
+\caption{Evaluation data for the seven tasks, against the documented protocol.}
+\label{tab:tasks-data}
+\begin{tabular}{@{}P{2.7cm}P{6.6cm}P{5.5cm}@{}}
+\toprule
+Task & Our data & Documented protocol\\
+\midrule
+Detection & COCO val2017~\cite{S-12}, 5,000 images, $640\times640$ & COCO val, 640~\cite{S-10}\\
+Instance segmentation & COCO val2017, 5,000 images, $640\times640$ & COCO, 640~\cite{S-10}\\
+Pose & COCO val2017, the 2,346 images with people, $640\times640$ & COCO, 640~\cite{S-10}\\
+Semantic segmentation & 4 public Cityscapes~\cite{S-63} frames from the train split, a pipeline check; 200 street
+  scenes cut from COCO at a 1:2 aspect, scored against the fp32 class map & Cityscapes val, single-scale,
+  $1024\times2048$~\cite{S-10,S-68}\\
+Depth & NYU Depth V2~\cite{S-62}, Eigen test split (654 images~\cite{S-66}), 768, single-scale, median alignment
+  & the same split with multi-scale and flip test-time augmentation and log-least-squares alignment~\cite{S-66}\\
+Classification & ImageNetV2~\cite{S-65}, matched-frequency, 10,000 images, 224 & ImageNet~\cite{S-64}, 224~\cite{S-10}\\
+Oriented boxes & DOTAv1~\cite{S-60} val, the first 2,000 of 5,297 crops of $1024\times1024$, single-scale, scored
+  per crop & DOTAv1 test, multi-scale, merged and scored by the DOTA evaluation server~\cite{S-67}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{FPQ is the fastest of the four engines (the other three run fp32) on all 35 YOLO26 models, $3.7\times$ and $4.1\times$ faster than ONNX Runtime
+fp32 at 1 and 8 threads (geometric means). FPQ int8 latency at the n and x scales, and its speed-up over two fp32
+engines (geometric mean over the five scales). One thread pinned to a P-core, eight unpinned; medians.}
+\label{tab:tasks-speed}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+& & \multicolumn{2}{c}{FPQ int8, ms (n\,/\,x)} & \multicolumn{2}{c}{Speed-up (1\,/\,8 threads)}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Task & Input & 1 thread & 8 threads & vs ONNX Runtime & vs OpenVINO\\
+\midrule
+Detection & 640 & 13.7\,/\,349.7 & 2.02\,/\,50.2 & 3.74\,/\,4.10 & 3.85\,/\,3.81\\
+Instance segmentation & 640 & 22.8\,/\,557.2 & 4.19\,/\,79.0 & 3.64\,/\,3.83 & 3.74\,/\,3.51\\
+Semantic segmentation & $1024\times2048$ & 64.3\,/\,1575.6 & 9.65\,/\,220.1 & 4.05\,/\,5.00 & 4.23\,/\,4.32\\
+Depth & 768 & 85.9\,/\,523.9 & 11.5\,/\,73.3 & 3.85\,/\,4.24 & 4.00\,/\,4.03\\
+Classification & 224 & 1.13\,/\,27.9 & 0.22\,/\,5.84 & 3.17\,/\,3.48 & 3.44\,/\,3.15\\
+Pose & 640 & 18.2\,/\,365.5 & 2.67\,/\,52.2 & 3.68\,/\,3.97 & 3.80\,/\,3.74\\
+Oriented boxes & 1024 & 38.2\,/\,947.5 & 5.60\,/\,132.0 & 3.70\,/\,4.13 & 3.70\,/\,3.74\\
+\midrule
+All 35 models & & & & 3.68\,/\,4.09 & 3.82\,/\,3.74\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Speed.} FPQ is the fastest of the four engines on all 35 models (Table~\ref{tab:tasks-speed}). It is
+2.5--6.2$\times$ faster than ONNX Runtime, 2.6--4.9$\times$ faster than OpenVINO and 3.9--30.8$\times$ faster
+than PyTorch eager. The speed-up is similar across tasks because every task spends most of its time in the same
+backbone convolutions. The exceptions:
+\begin{itemize}
+\item \textbf{Semantic segmentation gains the most} ($5.0\times$ against ONNX Runtime at 8 threads). The fp32
+  engines upsample 19 class maps to $1024\times2048$ before the argmax; FPQ fuses the two.
+\item \textbf{Classification gains the least} ($3.2\times$ and $3.5\times$). At 224 pixels the feature maps are
+  small, so fixed per-layer costs weigh more and eight threads have less work to share.
+\item \textbf{Depth is the slowest task at n} (85.9\,ms at one thread). Its decoder is 256 channels wide at every
+  scale and holds 85\% of depth-n's multiply-adds, so depth-x is only $6.1\times$ slower than depth-n.
+\end{itemize}
+
+\begin{table}[t]
+\centering\small
+\caption{int8 changes each task's main metric by at most 0.25 points; the three largest changes are pose n,
+classification n and pose m. fp32 (ONNX Runtime on the official export) and the change to FPQ int8, in points ($\delta_1$ for
+depth). Data as in Table~\ref{tab:tasks-data}.}
+\label{tab:tasks-acc}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Task (metric) & & n & s & m & l & x\\
+\midrule
+Detection (mAP$_{50\text{-}95}$) & fp32 & 40.28 & 47.73 & 52.51 & 54.07 & 56.85\\
+ & int8 $-$ fp32 & $-0.10$ & $-0.08$ & $-0.05$ & $-0.05$ & $-0.13$\\
+\addlinespace
+Instance seg.\ (mask mAP$_{50\text{-}95}$) & fp32 & 33.75 & 39.83 & 43.73 & 45.22 & 46.72\\
+ & int8 $-$ fp32 & $-0.08$ & $-0.04$ & $-0.04$ & $-0.02$ & $-0.04$\\
+\addlinespace
+Semantic seg.\ (mIoU, 4 frames) & fp32 & 73.52 & 77.71 & 78.54 & 78.86 & 79.65\\
+ & int8 $-$ fp32 & $-0.13$ & $-0.10$ & $+0.05$ & $-0.02$ & $+0.07$\\
+\addlinespace
+Depth ($\delta_1$) & fp32 & 0.7834 & 0.7932 & 0.8404 & 0.8529 & 0.8600\\
+ & int8 $-$ fp32 & $-0.0001$ & $+0.0002$ & $+0.0002$ & $+0.0001$ & $+0.0001$\\
+\addlinespace
+Classification (top-1) & fp32 & 58.20 & 63.29 & 66.07 & 67.50 & 68.87\\
+ & int8 $-$ fp32 & $-0.17$ & $+0.06$ & $0.00$ & $+0.06$ & $0.00$\\
+\addlinespace
+Pose (pose mAP$_{50\text{-}95}$) & fp32 & 56.85 & 62.78 & 68.63 & 69.93 & 71.47\\
+ & int8 $-$ fp32 & $-0.25$ & $-0.12$ & $-0.16$ & $+0.03$ & $-0.03$\\
+\addlinespace
+Oriented boxes (mAP$_{50\text{-}95}$) & fp32 & 50.90 & 54.21 & 55.34 & 56.26 & 55.49\\
+ & int8 $-$ fp32 & $-0.01$ & $-0.01$ & $-0.07$ & $+0.08$ & $-0.08$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Accuracy.} Table~\ref{tab:tasks-acc} gives fp32 and the int8 change on each task's main metric.
+\begin{itemize}
+\item \textbf{The change is small on every task.} It is at most 0.25 points (pose n), within $\pm0.10$ before rounding on 28 of
+  the 35 models, and $-0.05$ on average over the 30 models scored in points. Depth's $\delta_1$ moves by at most
+  0.0002.
+\item \textbf{Pose is the most sensitive task.} Its n, s and m models lose 0.12--0.25 points of pose
+  mAP$_{50\text{-}95}$, while their pose mAP$_{50}$ stays within $\pm0.07$. The loss is in keypoint precision at
+  strict thresholds, not in finding people.
+\item \textbf{Masks lose about half as much as boxes:} $-0.02$ to $-0.08$ points against $-0.06$ to $-0.14$, on
+  the same segmentation models.
+\item \textbf{Semantic segmentation.} The four labelled frames only check the pipeline. On the 200 street scenes,
+  int8 assigns fp32's class to 99.34--99.59\% of the pixels, and its mIoU against the fp32 class map is
+  0.978--0.989.
+\item \textbf{Outputs.} On 20 images per model, int8 recovers 97.3--100\% of fp32's objects, persons or rotated
+  boxes, with a mean IoU of at least 0.990. The worst mismatches we inspected were scores split differently
+  between two neighbouring anchors, not lost objects.
+\end{itemize}
+
+\paragraph{The fp32 baseline against the documentation.} Where our protocol matches the documented one, our fp32
+numbers reproduce the documented ones:
+\begin{itemize}
+\item \textbf{COCO.} On the 15 COCO models they are within 0.5 points of the documented end-to-end
+  values~\cite{S-10}, with square $640\times640$ inputs: detection $-0.33$ to $+0.18$, masks 0.15--0.37 below
+  and pose 0.13--0.47 below.
+\item \textbf{Depth.} Our single-scale $\delta_1$ (0.783, 0.793, 0.840, 0.853, 0.860) equals the single-scale
+  values on the documentation's depth page at all five scales~\cite{S-66}.
+\end{itemize}
+Elsewhere the protocols differ, and so do the numbers:
+\begin{itemize}
+\item \textbf{Classification.} On ImageNetV2, top-1 is 11.0--13.2 points below the documented ImageNet
+  values~\cite{S-10}, in line with the 11--14\% drop reported for ImageNetV2~\cite{S-65}.
+\item \textbf{Oriented boxes.} On our 2,000-crop subset the x model (55.5) scores below l (56.3), while the
+  documented test-split values put x 0.5 above l~\cite{S-10}.
+\end{itemize}
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Other convolutional networks}
+\label{sec:families}
+FPQ was developed on YOLO26. To test whether the representation carries over without changes to the method, we
+compiled twelve Ultralytics detectors from six earlier model families and six ImageNet classifiers from
+torchvision, and scored and timed them with the validators and a harness like those of Section~\ref{sec:tasks}.
+If the gains come from the representation rather than from YOLO26-specific tuning, they should carry over, smaller
+where the networks spend their time in layers FPQ keeps in fp32.
+
+\paragraph{Models.}
+\begin{itemize}
+\item \textbf{Detectors}, at the n scale (YOLOv9: t) and the s scale: YOLOv5u, which adds YOLOv8's anchor-free,
+  objectness-free split head to YOLOv5~\cite{S-69}; YOLOv8~\cite{S-70}; YOLOv9~\cite{S-71}; YOLOv10, which is
+  trained for NMS-free detection~\cite{S-72}; YOLO11~\cite{S-73}; and the attention-centric
+  YOLOv12~\cite{S-74}, YOLO12 in the Ultralytics package. YOLOv10 and YOLO11 contain one attention block each and
+  YOLO12 eight; as in YOLO26, their attention products run on int8.
+\item \textbf{Classifiers:} ResNet-18 and ResNet-50~\cite{S-75}, MobileNetV2~\cite{S-76},
+  MobileNetV3-Large~\cite{S-77}, EfficientNet-B0~\cite{S-78} and ConvNeXt-Tiny~\cite{S-79}, with torchvision's
+  default weights~\cite{S-80}.
+\end{itemize}
+
+\paragraph{Compiler support.} Most layers were already supported. New were average pooling (YOLOv9), batched
+matrix products with several batch dimensions (YOLO12), and LayerNorm over channels and exact GELU (ConvNeXt);
+the classifiers' input normalization is compiled into the graph. A producer writes codes once only if its
+activation has a lower bound, so we added floors just below each function's minimum: $-2^{-20}$ for ReLU, ReLU6,
+sigmoid and hard sigmoid, which keeps every grid's range above zero; $-0.3751$ for hard swish, whose minimum is
+$-0.375$; and, off by default, $-0.1701$ for GELU. Unlike the SiLU floor, these floors are not Lean-checked.
+Depthwise convolutions, the squeeze-and-excitation gates and each classifier's final layer stay in fp32.
+
+\paragraph{Setup.}
+\begin{itemize}
+\item \textbf{Calibration.} GPTQ on the same 32 COCO128 images for every model, so the classifiers are
+  calibrated on COCO images.
+\item \textbf{Accuracy.} The detectors on COCO val2017 through the Ultralytics validator, with ONNX Runtime on
+  the official export as the fp32 reference. The classifiers on ImageNetV2 matched-frequency~\cite{S-65}
+  (10,000 images), with each model's own preprocessing, because the ImageNet validation set requires
+  registration.
+\item \textbf{Timing.} Five engines: PyTorch eager, ONNX Runtime 1.32, OpenVINO and our own library in fp32, and
+  FPQ int8. Batch 1 on one COCO image; one thread pinned to a P-core, and eight threads on the eight P-cores;
+  8 interleaved rounds of about 1.5\,s per engine, and medians. Each step started only after outside load had
+  stayed below 2 cores for a minute; during the timed blocks it had a median of 0.5--0.7 cores.
+\end{itemize}
+
+\begin{table}[t]
+\centering\small
+\caption{On 12 older detectors and 6 classifiers, FPQ int8 changes accuracy by $-0.20$ to $+0.02$ points and is
+the fastest of five engines (the other four run fp32) on every model. Accuracy: COCO mAP$_{50\text{-}95}$ for the detectors and ImageNetV2
+top-1 for the classifiers, with ONNX Runtime as fp32; differences are computed before rounding. Speed-ups are
+over ONNX Runtime and OpenVINO, both fp32; each geometric-mean row summarizes the group of models above it.}
+\label{tab:families}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Accuracy} & FPQ int8, ms & \multicolumn{2}{c}{Speed-up, 1\,/\,8 threads}\\
+\cmidrule(lr){2-3}\cmidrule(lr){5-6}
+Model & fp32 & int8 $-$ fp32 & 1\,/\,8 threads & vs ONNX Runtime & vs OpenVINO\\
+\midrule
+YOLOv5nu & 34.28 & $-0.03$ & 18.1\,/\,2.50 & 3.15\,/\,4.17 & 3.23\,/\,3.61\\
+YOLOv8n & 37.34 & $-0.07$ & 18.9\,/\,2.62 & 3.50\,/\,4.70 & 3.49\,/\,3.93\\
+YOLOv9t & 38.01 & $-0.01$ & 21.0\,/\,3.02 & 3.15\,/\,4.68 & 3.11\,/\,3.55\\
+YOLOv10n & 38.40 & $-0.04$ & 16.3\,/\,2.38 & 3.42\,/\,5.08 & 3.37\,/\,3.63\\
+YOLO11n & 39.31 & $-0.00$ & 15.9\,/\,2.32 & 3.38\,/\,4.73 & 3.35\,/\,3.81\\
+YOLO12n & 40.73 & $+0.01$ & 24.0\,/\,3.88 & 2.65\,/\,3.51 & 2.67\,/\,2.77\\
+\emph{Geometric mean} & & & & 3.20\,/\,4.45 & 3.19\,/\,3.53\\
+\addlinespace
+YOLOv5su & 42.90 & $+0.02$ & 48.1\,/\,6.83 & 3.40\,/\,3.60 & 3.53\,/\,3.64\\
+YOLOv8s & 44.99 & $-0.03$ & 54.1\,/\,7.81 & 3.65\,/\,3.82 & 3.72\,/\,3.72\\
+YOLOv9s & 46.40 & $-0.02$ & 56.7\,/\,7.89 & 3.39\,/\,4.07 & 3.45\,/\,3.68\\
+YOLOv10s & 46.04 & $-0.03$ & 44.9\,/\,6.48 & 3.56\,/\,4.03 & 3.58\,/\,3.62\\
+YOLO11s & 46.64 & $-0.01$ & 43.9\,/\,6.54 & 3.62\,/\,3.95 & 3.69\,/\,3.68\\
+YOLO12s & 47.70 & $-0.00$ & 62.0\,/\,9.35 & 2.88\,/\,3.17 & 2.94\,/\,2.94\\
+\emph{Geometric mean} & & & & 3.40\,/\,3.76 & 3.47\,/\,3.53\\
+\addlinespace
+ResNet-18 & 57.28 & $-0.01$ & 8.55\,/\,1.28 & 2.71\,/\,2.82 & 2.74\,/\,2.69\\
+ResNet-50 & 69.89 & $-0.09$ & 18.1\,/\,4.10 & 2.92\,/\,2.02 & 2.98\,/\,2.00\\
+MobileNetV2 & 59.67 & $-0.12$ & 2.63\,/\,0.55 & 1.78\,/\,1.67 & 1.76\,/\,1.60\\
+MobileNetV3-Large & 62.10 & $-0.20$ & 2.37\,/\,0.65 & 1.71\,/\,1.70 & 1.64\,/\,1.49\\
+EfficientNet-B0 & 66.05 & $-0.12$ & 4.75\,/\,1.19 & 1.87\,/\,1.98 & 1.84\,/\,1.47\\
+ConvNeXt-Tiny & 71.44 & $+0.01$ & 29.5\,/\,6.58 & 2.42\,/\,2.22 & 2.46\,/\,1.78\\
+\emph{Geometric mean} & & & & 2.19\,/\,2.04 & 2.18\,/\,1.80\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Results.} Table~\ref{tab:families} gives accuracy and speed.
+\begin{itemize}
+\item \textbf{Accuracy carries over.} int8 changes mAP$_{50\text{-}95}$ by $-0.07$ to $+0.02$ points on the 12
+  detectors (mean $-0.02$) and ImageNetV2 top-1 by $-0.20$ to $+0.01$ points on the classifiers (mean $-0.09$).
+  Both engines see the same images, so the yardstick for the classifiers is the paired standard error, computed
+  from the images that only one of the two gets right: 0.05--0.13 points. None of the classifier changes is
+  statistically clear. int8 picks fp32's top-1 class on 96.6--99.3\% of the images, and our fp32 library picks
+  ONNX Runtime's on all of them.
+\item \textbf{Speed carries over, most for the detectors.} FPQ is the fastest of the five engines, the other four
+  of which run fp32, on all 18 models at both thread counts.
+\item \textbf{The inverted-residual networks gain least:} MobileNetV2, MobileNetV3-Large and EfficientNet-B0 run
+  $1.5$--$2.0\times$ faster than ONNX Runtime and OpenVINO. In a one-thread profile of MobileNetV2, the fp32
+  depthwise convolutions take 24\% of the int8 time for 7\% of the multiply-adds, and the 3-channel stem another
+  10\%.
+\item \textbf{Among the detectors, YOLO12 gains least} ($2.65$--$3.51\times$ over ONNX Runtime). In a one-thread
+  profile of YOLO12n, attention takes 7.9 of 24.4\,ms but holds 14\% of the multiply-adds. Its int8 products run
+  at 127\,G multiply-adds per second, against 230 for the $3\times3$ convolutions, and its softmaxes and fp32
+  $7\times7$ depthwise convolutions take 2.7 and 1.4\,ms of those 7.9\,ms. YOLO11n's single attention block costs
+  about 0.2 of 16.1\,ms. (The profiles are separate runs, so their totals differ slightly from
+  Table~\ref{tab:families}.)
+\end{itemize}
+
+\paragraph{A latent bug.} The first ResNet-50 build lost 0.83 top-1 points. The same library, loaded twice and
+run on the same inputs, gave identical outputs on one thread but different ones on six. A stride-2 $1\times1$
+convolution read a 1024-channel tensor that two 512-channel producer parts had written, each with its own
+per-pixel steps, and the runtime's generic path set only the first part's steps. After the fix, in the runtime
+and the planner, ResNet-50 loses 0.09 points, and all 18 libraries reproduce their own outputs bit for bit on six
+threads. The pattern needs a split producer feeding a strided $1\times1$ convolution; a scan of the generated code
+of every build, the YOLO26 builds included, found it only in ResNet-50. The comparison against PyTorch had
+passed, since it checked only the top-1 class on one image. The fault lay in the glue between the planner and the
+runtime's generic path, outside what the Lean development models (Section~\ref{sec:formal}); a run-to-run
+self-check over all libraries is now part of every runtime change.
+
+\paragraph{Tile waste on small maps.} The $K\times K$ microkernel computes six output pixels of one row, so rows
+whose width is not a multiple of six waste slots: 26\% of ResNet-18's and 15\% of ResNet-50's dense-convolution
+work, mostly on $7\times7$ maps, against 2.7--5.8\% for the detectors. Letting a tile continue into the next row,
+an opt-in variant, makes both ResNets 8\% faster at one thread and 2--4\% faster at eight, with top-1 within noise
+(+0.06 points each). It has not yet been tested on the detectors.
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Related work}
+\label{sec:related}
+Section~\ref{sec:background} described the CPU inference stacks that serve as baselines. Here we group the other
+related work by approach and say, for each group, how FPQ differs.
+
+\subsection{Weight quantization}
+GPTQ quantizes weights one shot, with approximate second-order information~\cite{S-14}. It descends from the
+Optimal Brain Compression framework, which realizes Optimal Brain Surgeon exactly, layer by layer~\cite{S-15}. FPQ uses GPTQ's per-output-channel int8 codes unchanged.
+
+\subsection{Activation offsets and the SiLU floor}
+The SiLU $z\,\sigma(z)$ has a global minimum of about $-0.28$, near $z=-1.28$~\cite{S-13}. Three works use this
+bound in quantization:
+\begin{itemize}
+\item \textbf{LSQ+} learns a quantizer offset for Swish-like activations, whose negative range is $-0.278$ to 0,
+  and precomputes the offset into the bias at compilation time~\cite{S-16}.
+\item \textbf{PowerQuant} shifts SiLU inputs by the analytic bound $0.27846$ through an asymmetric
+  zero-point~\cite{S-17}.
+\item \textbf{Q-YOLO} fixes the minimum truncation value at $-0.2785$ and searches only the upper bound of its
+  activation range~\cite{S-21}.
+\end{itemize}
+All three use static grids. FPQ uses the same floor, as a proven constant, with a step that changes from pixel
+to pixel at run time.
+
+\subsection{Fine-grained and dynamic scales}
+\begin{itemize}
+\item \textbf{VS-Quant} gives every vector of 16--64 elements its own integer scale, combined with a coarse
+  floating-point scale, and factors the scales out of the vector MACs~\cite{S-18}. NVIDIA's US~12,045,307~B2
+  claims the scheme~\cite{S-19}.
+\item \textbf{ZeroQuant} computes token-wise ranges at run time and fuses the quantization into the preceding
+  operator~\cite{S-20}.
+\item \textbf{AMD's WO~2025/250327} claims dynamic scales per tensor, channel, group, tile or block~\cite{S-22}.
+\item \textbf{MicroQonv} quantizes activation tensors once, before a modified im2col, in square blocks over
+  channel and batch~\cite{S-23}.
+\end{itemize}
+FPQ's grids are per pixel and are computed by the producer's epilogue, and $1\times1$ consumers read the codes
+without a copy.
+
+\subsection{Aligning integer codes to a shared scale}
+\begin{itemize}
+\item \textbf{Block floating point} (BFP) right-shifts mantissas to the largest exponent in a block~\cite{S-24}.
+\item \textbf{Shared microexponents} add power-of-two second-level scales, applied by conditional right
+  shifts~\cite{S-25}.
+\item \textbf{Microscaling (MX) formats} share one power-of-two scale per 32 elements~\cite{S-26}.
+\item \textbf{FP8-Flow-MoE} converts FP8 tensors between scale layouts by editing exponent bits and aligns a
+  $128\times128$ block to its largest scale, without dequantizing~\cite{S-27}.
+\item \textbf{I-LW-DETR} rescales concatenated integer branches to the largest calibrated branch scale, with a
+  dyadic multiply-and-shift~\cite{S-28}.
+\end{itemize}
+FPQ's re-grid aligns dynamic per-pixel steps of arbitrary ratio over a receptive field. We did not find this in
+the sources we read, but that is an absence within a limited search, not a proof of absence.
+
+\subsection{Fast convolution in low precision}
+\begin{itemize}
+\item \textbf{Multiplication counts.} Minimal filtering $F(m,r)$ needs $m+r-1$ multiplications, and nesting
+  gives $(m+r-1)(n+s-1)$ for $F(m\times n, r\times s)$: 16 for $F(2\times2,3\times3)$ against 36
+  direct~\cite{S-29}.
+\item \textbf{Error.} The floating-point error bound of Winograd convolution grows at least exponentially with
+  the tile size~\cite{S-30}.
+\item \textbf{Quantized Winograd} needs either Winograd-aware training~\cite{S-31} or quantization in the
+  Winograd domain. LoWino reports up to $2.04\times$ over the vendor library on Intel Xeon CPUs with that
+  second approach~\cite{S-34}.
+\item \textbf{Exact low-precision variants} leave the affine setting. Residue-number-system (RNS) Winograd is exact
+  over large tiles with 8-bit arithmetic~\cite{S-32}, and Winograd over complex points reports a $3.13\times$
+  arithmetic reduction~\cite{S-33}.
+\item \textbf{Strassen's algorithm}~\cite{S-35} is the classical example of saving products in matrix
+  multiplication; we cite it for the idea only.
+\end{itemize}
+Our carry-sparse Winograd scheme is exact on every input but cheaper only when carries are rare, and it stays on
+the u8\,$\times$\,s8 dot-product instruction.
+
+\subsection{Exact reuse and sparse evaluation}
+\begin{itemize}
+\item \textbf{Krypton} treats re-inference after an occlusion as incremental view maintenance and reports up
+  to $5\times$ for exact results~\cite{S-36}.
+\item \textbf{Approximate reuse.} SIGE convolves only the edited regions of an image, reusing cached
+  activations~\cite{S-37}. DeltaCNN and CBinfer propagate thresholded frame differences~\cite{S-38,S-39}.
+\item \textbf{CGI3D} restricts a monocular 3-D detector's regression head to locations selected by a dense
+  classifier, without changing its predictions~\cite{S-40}.
+\end{itemize}
+Our band reuse and sparse head are instances of these ideas. Ours are specialized to letterboxing and to the COCO
+evaluator's output contract, and proven exact under our tile and window grids.
+
+\subsection{Formal verification of numerical code}
+\begin{itemize}
+\item \textbf{Floating-point accuracy and certificates.} LAProof proves backward and mixed error bounds for
+  BLAS-like kernels in Coq, including underflow~\cite{S-41}. FloVer validates roundoff certificates, emitted by
+  an untrusted analyzer, with verified checkers~\cite{S-42}. RLIBM-32 validates its float32 polynomials on
+  every input~\cite{S-43}. Bean is a type system for backward error~\cite{S-44}.
+\item \textbf{Lean~4 and neural networks.} TorchLean formalizes network semantics with a rounding
+  model~\cite{S-45}; LePallas certifies the execution safety of accelerator kernels~\cite{S-46}; Browne et al.\
+  prove float32 equivalence of generated kernels~\cite{S-47} (gap G3, Section~\ref{sec:intro}). In the work we
+  read, none bounds the error of a deployed int8 convolution kernel. QuantCert proves int8 dot-product accumulator bounds for affine/ReLU
+  hardware~\cite{S-48}.
+\item \textbf{Accumulator overflow.} A2Q avoids wraparound by constraining the per-channel $\ell_1$ norms of the
+  weights~\cite{S-49}. FPQ instead proves that wraparound is harmless at its sizes.
+\item \textbf{Graph rewrites.} TASO verifies generated graph substitutions against operator
+  specifications~\cite{S-52}.
+\item \textbf{Tools.} We use Lean~4~\cite{S-50} and mathlib~\cite{S-51}.
+\end{itemize}
+
+\subsection{Integer nonlinearities and int8 attention}
+I-BERT approximates GELU, exp and softmax with second-order polynomials~\cite{S-53}. I-LW-DETR uses shift-based
+GELU and an integer SiLU~\cite{S-28}. SageAttention quantizes $Q$ and $K$ to INT8 for $QK^\top$ and keeps $P$
+and $V$ in FP16~\cite{S-54}. FPQ's attention quantizes both products, and fuses the softmax into the codes of
+$P$.
+
+\subsection{What is new and what is known}
+\label{sec:novelty}
+\begin{table}[t]
+\centering\small
+\caption{Components, closest prior work we read, and what differs.}
+\label{tab:novelty}
+\begin{tabular}{@{}P{3.3cm}P{4.3cm}P{7.3cm}@{}}
+\toprule
+Component & Closest prior work & Difference\\
+\midrule
+SiLU floor folded into the bias & LSQ+~\cite{S-16}, PowerQuant~\cite{S-17}, Q-YOLO~\cite{S-21} & static grids there; here a proven floor with a per-pixel dynamic step\\
+Dynamic fine-grained scales fused into the producer & ZeroQuant~\cite{S-20}, VS-Quant~\cite{S-18,S-19}, AMD~\cite{S-22}, MicroQonv~\cite{S-23} & per-pixel grids for convolutions, read without a copy by $1\times1$ consumers\\
+Code-to-code re-grid & BFP~\cite{S-24}, MX~\cite{S-25,S-26}, FP8-Flow-MoE~\cite{S-27}, I-LW-DETR~\cite{S-28} & dynamic step ratios of any size over a receptive field, one rounding multiply-high, proven error\\
+Row windows & VS-Quant~\cite{S-18}, MicroQonv~\cite{S-23} & scales grouped by receptive-field row, with halo duplication\\
+Band reuse & Krypton~\cite{S-36}, SIGE~\cite{S-37} & a letterbox-specific all-padding reference, and a proven row plan\\
+Sparse box head & CGI3D~\cite{S-40} & exact closure under tile and window grids, proven\\
+Carry-sparse Winograd & RNS-Winograd~\cite{S-32}, integer Winograd~\cite{S-33}, LoWino~\cite{S-34} & exact wrapped differences with sparse carries, on u8$\times$s8 dot products\\
+Per-layer bounds and certificates & LAProof~\cite{S-41}, FloVer~\cite{S-42}, LePallas~\cite{S-46}, QuantCert~\cite{S-48} & int8 kernel error including wraparound, re-grid and binary32 epilogue; per-model certificates in the known producer/checker style\\
+Lower bounds & Winograd counts~\cite{S-29} & operand-width and wraparound-class bounds; elementary\\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:novelty} lists the components. We regard most of them as partly known, and two as known: the
+per-model certificate mechanism, a producer/checker split as in FloVer~\cite{S-42} and QuantCert~\cite{S-48}, and
+output-driven sparse evaluation, as in CGI3D~\cite{S-40}; only their application here is ours. Each piece of the
+representation has a precedent; what we did not find is their combination with machine-checked bounds that
+cover the deployed kernels. The lower bounds use classical techniques, rank arguments and interpolation
+structure, applied to the operand width of int8 hardware; we have not found these exact statements published.
+Our search was targeted, not systematic (Appendix~\ref{app:method}).
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Limitations}
+\label{sec:limitations}
+\begin{itemize}
+\item \textbf{Scope.} One CPU and one operating system. The main results use the detection models YOLO26n/s/m;
+  Section~\ref{sec:tasks} covers all 35 YOLO26 checkpoints and Section~\ref{sec:families} twelve older
+  Ultralytics detectors and six ImageNet classifiers. The PyTorch baselines ran under WSL. The machine was shared
+  with a background process that bursts to 11--17 cores; we gated measurements on quiet periods, but residual
+  noise of about 1\% remains. Such load biases comparisons toward int8: in a discarded run under 13--17 cores of
+  outside load, the fp32 engines slowed by 10--25\% on YOLOv5nu at one thread, and FPQ by 2.5\%.
+\item \textbf{Timing protocols differ between baselines.} PyTorch: fastest of 30 runs on one image. FPQ's final
+  builds: mean of per-image minima over 100 images. The toolchains: medians on a square input, measured against
+  an earlier FPQ build. Two accelerations, band reuse and the twin, help only letterboxed inputs. The sparse
+  head's work grows with the number of visible detections and carry-sparse Winograd's with its carries, so those
+  timings also depend on the image content; the remaining work does not.
+\item \textbf{Output contract.} The sparse box head is exact only on the rows the COCO evaluator reads. Other
+  rows carry a zero box, so a consumer that reads more rows needs a build without it.
+\item \textbf{Baselines.} Each ran its standard static post-training flow, with its own weight quantization. No
+  run combines static scales with GPTQ weights, so the accuracy comparison does not isolate FPQ's activation
+  grids. Accuracy-aware flows, quantization-aware training, other compilers and other hardware were not tried.
+\item \textbf{Accuracy.} FPQ still loses 0.10 points to fp32. Differences under about 0.05 points between int8
+  variants are below the calibration noise.
+\item \textbf{The other tasks.} Their builds lack the detection-only accelerations. Four of them were not scored
+  on the documented protocol (Table~\ref{tab:tasks-data}):
+  \begin{itemize}
+  \item semantic accuracy rests on four labelled frames and on agreement with fp32 over 200 street scenes;
+  \item classification is scored on ImageNetV2;
+  \item oriented boxes on a 2,000-crop single-scale subset;
+  \item depth without test-time augmentation.
+  \end{itemize}
+  GPTQ is calibrated on COCO images for every task, not on in-domain images, and the multi-task timings use
+  PyTorch eager rather than torch.compile.
+\item \textbf{The other networks.} The classifiers are scored on ImageNetV2, not the ImageNet validation set, and
+  calibrated on COCO images. Their depthwise convolutions run in fp32, because the engine has no int8 depthwise
+  kernel, and the activation floors other than the SiLU's are not Lean-checked.
+\item \textbf{Trust base of the proofs.} No C semantics: the correspondence between kernel lines and
+  hypotheses is by inspection. The certificate emitter is trusted. GPTQ's weight error is not bounded, and the
+  fp32 layers (depthwise convolutions, the stem's image grid, the attention's fp32 parts) are unproven. The band
+  and sparse-head proofs are about functions with given dependency sets; that the kernels compute those
+  functions is tested by bit-exact checks, not proven. The ResNet-50 bug of Section~\ref{sec:families} lay in
+  this unmodeled glue.
+\item \textbf{Lower bounds.} They hold within stated algebraic models: bilinear algorithms over $\mathbb{Q}$ with
+  affine or wraparound-safe operands. They say nothing about non-affine transforms (residues, number-theoretic
+  transforms), wider multipliers, inexact algorithms, or structure specific to particular weights.
+\item \textbf{Generality.} The engine is hand-specialized for convolutional networks of the kinds tested: the 35
+  YOLO26 checkpoints, 12 older Ultralytics detectors and 6 torchvision classifiers. Transformer models and other
+  families are untested.
+\item \textbf{Status.} This preprint has not been peer-reviewed.
+\end{itemize}
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Conclusion}
+Static int8 flows cost convolutional detectors accuracy, and exact algebraic shortcuts barely help on 8-bit
+multipliers. FPQ instead pins per-pixel activation grids at a proven floor, quantizes each tensor once, skips
+work with exact accelerations, and bounds the integer and binary32 arithmetic of each int8 layer in Lean. On one
+desktop CPU it runs YOLO26n $4.8$--$9.4\times$ faster than torch.compile while losing 0.10 mAP points, and across
+53 models it is $2.0$--$4.1\times$ faster than ONNX Runtime fp32 on geometric mean per group, within 0.25 points. Its lower bounds also say
+where further exact speed cannot come from: on 8-bit multipliers, direct convolution's multiplication count is
+already minimal unless the operands wrap and the weight operands grow, so the remaining time lies in the work
+around the multiplications.
+
+% ---------------------------------------------------------------------------------------------------------
+\section*{Use of generative AI tools}
+Generative AI tools were used extensively in this work: to write the converter, the runtime and the Lean proofs,
+to run the measurements, and to draft the text. The author directed the work and takes full responsibility for
+the content of this paper.
+
+\section*{Code and data availability}
+The converter, runtime, Lean development, measurement records and analysis scripts are available at
+\url{https://github.com/salience-networks/fpq} under the Apache-2.0 license (release v1.0.0). The release also
+carries the per-image COCO predictions of the 33 YOLO26 accuracy runs behind the tables. The repository's
+\texttt{docs/GUIDE.md} explains how to build, run and measure the engines, and \texttt{docs/REPRODUCE.md} maps
+each table and section to its commands, record files and expected values. Model checkpoints, compiled engines
+and datasets are not redistributed: a script downloads the checkpoints from their publishers and checks them
+against recorded SHA-256 hashes.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\appendix
+
+% ---------------------------------------------------------------------------------------------------------
+\section{How the related work was selected}
+\label{app:method}
+\begin{itemize}
+\item \textbf{Search.} Related work was collected on 13 December 2026 with web search and full-text reading,
+  organized by seven questions: CPU stacks, weight and activation quantization, shared-scale alignment, fast
+  convolution, exact reuse, formal verification, and integer nonlinearities. A second round on the same day
+  fetched the documentation's task pages and the dataset papers for Section~\ref{sec:tasks}. A third round
+  retrieved the metadata and abstracts of the architecture papers of Section~\ref{sec:families} from the arXiv
+  API, and the model and weight pages of their documentation.
+\item \textbf{Depth.} Sources are cited only if they were accessed in those rounds. Each was read in full text
+  where possible; sixteen are cited at abstract depth
+  (\cite{S-11,S-22,S-31,S-33,S-60,S-63,S-64,S-65,S-71,S-72,S-74,S-75,S-76,S-77,S-78,S-79}), only to identify
+  datasets, models and their stated design, Strassen's paper only for its idea~\cite{S-35}, and NYU Depth V2
+  through its dataset page~\cite{S-62}.
+\item \textbf{Tiers.} Vendor documentation~\cite{S-02,S-03,S-04,S-06,S-07,S-10,S-66,S-67,S-68,S-69,S-70,S-73,S-80}
+  is used only for the configuration of the baselines and for the documented models, weights, accuracy figures
+  and evaluation protocols; the QuantCert repository~\cite{S-48} is used only alongside peer-reviewed work.
+\item \textbf{Excluded citations.} Two citations from our internal notes could not be verified and are excluded:
+  arXiv 2404.15778, once listed as a producer-fused quantization work, and arXiv 2609.27453, once listed as a
+  wrap-plus-correction Winograd scheme; an earlier check found the latter to be unrelated. Works named in
+  internal notes but not read in that session are not cited.
+\end{itemize}
+
+\section{Theorem inventory}
+\label{app:inventory}
+\paragraph{Counting rule.} We count declarations introduced by \texttt{theorem} or \texttt{lemma}, with or
+without attributes, in the modules imported by the library root \lean{Proofs.lean}. That gives 193, of which 6
+are in the three generated certificate modules. A draft refinement module (6) and a smoke test (1) are not
+imported and not counted.
+
+\paragraph{Key statements by module.}
+\begin{itemize}[before=\raggedright]
+\item \lean{Wrap}: \lean{accum_eq_wrap_sum}, \lean{accum_exact}, \lean{accum_exact_i32}, \lean{dot_fits_i32}.
+\item \lean{QOnce}: \lean{silu_floor}, \lean{floor_grid_err}, \lean{step_ge}, \lean{pad_code},
+  \lean{regrid_le_255}, \lean{regrid_identity}, \lean{mulhrs_round}, \lean{kernel_multiplier}, \lean{regrid_err},
+  \lean{floor_fold}, \lean{segment_exact}, \lean{layer_error}, \lean{splitK_error}, \lean{kxk_error},
+  \lean{surrogate_licence}, \lean{surrogate_licence_grid}, \lean{commute_upsample}.
+\item \lean{Fp32}: \lean{quant_fp}, \lean{dequant_fp}, \lean{splitK_fp}, \lean{multiplier_fp},
+  \lean{pad_code_fp}, \lean{silu_lipschitz}, \lean{deployed_pointwise}, \lean{deployed_kxk},
+  \lean{deployed_splitK}.
+\item \lean{Fp32Cert}, \lean{Cert.*}: \lean{hb_of_check}; \lean{ok} and \lean{bias_cert} per model.
+\item \lean{Barrier}: \lean{operand_l1}, \lean{tradeoff}, \lean{structured_tradeoff},
+  \lean{conv1d_direct_optimal}, \lean{conv1d_direct_attains}, \lean{conv2d_direct_optimal}.
+\item \lean{WrapClass}: \lean{wrap_lower}, \lean{wrap_lower_2d}, \lean{wrap_attains_2d},
+  \lean{f2x2_3x3_wrap_min}, \lean{weight_support}, \lean{weight_single_tap}, \lean{hankel_vanish},
+  \lean{f23_wrap}.
+\item \lean{Gemm}: \lean{gemm_weight_support}, \lean{gemm_single_entry}, \lean{gemm_channel_local}.
+\item \lean{Wino}: \lean{core_exact}, \lean{wino25_stride1}, \lean{wino25_stride2}, \lean{wino25_channels},
+  \lean{carry_split}, \lean{no_carry_iff}, \lean{class_sum_split}, \lean{main_fits_i32},
+  \lean{operand_not_affine}.
+\item \lean{Rfw}: \lean{window_code_err}, \lean{window_le_tile}, \lean{rfw_kxk_error},
+  \lean{rfw_tap_bound_half}.
+\item \lean{Band}: \lean{band_reuse}, \lean{dependsOn_shared}, \lean{rows_comp}, \lean{topC_spec},
+  \lean{botC_spec}, \lean{top_reuse}, \lean{bottom_reuse}.
+\item \lean{Sparse}: \lean{visible_prefix}, \lean{sparse_layer}, \lean{closure}, \lean{sparse_box_exact}.
+\item \lean{Head}: \lean{head_topk_exact}, \lean{two_pass_filter}. \lean{Twin}: \lean{conv_twin},
+  \lean{detections_twin}. \lean{Attn}: \lean{dgemm_fold}, \lean{dgemm_error}, \lean{smq_grid_err}.
+\end{itemize}
+
+\section{Reproduction outline}
+\label{app:repro}
+The repository's \texttt{docs/REPRODUCE.md} gives the exact commands for each item below.
+\begin{itemize}
+\item \textbf{Build.} The final YOLO26n library is built from the GPTQ codes with the converter's flags for
+  int8 attention, row windows, band reuse, the sparse head (300 rows, confidence 0.001) and the twin.
+\item \textbf{Accuracy.} Measured through the Ultralytics validator on COCO val2017 with six threads.
+\item \textbf{Other tasks.} The 35 builds use the converter's multi-task configuration (int8 attention and row
+  windows; carry-sparse Winograd from m up). They are timed in a four-engine harness with a rotated engine order,
+  and validated with the Ultralytics validator, with the ONNX Runtime session's call replaced by the library.
+\item \textbf{Other networks.} The 18 builds of Section~\ref{sec:families} use the default configuration with
+  the added activation floors. They are timed in a five-engine harness that waits for a quiet machine before
+  each step, and checked for run-to-run determinism at six threads.
+\item \textbf{Timing.} An interleaved, quiet-gated harness over 100 letterboxed validation images.
+\item \textbf{Exactness checks.} Bit-exact comparisons against the build without each acceleration, at 1, 8 and
+  16 threads.
+\item \textbf{Proofs.} \texttt{cd proofs \&\& lake build}.
+\item \textbf{Certificates.} The certificate modules are regenerated from the converter's bit-pattern dumps.
+\item \textbf{Activation certificates.} The exhaustive checks are single C programs that run over all $2^{32}$
+  inputs.
+\end{itemize}
+
+\end{document}

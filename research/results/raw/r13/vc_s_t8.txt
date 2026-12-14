@@ -1,0 +1,11 @@
+8 threads: 24 rounds x 15 inferences per build; quiet rounds (foreign load < 2.5 cores in every block): 21; foreign load per block: median 0.61, max 12.47 cores; waited 11 s for quiet of 23 s
+  [quiet rounds: 21]
+    yolo26s_q8gptq_r12u.dll      median    6.65 ms  min    6.45  median of round-mins    6.52  paired vs A   +0.0%
+    yolo26s_q8gptq_r13r.dll      median    6.72 ms  min    6.55  median of round-mins    6.60  paired vs A   -0.8%
+    yolo26s_q8gptq_r13w2.dll     median    6.69 ms  min    6.52  median of round-mins    6.56  paired vs A   +0.0%
+    yolo26s_q8gptq_r13w2r.dll    median    6.69 ms  min    6.53  median of round-mins    6.57  paired vs A   -0.1%
+  [all rounds: 24]
+    yolo26s_q8gptq_r12u.dll      median    6.66 ms  min    6.45  median of round-mins    6.52  paired vs A   +0.0%
+    yolo26s_q8gptq_r13r.dll      median    6.73 ms  min    6.55  median of round-mins    6.60  paired vs A   -0.8%
+    yolo26s_q8gptq_r13w2.dll     median    6.70 ms  min    6.52  median of round-mins    6.56  paired vs A   +0.6%
+    yolo26s_q8gptq_r13w2r.dll    median    6.69 ms  min    6.53  median of round-mins    6.57  paired vs A   -0.1%

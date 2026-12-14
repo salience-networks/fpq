@@ -1,0 +1,4 @@
+|x|<=60, |silu|>=1e-30: 1755020098 inputs, max relative error 3.497e-06 at x=-59.3253632
+|silu|<1e-30: max absolute error 3.762e-37
+|x|>60 : 2048917502 inputs, max error (abs for x<-60, rel for x>60) 1.192e-07 at x=64.0000076
+licence: <= 0.0009 code steps from the activation approximation (255 * delta)

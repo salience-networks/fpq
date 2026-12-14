@@ -1,0 +1,19 @@
+20 threads, 100 images x 5 passes, chunks of 10: 40/50 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.00, max 14.94); waited 23 s of 26 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo26n_q8gptq_r14p.dll   1.581 ms  yolo26n_q8gptq_r14q.dll   1.569 ms  | B - A: mean -0.013 ms (-0.8%), median -0.004
+    landscape (pad rows)      75 images:  yolo26n_q8gptq_r14p.dll   1.564 ms  yolo26n_q8gptq_r14q.dll   1.548 ms  | B - A: mean -0.016 ms (-1.0%), median -0.004
+    portrait (pad columns)    22 images:  yolo26n_q8gptq_r14p.dll   1.642 ms  yolo26n_q8gptq_r14q.dll   1.634 ms  | B - A: mean -0.008 ms (-0.5%), median -0.014
+    square (no padding)        3 images:  yolo26n_q8gptq_r14p.dll   1.575 ms  yolo26n_q8gptq_r14q.dll   1.607 ms  | B - A: mean +0.032 ms (+2.0%), median +0.042
+      pad rows   1- 59:   1 images, A   1.562 ms, B - A +0.041 ms (+2.6%)
+      pad rows  60-119:   1 images, A   1.563 ms, B - A -0.066 ms (-4.2%)
+      pad rows 120-199:  31 images, A   1.555 ms, B - A +0.003 ms (+0.2%)
+      pad rows 200-640:  42 images, A   1.571 ms, B - A -0.029 ms (-1.9%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo26n_q8gptq_r14p.dll   1.559 ms  yolo26n_q8gptq_r14q.dll   1.559 ms  | B - A: mean +0.001 ms (+0.0%), median -0.003
+    landscape (pad rows)      75 images:  yolo26n_q8gptq_r14p.dll   1.543 ms  yolo26n_q8gptq_r14q.dll   1.542 ms  | B - A: mean -0.001 ms (-0.1%), median -0.004
+    portrait (pad columns)    22 images:  yolo26n_q8gptq_r14p.dll   1.609 ms  yolo26n_q8gptq_r14q.dll   1.612 ms  | B - A: mean +0.003 ms (+0.2%), median -0.003
+    square (no padding)        3 images:  yolo26n_q8gptq_r14p.dll   1.575 ms  yolo26n_q8gptq_r14q.dll   1.607 ms  | B - A: mean +0.032 ms (+2.0%), median +0.042
+      pad rows   1- 59:   1 images, A   1.549 ms, B - A +0.053 ms (+3.4%)
+      pad rows  60-119:   1 images, A   1.563 ms, B - A -0.066 ms (-4.2%)
+      pad rows 120-199:  31 images, A   1.550 ms, B - A -0.001 ms (-0.0%)
+      pad rows 200-640:  42 images, A   1.538 ms, B - A -0.002 ms (-0.1%)

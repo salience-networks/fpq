@@ -1,0 +1,2 @@
+yolo26n_q8gptq_r12u.dll      T= 1  median   13.82 ms  min   13.71  p90   14.37
+yolo26n_q8gptq_r13rfw.dll    T= 1  median   13.51 ms  min   13.38  p90   14.20
