@@ -30,7 +30,7 @@ jobs:
         run: |
           lake env lean AxiomAudit.lean | tee axiom-audit.txt
           grep -q "theorems using other axioms: 0" axiom-audit.txt
-      - name: Theorem count (the paper reports 193)
+      - name: Theorem count (the paper reports 229)
         run: |
           python3 proofs/count_theorems.py | tee count.txt
-          grep -Eq "^total +193$" count.txt
+          grep -Eq "^total +229$" count.txt

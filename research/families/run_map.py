@@ -3,7 +3,9 @@
 subprocess per (stem, engine) in sequence. Results go to research/families/results/task_val.jsonl.
 
   python research/families/run_map.py --stems yolov8n,yolo11n --engines ort,q8 [--subset 500]
-engines: ort (fp32 ONNX Runtime, the reference), q8 / f32 (artifacts/families/<stem>_<q8|f32>/<..>.dll), torch
+engines: ort (fp32 ONNX Runtime, the reference), q8 / f32 (artifacts/families/<stem>_<q8|f32>/<..>.dll), torch,
+  ortq / ovq (the static int8 baselines of the YOLO-family study: artifacts/ort_fam/<stem>_int8.onnx under ONNX
+  Runtime, artifacts/ov_fam/<stem>_int8/model.xml under OpenVINO)
 """
 from __future__ import annotations
 
@@ -19,6 +21,7 @@ OUT = os.path.join(ROOT, "research", "families", "results", "task_val.jsonl")
 
 
 def main():
+    sys.stdout.reconfigure(errors="replace")  # child output may hold characters the console code page lacks
     ap = argparse.ArgumentParser()
     ap.add_argument("--stems", required=True)
     ap.add_argument("--engines", default="ort,q8")
@@ -39,6 +42,14 @@ def main():
                 cmd += ["--engine", "ort"]
             elif eng == "torch":
                 cmd += ["--engine", "torch", "--weights", os.path.join(ROOT, "models", stem + ".pt")]
+            elif eng == "ortq":  # ONNX Runtime static int8 (research/ov/ort_int8_fam.py), YOLO-family study
+                cmd += ["--engine", "ortq", "--q-model", os.path.join(ROOT, "artifacts", "ort_fam", stem + "_int8.onnx")]
+            elif eng == "ortg":  # control: ONNX Runtime static int8 with FPQ's GPTQ weights (research/ov/ort_int8_gptq.py)
+                cmd += ["--engine", "ortq", "--q-model",
+                        os.path.join(ROOT, "artifacts", "ort_fam", stem + "_gptq_int8.onnx")]
+            elif eng == "ovq":  # OpenVINO + NNCF int8 (research/ov/ov_int8_fam.py), YOLO-family study
+                cmd += ["--engine", "ov", "--q-model",
+                        os.path.join(ROOT, "artifacts", "ov_fam", stem + "_int8", "model.xml")]
             else:
                 name = f"{stem}_{eng}{a.suffix}"
                 lib = os.path.join(ROOT, "artifacts", "families", name, name + ".dll")

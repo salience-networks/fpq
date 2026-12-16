@@ -1,18 +1,19 @@
 """Draw the paper's comparison figures from the measurement records.
 
-Every plotted value is recomputed from research/results (and research/families/results) the way the summary
-scripts compute it, then checked against the value printed in the paper's tables; a mismatch stops the script.
+Every plotted value is recomputed from research/results and research/families/results the way the summary
+scripts compute it, then checked against the value printed in the paper's tables (paper/main.tex); a mismatch
+stops the script.
 
   python paper/make_figures.py                  # paper/figures/*.pdf and docs/img/*-{light,dark}.svg
   python paper/make_figures.py --check-only     # only recompute and check the values
   python paper/make_figures.py --preview DIR    # also write PNG previews to DIR
 
 Figures (paper label, file name):
-  fig:latency      latency-engines    YOLO26n latency of each engine at 1, 8 and 16 threads (Tables 3 and 4)
-  fig:accuracy     accuracy-loss      mAP50-95 lost against fp32 by each int8 engine, YOLO26n/s/m (Table 2)
-  fig:progress     speed-progress     YOLO26n latency after each step (Table 6)
-  fig:tasks        tasks-speed-acc    speed-up and accuracy change on the 35 YOLO26 task models (Tables 10, 11)
-  fig:families     families-speed-acc speed-up and accuracy change on 12 older detectors and 6 CNNs (Table 12)
+  fig:famacc       family-accuracy    mAP50-95 change against fp32 of each int8 engine, 21 YOLO detectors (tab:famacc)
+  fig:famlat       family-speed       speed-up of FPQ int8 over each other engine, 21 YOLO detectors (tab:famlat)
+  fig:latency      latency-engines    YOLO26n latency against PyTorch at 1, 8 and 16 threads (tab:torch)
+  fig:progress     speed-progress     YOLO26n latency after each step (tab:progress)
+  fig:tasks        tasks-speed-acc    speed-up and accuracy change on the 35 YOLO26 task models (tab:tasks-*)
 """
 from __future__ import annotations
 
@@ -43,10 +44,10 @@ MINUS = "−"
 # a neutral context grey, and the chart chrome), stepped separately for the light and the dark surface.
 THEMES = {
     "light": dict(surface="#ffffff", ink="#191919", ink2="#666666", grid="#e7e7e7", axis="#c2c2c2",
-                  accent="#257de0", second="#f47230", context="#949494",
+                  accent="#257de0", second="#f47230", third="#00b894", context="#949494",
                   ramp=["#84b9f3", "#519ced", "#257de0", "#1b64be", "#0f4a96"]),
     "dark": dict(surface="#191919", ink="#efefef", ink2="#9c9c9c", grid="#303030", axis="#474747",
-                 accent="#338ced", second="#e76624", context="#707070",
+                 accent="#338ced", second="#e76624", third="#00a888", context="#707070",
                  ramp=["#1757ac", "#2370cd", "#338ced", "#6aabf1", "#9dc8f7"]),
 }
 FS = 7.5        # tick and label text, pt (the figures are drawn at the paper's 6.5 in text width)
@@ -54,6 +55,7 @@ FS_TITLE = 8.0
 W = 6.5         # figure width, in
 
 CHECKS = []
+PARTIAL = False  # --partial: leave out values whose records do not exist yet (drafts only)
 
 
 def check(name, value, expected, decimals):
@@ -79,29 +81,6 @@ def neg(s):
 
 
 # ----------------------------------------------------------------------------------------------- data
-def data_toolchains():
-    """Table 3: one shared harness and session, square input, median ms."""
-    ort = {}
-    for r in jl(os.path.join(RES, "ort_bench.jsonl")):
-        k = ("int8" if "int8" in r["model"] else "fp32", r["threads"])
-        ort.setdefault(k, r["median_ms"])
-    ov = {}
-    for r in jl(os.path.join(RES, "ov_bench.jsonl")):  # the first n records are the Table 3 session
-        if "yolo26n_" in r["model"] and r["threads"] in (1, 8, 16):
-            ov.setdefault(("int8" if "int8" in r["model"] else "fp32", r["threads"]), r["median_ms"])
-    txt = open(os.path.join(RES, "raw", "console", "round05_ov_and_fpq_n.txt"), encoding="utf-8").read()
-    fpq = {int(t): float(v) for t, v in re.findall(r"yolo26n_q8gptq_r4\.dll\s+T=\s*(\d+)\s+median\s+([\d.]+) ms", txt)}
-    rows = [("ONNX Runtime fp32", [ort[("fp32", t)] for t in (1, 8, 16)], [46.95, 9.90, 9.16]),
-            ("ONNX Runtime int8", [ort[("int8", t)] for t in (1, 8, 16)], [24.29, 8.41, 8.25]),
-            ("OpenVINO fp32", [ov[("fp32", t)] for t in (1, 8, 16)], [46.46, 7.66, 8.71]),
-            ("OpenVINO int8", [ov[("int8", t)] for t in (1, 8, 16)], [21.68, 4.05, 5.53]),
-            ("FPQ int8", [fpq[t] for t in (1, 8, 16)], [16.02, 2.76, 2.32])]
-    for name, vals, exp in rows:
-        for t, v, e in zip((1, 8, 16), vals, exp):
-            check(f"Table 3 {name} {t}T", v, e, 2)
-    return [(n, v, [f"{x:.2f}" for x in v]) for n, v, _ in rows]
-
-
 def data_torch():
     """Table 4: the fastest PyTorch fp32 and int8 configurations (fastest of 30) and FPQ's final build."""
     tc = jl(os.path.join(RES, "torch_round16_wsl.jsonl"))  # rows: fp32 freezing, PT2E+AOTI, PT2E+compile
@@ -121,27 +100,6 @@ def data_torch():
             check(f"Table 4 {name} {t}T", v, e, 1 if e >= 10 and name != "FPQ int8" else 2)
     lab = lambda v, fpq_row: f"{v:.2f}" if fpq_row else f"{v:#.3g}"  # noqa: E731  (as printed in Table 4)
     return [(n, v, [lab(x, n == "FPQ int8") for x in v]) for n, v, _, _ in rows]
-
-
-def data_accuracy():
-    """Table 2: COCO val2017 mAP50-95 (5,000 images) of fp32 and each int8 engine."""
-    mp = {r["variant"]: r["map50_95"] for r in jl(os.path.join(RES, "map.jsonl")) if "variant" in r}
-    pt2e = jl(os.path.join(RES, "torch_round16_wsl.jsonl"))[2]["map50_95"]
-    fp32 = {"n": mp["e2e_fp32_torch"], "s": mp["s_e2e_fp32_torch"], "m": mp["m_e2e_fp32_torch"]}
-    eng = {"n": [("FPQ int8", mp["r18sparse"], 0.40176), ("OpenVINO + NNCF int8", mp["e2e_openvino_nncf_int8"], 0.39326),
-                 ("PyTorch PT2E int8", pt2e, 0.39016), ("ONNX Runtime static int8", mp["e2e_ort_qdq_int8"], 0.37335)],
-           "s": [("FPQ int8", mp["s_r18sparse"], 0.47648), ("OpenVINO + NNCF int8", mp["s_openvino_nncf_int8"], 0.46364)],
-           "m": [("FPQ int8", mp["m_r18sparse"], 0.52437), ("OpenVINO + NNCF int8", mp["m_openvino_nncf_int8"], 0.51216)]}
-    for s, e in (("n", 0.40278), ("s", 0.47730), ("m", 0.52506)):
-        check(f"Table 2 fp32 {s}", fp32[s], e, 5)
-    out = []
-    for s in "nsm":
-        rows = []
-        for name, v, e in eng[s]:
-            check(f"Table 2 {name} {s}", v, e, 5)
-            rows.append((name, (fp32[s] - v) * 100))
-        out.append((f"YOLO26{s}", rows))
-    return out
 
 
 PROGRESS = [  # Table 6, as printed: (label in the figure, label in the table, 1 thread, 8 threads)
@@ -228,59 +186,101 @@ def data_tasks():
     return out, g
 
 
-FAM_YOLO_N = ["yolov5nu", "yolov8n", "yolov9t", "yolov10n", "yolo11n", "yolo12n"]
-FAM_YOLO_S = ["yolov5su", "yolov8s", "yolov9s", "yolov10s", "yolo11s", "yolo12s"]
-FAM_TV = ["resnet18", "resnet50", "mobilenet_v2", "mobilenet_v3_large", "efficientnet_b0", "convnext_tiny"]
-FAM_NAME = {"yolov5nu": "YOLOv5nu", "yolov8n": "YOLOv8n", "yolov9t": "YOLOv9t", "yolov10n": "YOLOv10n",
-            "yolo11n": "YOLO11n", "yolo12n": "YOLO12n", "yolov5su": "YOLOv5su", "yolov8s": "YOLOv8s",
-            "yolov9s": "YOLOv9s", "yolov10s": "YOLOv10s", "yolo11s": "YOLO11s", "yolo12s": "YOLO12s",
-            "resnet18": "ResNet-18", "resnet50": "ResNet-50", "mobilenet_v2": "MobileNetV2",
-            "mobilenet_v3_large": "MobileNetV3-Large", "efficientnet_b0": "EfficientNet-B0",
-            "convnext_tiny": "ConvNeXt-Tiny"}
-T12 = {  # Table 12: int8 - fp32 (points), speed-up over ONNX Runtime fp32 at 1 / 8 threads
-    "yolov5nu": (-0.03, 3.15, 4.17), "yolov8n": (-0.07, 3.50, 4.70), "yolov9t": (-0.01, 3.15, 4.68),
-    "yolov10n": (-0.04, 3.42, 5.08), "yolo11n": (-0.00, 3.38, 4.73), "yolo12n": (0.01, 2.65, 3.51),
-    "yolov5su": (0.02, 3.40, 3.60), "yolov8s": (-0.03, 3.65, 3.82), "yolov9s": (-0.02, 3.39, 4.07),
-    "yolov10s": (-0.03, 3.56, 4.03), "yolo11s": (-0.01, 3.62, 3.95), "yolo12s": (-0.00, 2.88, 3.17),
-    "resnet18": (-0.01, 2.71, 2.82), "resnet50": (-0.09, 2.92, 2.02), "mobilenet_v2": (-0.12, 1.78, 1.67),
-    "mobilenet_v3_large": (-0.20, 1.71, 1.70), "efficientnet_b0": (-0.12, 1.87, 1.98),
-    "convnext_tiny": (0.01, 2.42, 2.22)}
+GENS = [("YOLOv5u", ["yolov5nu", "yolov5su", "yolov5mu"]), ("YOLOv8", ["yolov8n", "yolov8s", "yolov8m"]),
+        ("YOLOv9", ["yolov9t", "yolov9s", "yolov9m"]), ("YOLOv10", ["yolov10n", "yolov10s", "yolov10m"]),
+        ("YOLO11", ["yolo11n", "yolo11s", "yolo11m"]), ("YOLO12", ["yolo12n", "yolo12s", "yolo12m"]),
+        ("YOLO26", ["yolo26n", "yolo26s", "yolo26m"])]
 
 
-def data_families():
-    """Table 12, recomputed as research/families/summarize.py does."""
+def fam_name(stem):
+    return ("YOLO" + stem[4:]) if not stem.startswith("yolov") else ("YOLOv" + stem[5:])
+
+
+def tex_rows(label):
+    """The data rows of the table labelled `label` in paper/main.tex: {first cell: [the other cells]}."""
+    tex = open(os.path.join(ROOT, "paper", "main.tex"), encoding="utf-8").read()
+    i = tex.index("\\label{" + label + "}")
+    body = tex[tex.index("\\midrule", i): tex.index("\\bottomrule", i)]
+    rows = {}
+    for ln in body.split("\n"):
+        if "&" in ln and not ln.lstrip().startswith("%"):
+            cells = [c.strip() for c in ln.strip().rstrip("\\").split("&")]
+            rows[cells[0]] = cells[1:]
+    return rows
+
+
+def check_cell(name, value, cell, k=0):
+    """`value` must round to the k-th '/'-separated number printed in a table cell (decimals as printed)."""
+    txt = cell.replace("$-$", "-").replace("\\textbf{", "").replace("}", "").split("/")[k].strip()
+    if txt == "--":
+        raise SystemExit(f"MISMATCH {name}: records give {value!r}, the paper prints --")
+    dec = len(txt.split(".")[1]) if "." in txt else 0
+    return check(name, value, float(txt), dec)
+
+
+def data_yfam_acc():
+    """tab:famacc: COCO val2017 mAP50-95 (5,000 images) change of each int8 engine against ONNX Runtime fp32,
+    as research/families/yfam_summary.py and yfam_tex.py compute it."""
+    acc = defaultdict(dict)
+    for r in jl(os.path.join(FAM, "task_val.jsonl")):
+        tag = str(r.get("tag", ""))
+        if not tag.startswith("fam_") or r.get("subset") or r.get("images") != 5000:
+            continue
+        stem, eng = tag[4:].rsplit("_", 1)
+        m = r.get("metrics") or {}
+        k = [x for x in m if "mAP50-95" in x and "(B)" in x] or [x for x in m if "mAP50-95" in x]
+        if k:
+            acc[stem][eng] = 100 * m[k[0]]
+    tab = tex_rows("tab:famacc")
+    groups = []
+    for gen, stems in GENS:
+        rows = []
+        for st in stems:
+            v = {}
+            for col, eng in enumerate(("q8", "ortq", "ovq", "ortg")):
+                if "ort" not in acc[st] or eng not in acc[st]:
+                    if not PARTIAL:
+                        raise SystemExit(f"no 5,000-image record for {st} {eng if 'ort' in acc[st] else 'ort'}")
+                    v[eng] = None
+                    continue
+                v[eng] = acc[st][eng] - acc[st]["ort"]
+                check_cell(f"tab:famacc {st} {eng}", v[eng], tab[fam_name(st)][2 + col])
+            rows.append((fam_name(st), v))
+        groups.append((gen, rows))
+    return groups
+
+
+def data_yfam_lat():
+    """tab:famlat: speed-up of FPQ int8 over each other engine (median ms), as yfam_summary.py computes it."""
     med = {}
     for r in jl(os.path.join(FAM, "bench.jsonl")):
-        if r.get("smoke") or not str(r.get("label", "")).startswith("fam_sweep_"):
+        if r.get("smoke") or not str(r.get("label", "")).startswith("yfam_sweep"):
             continue
-        use_q = (r.get("quiet_rounds") or 0) * 2 >= (r.get("rounds") or 8) and (r.get("stats_quiet") or {}).get("n")
-        med[(r["stem"], r["threads"], r["engine"])] = (r["stats_quiet"] if use_q else r["stats_all"])["median_ms"]
-    mp = {}
-    for r in jl(os.path.join(FAM, "task_val.jsonl")):
-        t = r["tag"]
-        if r.get("subset") or not t.startswith("fam_"):
-            continue
-        stem, eng = t[4:].rsplit("_", 1)
-        mp[(stem, eng)] = r["metrics"]["metrics/mAP50-95(B)"] * 100
-    im = {}
-    for r in jl(os.path.join(FAM, "imagenet.jsonl")):
-        if r["n"] != 10000:
-            continue
-        kind = r["engine"] if r["engine"] != "native" else \
-            os.path.basename(os.path.dirname(r.get("lib", "")))[len(r["stem"]) + 1:]
-        im[(r["stem"], kind)] = r["top1"]
+        q_ok = (r.get("quiet_rounds") or 0) * 2 >= (r.get("rounds") or 8) and (r.get("stats_quiet") or {}).get("n")
+        med[(r["stem"], r["engine"], r["threads"])] = (r["stats_quiet"] if q_ok else r["stats_all"])["median_ms"]
+    tab = tex_rows("tab:famlat")
     groups = []
-    for title, stems in (("Detectors, n scale", FAM_YOLO_N), ("Detectors, s scale", FAM_YOLO_S),
-                         ("Classifiers", FAM_TV)):
+    for gen, stems in GENS:
         rows = []
-        for s in stems:
-            d = (im[(s, "q8")] - im[(s, "ort")]) if s in FAM_TV else (mp[(s, "q8")] - mp[(s, "ort")])
-            sp = [med[(s, T, "ort")] / med[(s, T, "native")] for T in (1, 8)]
-            check(f"Table 12 {s} accuracy", d, T12[s][0], 2)
-            check(f"Table 12 {s} 1T", sp[0], T12[s][1], 2)
-            check(f"Table 12 {s} 8T", sp[1], T12[s][2], 2)
-            rows.append((FAM_NAME[s], sp[0], sp[1], d))
-        groups.append((title, rows))
+        for st in stems:
+            v = {}
+            for k, T in enumerate((1, 8)):
+                v[T] = {}
+                q = med.get((st, "native", T))
+                if q is None and not PARTIAL:
+                    raise SystemExit(f"no sweep record for {st} native {T}T")
+                if q is not None:
+                    check_cell(f"tab:famlat {st} FPQ ms {T}T", q, tab[fam_name(st)][0], k)
+                for col, eng in enumerate(("ort", "ov", "ortq", "ovq")):
+                    if q is None or (st, eng, T) not in med:
+                        if not PARTIAL:
+                            raise SystemExit(f"no sweep record for {st} {eng} {T}T")
+                        v[T][eng] = None
+                        continue
+                    v[T][eng] = med[(st, eng, T)] / q
+                    check_cell(f"tab:famlat {st} {eng} {T}T", v[T][eng], tab[fam_name(st)][1 + col], k)
+            rows.append((fam_name(st), v))
+        groups.append((gen, rows))
     return groups
 
 
@@ -371,66 +371,28 @@ def legend(fig, th, x, y, items, anchor="lower left"):
 
 
 # ---------------------------------------------------------------------------------------------- figures
-def fig_latency(th, torch_rows, tool_rows):
-    pitch, thick = 0.19, 8.5  # row pitch (in), bar thickness (pt)
+def fig_latency(th, torch_rows):
+    pitch, thick = 0.21, 8.5  # row pitch (in), bar thickness (pt)
     lab_w, gap, col_w = 1.42, 0.16, 1.54
-    top_m, title_h, row_gap, bot_m = 0.26, 0.22, 0.20, 0.42
-    ha, hb = len(torch_rows) * pitch, len(tool_rows) * pitch
-    H = top_m + title_h + ha + row_gap + title_h + hb + bot_m
+    top_m, bot_m = 0.30, 0.42
+    h = len(torch_rows) * pitch
+    H = top_m + h + bot_m
     fig = new_fig(H, th)
-    xmax = [max(r[1][j] for r in torch_rows + tool_rows) * 1.27 for j in range(3)]
-    yb0 = bot_m
-    ya0 = bot_m + hb + title_h + row_gap
-    for row_i, (rows, y0, h, title) in enumerate((
-            (torch_rows, ya0, ha, "(a) Against PyTorch: letterboxed images, PyTorch under WSL"),
-            (tool_rows, yb0, hb, "(b) One shared harness and session with ONNX Runtime and OpenVINO: square input"))):
-        fig.text(0.02 / W, (y0 + h + 0.07) / H, title, fontsize=FS_TITLE, color=th["ink"], ha="left", va="bottom")
-        for j, T in enumerate((1, 8, 16)):
-            ax = add_ax(fig, th, lab_w + j * (col_w + gap), y0, col_w, h)
-            ax.set_xlim(0, xmax[j])
-            ax.set_ylim(len(rows) - 0.5, -0.5)
-            ax.xaxis.set_major_locator(MaxNLocator(nbins=4, steps=[1, 2, 2.5, 5, 10]))
-            xgrid(ax, th)
-            ax.set_yticks(range(len(rows)))
-            ax.set_yticklabels([r[0] for r in rows] if j == 0 else [])
-            if row_i == 0:
-                ax.tick_params(axis="x", labelbottom=False, length=0)
-                ax.set_title(f"{T} thread{'s' if T > 1 else ''}", fontsize=FS_TITLE, color=th["ink"], pad=19)
-            for i, (name, vals, labs) in enumerate(rows):
-                c = th["accent"] if name.startswith("FPQ") else th["context"]
-                hbar(ax, i, vals[j], thick, c)
-                end_label(ax, th, i, vals[j], labs[j])
-    fig.text((lab_w + 1.5 * col_w + gap) / W, 0.04 / H, "Latency (ms); shorter is faster", fontsize=FS,
+    xmax = [max(r[1][j] for r in torch_rows) * 1.27 for j in range(3)]
+    for j, T in enumerate((1, 8, 16)):
+        ax = add_ax(fig, th, lab_w + j * (col_w + gap), bot_m, col_w, h)
+        ax.set_xlim(0, xmax[j])
+        ax.set_ylim(len(torch_rows) - 0.5, -0.5)
+        ax.xaxis.set_major_locator(MaxNLocator(nbins=4, steps=[1, 2, 2.5, 5, 10]))
+        xgrid(ax, th)
+        ax.set_yticks(range(len(torch_rows)))
+        ax.set_yticklabels([r[0] for r in torch_rows] if j == 0 else [])
+        ax.set_title(f"{T} thread{'s' if T > 1 else ''}", fontsize=FS_TITLE, color=th["ink"], pad=6)
+        for i, (name, vals, labs) in enumerate(torch_rows):
+            hbar(ax, i, vals[j], thick, th["accent"] if name.startswith("FPQ") else th["context"])
+            end_label(ax, th, i, vals[j], labs[j])
+    fig.text((lab_w + 1.5 * col_w + gap) / W, 0.04 / H, "YOLO26n latency (ms); shorter is faster", fontsize=FS,
              color=th["ink2"], ha="center", va="bottom")
-    return fig
-
-
-def fig_accuracy(th, groups):
-    pitch, thick = 0.17, 8.0
-    rows = []  # (label, value or None for a header)
-    for g, rs in groups:
-        rows.append((g, None))
-        rows += [(n, v) for n, v in rs]
-    lab_w, plot_w, top_m, bot_m = 1.62, 4.55, 0.08, 0.44
-    H = top_m + len(rows) * pitch + bot_m
-    fig = new_fig(H, th)
-    ax = add_ax(fig, th, lab_w, bot_m, plot_w, len(rows) * pitch)
-    ax.set_xlim(0, 3.4)
-    ax.set_ylim(len(rows) - 0.5, -0.5)
-    ax.xaxis.set_major_locator(FixedLocator([0, 0.5, 1, 1.5, 2, 2.5, 3]))
-    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
-    xgrid(ax, th)
-    ax.set_yticks(range(len(rows)))
-    ax.set_yticklabels([n for n, v in rows])
-    for tl, (n, v) in zip(ax.get_yticklabels(), rows):
-        if v is None:
-            tl.set_fontweight("bold")
-    for i, (n, v) in enumerate(rows):
-        if v is None:
-            continue
-        hbar(ax, i, v, thick, th["accent"] if n.startswith("FPQ") else th["context"])
-        end_label(ax, th, i, v, f"{v:.2f}")
-    ax.set_xlabel("mAP50-95 points lost against fp32; shorter is better", fontsize=FS, color=th["ink2"], labelpad=4)
     return fig
 
 
@@ -509,47 +471,99 @@ def fig_tasks(th, rows, g):
     return fig
 
 
-def fig_families(th, groups):
-    pitch = 0.168
-    rows = []
-    for title, rs in groups:
-        rows.append((title, None))
-        rows += rs
-    lab_w, gap, pa, pb, top_m, bot_m = 1.30, 0.26, 3.02, 1.86, 0.70, 0.30
-    H = top_m + len(rows) * pitch + bot_m
+def mark(ax, th, x, y, color, marker, hollow, size=24):
+    """One marker: filled with a surface-coloured ring, or hollow with a coloured outline."""
+    k = {"o": 1.0, "^": 1.25, "s": 0.8}.get(marker, 0.8)  # triangles fill less of their box: scale them up
+    if hollow:
+        ax.scatter([x], [y], s=size * 0.85 * k, marker=marker, facecolors=th["surface"], edgecolors=color,
+                   linewidths=1.2, zorder=4, clip_on=False)
+    else:
+        ax.scatter([x], [y], s=size * k, marker=marker, color=color,  # triangles on top: coinciding values stay visible
+                   edgecolors=th["surface"], linewidths=1.0, zorder=5 if marker == "^" else 4, clip_on=False)
+
+
+def legend_marks(fig, th, x, y, items, ncol=None):
+    hs = [Line2D([], [], linestyle="", marker=m, markersize=6.4 if m == "^" else 5.6,
+                 markerfacecolor=th["surface"] if hol else c,
+                 markeredgecolor=c if hol else th["surface"], markeredgewidth=1.1 if hol else 0.9, label=lab)
+          for m, c, lab, hol in items]
+    fw, fh = fig.get_size_inches()
+    fig.legend(handles=hs, loc="lower left", bbox_to_anchor=(x / fw, y / fh), ncol=ncol or len(hs), frameon=False,
+               fontsize=FS, labelcolor=th["ink2"], handletextpad=0.25, columnspacing=1.1, borderaxespad=0,
+               borderpad=0, handlelength=1.0)
+
+
+def family_rows(ax, th, groups):
+    rows = [r for _, rs in groups for r in rs]
+    ax.set_ylim(len(rows) - 0.5, -0.5)
+    ax.set_yticks(range(len(rows)))
+    k = 0
+    for _, rs in groups[:-1]:
+        k += len(rs)
+        ax.axhline(k - 0.5, color=th["axis"], linewidth=0.6, zorder=1)
+    return rows
+
+
+ACC_SERIES = [("q8", "FPQ int8", "accent", "o", False), ("ovq", "OpenVINO int8", "third", "^", False),
+              ("ortq", "ONNX Runtime int8", "second", "s", False),
+              ("ortg", "ONNX Runtime int8 with FPQ's weights", "second", "s", True)]
+LAT_SERIES = [("ovq", "OpenVINO int8", "third", "^", False), ("ortq", "ONNX Runtime int8", "second", "s", False),
+              ("ov", "OpenVINO fp32", "third", "^", True), ("ort", "ONNX Runtime fp32", "second", "s", True)]
+OFF4 = [-0.27, -0.09, 0.09, 0.27]
+
+
+def fig_famacc(th, groups):
+    pitch = 0.19
+    n = sum(len(rs) for _, rs in groups)
+    lab_w, plot_w, top_m, bot_m = 0.95, 5.40, 0.30, 0.42
+    H = top_m + n * pitch + bot_m
     fig = new_fig(H, th)
-    axa = add_ax(fig, th, lab_w, bot_m, pa, len(rows) * pitch)
-    axb = add_ax(fig, th, lab_w + pa + gap, bot_m, pb, len(rows) * pitch)
-    for ax in (axa, axb):
-        ax.set_ylim(len(rows) - 0.5, -0.5)
-        ax.set_yticks(range(len(rows)))
+    ax = add_ax(fig, th, lab_w, bot_m, plot_w, n * pitch)
+    rows = family_rows(ax, th, groups)
+    lo = min(v for _, r in rows for v in r.values() if v is not None)
+    ax.set_xlim(min(-3.0, math.floor(lo * 2) / 2) - 0.12, 0.22)
+    ax.xaxis.set_major_locator(FixedLocator([x / 2 for x in range(int(ax.get_xlim()[0] * 2), 1)]))
+    ax.xaxis.set_major_formatter(FuncFormatter(signed))
+    xgrid(ax, th)
+    ax.set_yticklabels([r[0] for r in rows])
+    ax.axvline(0, color=th["ink2"], linewidth=1.0, linestyle=(0, (4.5, 3)), zorder=2)
+    for i, (_, v) in enumerate(rows):
+        for (key, _, col, m, hol), off in zip(ACC_SERIES, OFF4):
+            if v[key] is not None:
+                mark(ax, th, v[key], i + off, th[col], m, hol)
+    legend_marks(fig, th, lab_w, H - 0.2, [(m, th[c], lab, hol) for _, lab, c, m, hol in ACC_SERIES])
+    ax.set_xlabel("COCO mAP50-95 change against fp32 (points); further left is a larger loss", fontsize=FS,
+                  color=th["ink2"], labelpad=4)
+    return fig
+
+
+def fig_famlat(th, groups):
+    pitch = 0.19
+    n = sum(len(rs) for _, rs in groups)
+    lab_w, gap, pw, top_m, bot_m = 0.95, 0.2, 2.6, 0.52, 0.42
+    H = top_m + n * pitch + bot_m
+    fig = new_fig(H, th)
+    hi = max(v for _, rs in groups for _, r in rs for T in (1, 8) for v in r[T].values() if v is not None)
+    ticks = [t for t in (1, 1.5, 2, 3, 4, 5, 6, 8, 10) if t <= hi * 1.05]
+    for p, T in enumerate((1, 8)):
+        ax = add_ax(fig, th, lab_w + p * (pw + gap), bot_m, pw, n * pitch)
+        rows = family_rows(ax, th, groups)
+        ax.set_xscale("log")
+        ax.set_xlim(0.97, hi * 1.12)
+        ax.xaxis.set_major_locator(FixedLocator(ticks))
+        ax.xaxis.set_major_formatter(FuncFormatter(times))
+        ax.xaxis.set_minor_locator(FixedLocator([]))
         xgrid(ax, th)
-    axa.set_yticklabels([r[0] for r in rows])
-    for tl, r in zip(axa.get_yticklabels(), rows):
-        if r[1] is None:
-            tl.set_fontweight("bold")
-    axb.set_yticklabels([])
-    axa.set_xlim(1.0, 5.6)
-    axa.xaxis.set_major_locator(FixedLocator([1, 2, 3, 4, 5]))
-    axa.xaxis.set_major_formatter(FuncFormatter(times))
-    axb.set_xlim(-0.26, 0.08)
-    axb.xaxis.set_major_locator(FixedLocator([-0.2, -0.1, 0]))
-    axb.xaxis.set_major_formatter(FuncFormatter(signed))
-    axa.set_title("Speed-up of FPQ int8\nover ONNX Runtime fp32", fontsize=FS_TITLE, color=th["ink"], pad=15,
-                  linespacing=1.15)
-    axb.set_title("Accuracy change,\nint8 " + MINUS + " fp32 (points)", fontsize=FS_TITLE, color=th["ink"], pad=15,
-                  linespacing=1.15)
-    ref_line(axb, th, 0.0, "no change")
-    for i, r in enumerate(rows):
-        if r[1] is None:
-            for ax in (axa, axb):
-                if i:
-                    ax.axhline(i - 0.5, color=th["axis"], linewidth=0.6, zorder=1)
-            continue
-        dots(axa, th, [r[1]], [i - 0.14], th["accent"], "o", size=26)
-        dots(axa, th, [r[2]], [i + 0.14], th["second"], "s", size=26)
-        dots(axb, th, [r[3]], [i], th["accent"], "o", size=26)
-    legend(fig, th, lab_w, H - 0.13, [("o", th["accent"], "1 thread"), ("s", th["second"], "8 threads")])
+        ax.set_yticklabels([r[0] for r in rows] if p == 0 else [])
+        ax.set_title(f"{T} thread{'s' if T > 1 else ''}", fontsize=FS_TITLE, color=th["ink"], pad=5)
+        for i, (_, v) in enumerate(rows):
+            for (key, _, col, m, hol), off in zip(LAT_SERIES, OFF4):
+                if v[T][key] is not None:
+                    mark(ax, th, v[T][key], i + off, th[col], m, hol)
+    legend_marks(fig, th, lab_w, H - 0.19, [(m, th[c], lab, hol) for _, lab, c, m, hol in LAT_SERIES])
+    fig.text((lab_w + pw + gap / 2) / W, 0.04 / H,
+             "Speed-up of FPQ int8 over each engine (log scale); further right is a larger lead",
+             fontsize=FS, color=th["ink2"], ha="center", va="bottom")
     return fig
 
 
@@ -560,25 +574,30 @@ def main():
     ap.add_argument("--pdf-dir", default=os.path.join(ROOT, "paper", "figures"))
     ap.add_argument("--svg-dir", default=os.path.join(ROOT, "docs", "img"))
     ap.add_argument("--preview", help="also write PNG previews (light and dark) to this folder")
+    ap.add_argument("--skip-latency", action="store_true", help="leave out the family latency figure (no sweep yet)")
+    ap.add_argument("--partial", action="store_true", help="draft: leave out values that have no record yet")
     a = ap.parse_args()
+    global PARTIAL
+    PARTIAL = a.partial
 
-    tool = data_toolchains()
     torch_rows = data_torch()
-    acc = data_accuracy()
     prog = data_progress()
     tasks, g = data_tasks()
-    fams = data_families()
+    facc = data_yfam_acc()
+    flat = data_yfam_lat() if not a.skip_latency else None
     print(f"{len(CHECKS)} values recomputed from the records; all match the paper's tables.")
     if a.check_only:
         return
 
     plt.rcParams.update({"font.family": "DejaVu Sans", "pdf.fonttype": 42, "svg.fonttype": "path",
                          "axes.unicode_minus": True, "svg.hashsalt": "fpq", "pdf.compression": 9})
-    figs = {"latency-engines": lambda th: fig_latency(th, torch_rows, tool),
-            "accuracy-loss": lambda th: fig_accuracy(th, acc),
+    figs = {"family-accuracy": lambda th: fig_famacc(th, facc),
+            "family-speed": lambda th: fig_famlat(th, flat),
+            "latency-engines": lambda th: fig_latency(th, torch_rows),
             "speed-progress": lambda th: fig_progress(th, prog),
-            "tasks-speed-acc": lambda th: fig_tasks(th, tasks, g),
-            "families-speed-acc": lambda th: fig_families(th, fams)}
+            "tasks-speed-acc": lambda th: fig_tasks(th, tasks, g)}
+    if flat is None:
+        del figs["family-speed"]
     os.makedirs(a.pdf_dir, exist_ok=True)
     os.makedirs(a.svg_dir, exist_ok=True)
     if a.preview:

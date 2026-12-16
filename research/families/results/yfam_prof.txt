@@ -1,0 +1,250 @@
+### 2026-12-14 11:54:58 research\families\prof_layers.py yolov5nu --json research\families\results\prof_yolov5nu_q8_yfam.json
+WARNING This model has no one-to-one head; using one-to-many outputs.
+YOLOv5n summary (fused): 84 layers, 2,649,200 parameters, 0 gradients, 7.7 GFLOPs
+  next(self.gen)
+yolov5nu_q8_prof: total 18.017 ms (1 thread), MACs 3.862 G
+   11.255 ms   62.5%  conv dense 3x3 int8
+    4.539 ms   25.2%  conv dense 1x1 int8
+    1.430 ms    7.9%  conv dense 6x6 int8
+    0.326 ms    1.8%  softmax
+    0.279 ms    1.5%  cat
+    0.087 ms    0.5%  maxpool
+    0.086 ms    0.5%  upsample
+    0.015 ms    0.1%  binary
+top nodes:
+    1.430 ms    123.7 GMAC/s  conv 6x6 s2 g1 silu                      [1, 3, 640, 640] -> [1, 16, 320, 320]  n154
+    1.299 ms    283.8 GMAC/s  conv 3x3 s1 g1 silu                      [1, 80, 80, 80] -> [1, 80, 80, 80]  n474
+    1.077 ms    273.9 GMAC/s  conv 3x3 s1 g1 silu                      [1, 64, 80, 80] -> [1, 80, 80, 80]  n470
+    0.871 ms    271.0 GMAC/s  conv 3x3 s1 g1 silu                      [1, 64, 80, 80] -> [1, 64, 80, 80]  n432
+    0.849 ms    278.0 GMAC/s  conv 3x3 s1 g1 silu                      [1, 64, 80, 80] -> [1, 64, 80, 80]  n436
+    0.628 ms    187.7 GMAC/s  conv 3x3 s2 g1 silu                      [1, 16, 320, 320] -> [1, 32, 160, 160]  n158
+    0.516 ms    285.7 GMAC/s  conv 3x3 s1 g1 silu                      [1, 128, 40, 40] -> [1, 80, 40, 40]  n482
+    0.478 ms    246.6 GMAC/s  conv 3x3 s2 g1 silu                      [1, 32, 160, 160] -> [1, 64, 80, 80]  n186
+    0.463 ms    254.6 GMAC/s  conv 3x3 s2 g1 silu                      [1, 128, 40, 40] -> [1, 256, 20, 20]  n272
+    0.428 ms    275.4 GMAC/s  conv 3x3 s2 g1 silu                      [1, 64, 80, 80] -> [1, 128, 40, 40]  n224
+    0.420 ms    280.6 GMAC/s  conv 3x3 s1 g1 silu                      [1, 128, 40, 40] -> [1, 64, 40, 40]  n444
+    0.328 ms     80.0 GMAC/s  conv 1x1 s1 g1 silu                      [1, 32, 160, 160] -> [1, 32, 160, 160]  n182
+    0.326 ms      0.0 GMAC/s  softmax                                  [1, 16, 4, 8400] -> [1, 16, 4, 8400]  n555
+    0.325 ms    283.4 GMAC/s  conv 3x3 s1 g1 silu                      [1, 80, 40, 40] -> [1, 80, 40, 40]  n486
+    0.301 ms    196.2 GMAC/s  conv 3x3 s1 g1 silu +res                 [1, 16, 160, 160] -> [1, 16, 160, 160]  n170
+    0.278 ms      0.0 GMAC/s  cat                                      [1, 80, 6400] -> [1, 80, 8400]  n506
+    0.276 ms    266.7 GMAC/s  conv 3x3 s1 g1 silu                      [1, 256, 20, 20] -> [1, 80, 20, 20]  n494
+    0.246 ms    166.4 GMAC/s  conv 1x1 s1 g1 sigmoid                   [1, 80, 80, 80] -> [1, 80, 80, 80]  n478
+    0.245 ms    240.4 GMAC/s  conv 3x3 s1 g1 silu +res                 [1, 32, 80, 80] -> [1, 32, 80, 80]  n208
+    0.244 ms    242.2 GMAC/s  conv 3x3 s1 g1 silu                      [1, 32, 80, 80] -> [1, 32, 80, 80]  n362
+### 2026-12-16 00:32:34 research\families\prof_layers.py yolov8n --json research\families\results\prof_yolov8n_q8_yfam.json
+WARNING This model has no one-to-one head; using one-to-many outputs.
+YOLOv8n summary (fused): 72 layers, 3,151,904 parameters, 0 gradients, 8.7 GFLOPs
+  next(self.gen)
+yolov8n_q8_prof: total 18.826 ms (1 thread), MACs 4.293 G
+   14.234 ms   75.6%  conv dense 3x3 int8
+    3.895 ms   20.7%  conv dense 1x1 int8
+    0.327 ms    1.7%  softmax
+    0.272 ms    1.4%  cat
+    0.083 ms    0.4%  maxpool
+    0.014 ms    0.1%  binary
+top nodes:
+    1.290 ms    285.8 GMAC/s  conv 3x3 s1 g1 silu                      [1, 80, 80, 80] -> [1, 80, 80, 80]  n432
+    1.078 ms    273.7 GMAC/s  conv 3x3 s1 g1 silu                      [1, 64, 80, 80] -> [1, 80, 80, 80]  n428
+    0.872 ms    270.7 GMAC/s  conv 3x3 s1 g1 silu                      [1, 64, 80, 80] -> [1, 64, 80, 80]  n390
+    0.846 ms    278.8 GMAC/s  conv 3x3 s1 g1 silu                      [1, 64, 80, 80] -> [1, 64, 80, 80]  n394
+    0.764 ms     57.9 GMAC/s  conv 3x3 s2 g1 silu                      [1, 3, 640, 640] -> [1, 16, 320, 320]  n130
+    0.562 ms    209.7 GMAC/s  conv 3x3 s2 g1 silu                      [1, 16, 320, 320] -> [1, 32, 160, 160]  n134
+    0.519 ms    284.2 GMAC/s  conv 3x3 s1 g1 silu                      [1, 128, 40, 40] -> [1, 80, 40, 40]  n440
+    0.475 ms    248.2 GMAC/s  conv 3x3 s2 g1 silu                      [1, 32, 160, 160] -> [1, 64, 80, 80]  n162
+    0.469 ms    251.4 GMAC/s  conv 3x3 s2 g1 silu                      [1, 128, 40, 40] -> [1, 256, 20, 20]  n238
+    0.430 ms    274.3 GMAC/s  conv 3x3 s2 g1 silu                      [1, 64, 80, 80] -> [1, 128, 40, 40]  n200
+    0.418 ms    282.5 GMAC/s  conv 3x3 s1 g1 silu                      [1, 128, 40, 40] -> [1, 64, 40, 40]  n402
+    0.357 ms    165.1 GMAC/s  conv 3x3 s1 g1 silu                      [1, 16, 160, 160] -> [1, 16, 160, 160]  n144
+    0.347 ms    113.2 GMAC/s  conv 1x1 s1 g1 silu                      [1, 48, 160, 160] -> [1, 32, 160, 160]  n158
+    0.327 ms      0.0 GMAC/s  softmax                                  [1, 16, 4, 8400] -> [1, 16, 4, 8400]  n513
+    0.326 ms    282.6 GMAC/s  conv 3x3 s1 g1 silu                      [1, 80, 40, 40] -> [1, 80, 40, 40]  n444
+    0.305 ms    193.2 GMAC/s  conv 3x3 s1 g1 silu +res                 [1, 16, 160, 160] -> [1, 16, 160, 160]  n148
+    0.280 ms    263.7 GMAC/s  conv 3x3 s1 g1 silu                      [1, 256, 20, 20] -> [1, 80, 20, 20]  n452
+    0.271 ms      0.0 GMAC/s  cat                                      [1, 80, 6400] -> [1, 80, 8400]  n464
+    0.267 ms    221.3 GMAC/s  conv 3x3 s1 g1 silu                      [1, 32, 80, 80] -> [1, 32, 80, 80]  n182
+    0.264 ms    198.3 GMAC/s  conv 1x1 s1 g1 silu                      [1, 128, 80, 80] -> [1, 64, 80, 80]  n196
+### 2026-12-16 00:35:45 research\families\prof_layers.py yolov9t --json research\families\results\prof_yolov9t_q8_yfam.json
+WARNING This model has no one-to-one head; using one-to-many outputs.
+YOLOv9t summary (fused): 197 layers, 2,094,000 parameters, 0 gradients, 8.2 GFLOPs
+  next(self.gen)
+yolov9t_q8_prof: total 21.139 ms (1 thread), MACs 4.070 G
+   15.161 ms   71.7%  conv dense 3x3 int8
+    4.319 ms   20.4%  conv dense 1x1 int8
+    0.997 ms    4.7%  avgpool
+    0.327 ms    1.5%  softmax
+    0.276 ms    1.3%  cat
+    0.044 ms    0.2%  maxpool
+    0.014 ms    0.1%  binary
+top nodes:
+    1.292 ms    285.4 GMAC/s  conv 3x3 s1 g1 silu                      [1, 80, 80, 80] -> [1, 80, 80, 80]  n1274
+    1.060 ms    278.2 GMAC/s  conv 3x3 s1 g1 silu                      [1, 64, 80, 80] -> [1, 80, 80, 80]  n1270
+    0.856 ms    275.7 GMAC/s  conv 3x3 s1 g1 silu                      [1, 64, 80, 80] -> [1, 64, 80, 80]  n1232
+    0.851 ms    277.2 GMAC/s  conv 3x3 s1 g1 silu                      [1, 64, 80, 80] -> [1, 64, 80, 80]  n1236
+    0.763 ms     58.0 GMAC/s  conv 3x3 s2 g1 silu                      [1, 3, 640, 640] -> [1, 16, 320, 320]  n374
+    0.632 ms    186.6 GMAC/s  conv 3x3 s2 g1 silu                      [1, 32, 159, 159] -> [1, 64, 80, 80]  n406
+    0.557 ms    211.7 GMAC/s  conv 3x3 s2 g1 silu                      [1, 16, 320, 320] -> [1, 32, 160, 160]  n378
+    0.445 ms      0.0 GMAC/s  avgpool                                  [1, 32, 160, 160] -> [1, 32, 159, 159]  n404
+    0.412 ms    143.1 GMAC/s  conv 3x3 s1 g1 silu                      [1, 16, 160, 160] -> [1, 16, 160, 160]  n392
+    0.411 ms    143.5 GMAC/s  conv 3x3 s1 g1 silu                      [1, 16, 160, 160] -> [1, 16, 160, 160]  n388
+    0.401 ms    220.8 GMAC/s  conv 3x3 s2 g1 silu                      [1, 64, 79, 79] -> [1, 96, 40, 40]  n522
+    0.384 ms    287.8 GMAC/s  conv 3x3 s1 g1 silu                      [1, 96, 40, 40] -> [1, 80, 40, 40]  n1282
+    0.331 ms    158.3 GMAC/s  conv 1x1 s1 g1 silu                      [1, 64, 160, 160] -> [1, 32, 160, 160]  n400
+    0.327 ms      0.0 GMAC/s  softmax                                  [1, 16, 4, 8400] -> [1, 16, 4, 8400]  n1355
+    0.323 ms    285.3 GMAC/s  conv 3x3 s1 g1 silu                      [1, 80, 40, 40] -> [1, 80, 40, 40]  n1286
+    0.306 ms    289.2 GMAC/s  conv 3x3 s1 g1 silu                      [1, 96, 40, 40] -> [1, 64, 40, 40]  n1244
+    0.275 ms      0.0 GMAC/s  cat                                      [1, 80, 6400] -> [1, 80, 8400]  n1306
+    0.272 ms    192.7 GMAC/s  conv 1x1 s1 g1 silu                      [1, 128, 80, 80] -> [1, 64, 80, 80]  n992
+    0.263 ms    199.3 GMAC/s  conv 1x1 s1 g1 silu                      [1, 128, 80, 80] -> [1, 64, 80, 80]  n516
+    0.260 ms    100.8 GMAC/s  conv 1x1 s1 g1 silu                      [1, 32, 160, 160] -> [1, 32, 160, 160]  n382
+### 2026-12-16 00:38:25 research\families\prof_layers.py yolov10n --json research\families\results\prof_yolov10n_q8_yfam.json
+YOLOv10n summary (fused): 101 layers, 2,299,264 parameters, 0 gradients, 6.8 GFLOPs
+  next(self.gen)
+yolov10n_q8_prof: total 16.446 ms (1 thread), MACs 3.300 G
+    9.058 ms   55.1%  conv dense 3x3 int8
+    5.652 ms   34.4%  conv dense 1x1 int8
+    0.645 ms    3.9%  conv grouped/dw 3x3
+    0.410 ms    2.5%  softmax
+    0.333 ms    2.0%  conv grouped/dw 7x7
+    0.154 ms    0.9%  matmul
+    0.085 ms    0.5%  maxpool
+    0.051 ms    0.3%  reduce_max
+    0.026 ms    0.2%  head_topk
+    0.018 ms    0.1%  topk
+    0.005 ms    0.0%  box_decode_gather
+    0.004 ms    0.0%  cat
+    0.003 ms    0.0%  copy
+    0.001 ms    0.0%  binary
+    0.000 ms    0.0%  cast
+    0.000 ms    0.0%  gather
+top nodes:
+    0.874 ms    269.9 GMAC/s  conv 3x3 s1 g1 silu                      [1, 64, 80, 80] -> [1, 64, 80, 80]  n505
+    0.848 ms    278.1 GMAC/s  conv 3x3 s1 g1 silu                      [1, 64, 80, 80] -> [1, 64, 80, 80]  n509
+    0.763 ms     58.0 GMAC/s  conv 3x3 s2 g1 silu                      [1, 3, 640, 640] -> [1, 16, 320, 320]  n168
+    0.557 ms    211.7 GMAC/s  conv 3x3 s2 g1 silu                      [1, 16, 320, 320] -> [1, 32, 160, 160]  n172
+    0.478 ms    246.8 GMAC/s  conv 3x3 s2 g1 silu                      [1, 32, 160, 160] -> [1, 64, 80, 80]  n200
+    0.417 ms    283.2 GMAC/s  conv 3x3 s1 g1 silu                      [1, 128, 40, 40] -> [1, 64, 40, 40]  n517
+    0.358 ms    164.8 GMAC/s  conv 3x3 s1 g1 silu                      [1, 16, 160, 160] -> [1, 16, 160, 160]  n182
+    0.349 ms    112.7 GMAC/s  conv 1x1 s1 g1 silu                      [1, 48, 160, 160] -> [1, 32, 160, 160]  n196
+    0.334 ms      0.0 GMAC/s  softmax                                  [1, 16, 4, 8400] -> [1, 16, 4, 8400]  n652
+    0.333 ms     15.1 GMAC/s  conv 7x7 s1 g256 silu                    [1, 256, 20, 20] -> [1, 256, 20, 20]  n483
+    0.308 ms    191.7 GMAC/s  conv 3x3 s1 g1 silu +res                 [1, 16, 160, 160] -> [1, 16, 160, 160]  n186
+    0.283 ms    144.9 GMAC/s  conv 1x1 s1 g1 silu                      [1, 80, 80, 80] -> [1, 80, 80, 80]  n555
+    0.268 ms    195.3 GMAC/s  conv 1x1 s1 g1 silu                      [1, 64, 80, 80] -> [1, 128, 80, 80]  n238
+    0.262 ms    224.8 GMAC/s  conv 3x3 s1 g1 silu                      [1, 32, 80, 80] -> [1, 32, 80, 80]  n220
+    0.262 ms    199.9 GMAC/s  conv 1x1 s1 g1 silu                      [1, 128, 80, 80] -> [1, 64, 80, 80]  n234
+    0.261 ms    226.0 GMAC/s  conv 3x3 s1 g1 silu                      [1, 32, 80, 80] -> [1, 32, 80, 80]  n210
+    0.256 ms    102.3 GMAC/s  conv 1x1 s1 g1 silu                      [1, 32, 160, 160] -> [1, 32, 160, 160]  n176
+    0.253 ms    233.4 GMAC/s  conv 3x3 s1 g1 silu                      [1, 32, 80, 80] -> [1, 32, 80, 80]  n417
+    0.253 ms    233.5 GMAC/s  conv 3x3 s1 g1 silu                      [1, 128, 20, 20] -> [1, 128, 20, 20]  n290
+    0.248 ms    238.1 GMAC/s  conv 3x3 s1 g1 silu +res                 [1, 32, 80, 80] -> [1, 32, 80, 80]  n214
+### 2026-12-16 00:40:02 research\families\prof_layers.py yolo11n --json research\families\results\prof_yolo11n_q8_yfam.json
+WARNING This model has no one-to-one head; using one-to-many outputs.
+YOLO11n summary (fused): 100 layers, 2,616,248 parameters, 0 gradients, 6.5 GFLOPs
+  next(self.gen)
+yolo11n_q8_prof: total 15.850 ms (1 thread), MACs 3.193 G
+    8.830 ms   55.7%  conv dense 3x3 int8
+    5.712 ms   36.0%  conv dense 1x1 int8
+    0.404 ms    2.5%  softmax
+    0.371 ms    2.3%  conv grouped/dw 3x3
+    0.277 ms    1.7%  cat
+    0.152 ms    1.0%  matmul
+    0.087 ms    0.5%  maxpool
+    0.014 ms    0.1%  binary
+    0.003 ms    0.0%  copy
+top nodes:
+    0.871 ms    270.9 GMAC/s  conv 3x3 s1 g1 silu                      [1, 64, 80, 80] -> [1, 64, 80, 80]  n555
+    0.850 ms    277.5 GMAC/s  conv 3x3 s1 g1 silu                      [1, 64, 80, 80] -> [1, 64, 80, 80]  n559
+    0.850 ms    277.5 GMAC/s  conv 3x3 s2 g1 silu                      [1, 64, 160, 160] -> [1, 64, 80, 80]  n210
+    0.821 ms    287.3 GMAC/s  conv 3x3 s2 g1 silu                      [1, 128, 80, 80] -> [1, 128, 40, 40]  n238
+    0.758 ms     58.3 GMAC/s  conv 3x3 s2 g1 silu                      [1, 3, 640, 640] -> [1, 16, 320, 320]  n178
+    0.639 ms    123.1 GMAC/s  conv 1x1 s1 g1 silu                      [1, 48, 160, 160] -> [1, 64, 160, 160]  n206
+    0.555 ms    212.7 GMAC/s  conv 3x3 s2 g1 silu                      [1, 16, 320, 320] -> [1, 32, 160, 160]  n182
+    0.467 ms    252.3 GMAC/s  conv 3x3 s2 g1 silu                      [1, 128, 40, 40] -> [1, 256, 20, 20]  n290
+    0.417 ms    283.1 GMAC/s  conv 3x3 s1 g1 silu                      [1, 128, 40, 40] -> [1, 64, 40, 40]  n567
+    0.415 ms    189.4 GMAC/s  conv 1x1 s1 g1 silu                      [1, 96, 80, 80] -> [1, 128, 80, 80]  n234
+    0.327 ms      0.0 GMAC/s  softmax                                  [1, 16, 4, 8400] -> [1, 16, 4, 8400]  n702
+    0.282 ms    145.1 GMAC/s  conv 1x1 s1 g1 silu                      [1, 80, 80, 80] -> [1, 80, 80, 80]  n605
+    0.273 ms      0.0 GMAC/s  cat                                      [1, 80, 6400] -> [1, 80, 8400]  n653
+    0.263 ms    112.1 GMAC/s  conv 3x3 s1 g1 silu                      [1, 16, 160, 160] -> [1, 8, 160, 160]  n192
+    0.257 ms    204.1 GMAC/s  conv 1x1 s1 g1 silu +res                 [1, 128, 80, 80] -> [1, 64, 80, 80]  n447
+    0.256 ms    102.2 GMAC/s  conv 1x1 s1 g1 silu                      [1, 32, 160, 160] -> [1, 32, 160, 160]  n186
+    0.243 ms    168.5 GMAC/s  conv 1x1 s1 g1 sigmoid                   [1, 80, 80, 80] -> [1, 80, 80, 80]  n609
+    0.238 ms    247.4 GMAC/s  conv 3x3 s2 g1 silu                      [1, 128, 40, 40] -> [1, 128, 20, 20]  n501
+    0.231 ms    127.9 GMAC/s  conv 3x3 s1 g1 silu +res                 [1, 8, 160, 160] -> [1, 16, 160, 160]  n196
+    0.226 ms    260.6 GMAC/s  conv 3x3 s2 g1 silu                      [1, 64, 80, 80] -> [1, 64, 40, 40]  n471
+### 2026-12-16 00:42:14 research\families\prof_layers.py yolo12n --json research\families\results\prof_yolo12n_q8_yfam.json
+WARNING This model has no one-to-one head; using one-to-many outputs.
+YOLOv12n summary (fused): 159 layers, 2,590,824 parameters, 0 gradients, 7.5 GFLOPs
+  next(self.gen)
+yolo12n_q8_prof: total 24.154 ms (1 thread), MACs 3.696 G
+    8.459 ms   35.0%  conv dense 3x3 int8
+    6.801 ms   28.2%  conv dense 1x1 int8
+    3.823 ms   15.8%  matmul
+    2.990 ms   12.4%  softmax
+    1.374 ms    5.7%  conv grouped/dw 7x7
+    0.352 ms    1.5%  conv grouped/dw 3x3
+    0.284 ms    1.2%  cat
+    0.055 ms    0.2%  copy
+    0.015 ms    0.1%  binary
+top nodes:
+    0.874 ms    270.0 GMAC/s  conv 3x3 s1 g1 silu                      [1, 64, 80, 80] -> [1, 64, 80, 80]  n1010
+    0.858 ms    274.9 GMAC/s  conv 3x3 s2 g1 silu                      [1, 64, 160, 160] -> [1, 64, 80, 80]  n274
+    0.846 ms    278.9 GMAC/s  conv 3x3 s1 g1 silu                      [1, 64, 80, 80] -> [1, 64, 80, 80]  n1014
+    0.825 ms    285.9 GMAC/s  conv 3x3 s2 g1 silu                      [1, 128, 80, 80] -> [1, 128, 40, 40]  n302
+    0.792 ms     55.9 GMAC/s  conv 3x3 s2 g1 silu                      [1, 3, 640, 640] -> [1, 16, 320, 320]  n242
+    0.642 ms    122.5 GMAC/s  conv 1x1 s1 g1 silu                      [1, 48, 160, 160] -> [1, 64, 160, 160]  n270
+    0.559 ms    211.1 GMAC/s  conv 3x3 s2 g1 silu                      [1, 16, 320, 320] -> [1, 32, 160, 160]  n246
+    0.518 ms      0.0 GMAC/s  softmax                                  [4, 2, 400, 400] -> [4, 2, 400, 400]  n335
+    0.499 ms      0.0 GMAC/s  softmax                                  [4, 2, 400, 400] -> [4, 2, 400, 400]  n398
+    0.494 ms      0.0 GMAC/s  softmax                                  [4, 2, 400, 400] -> [4, 2, 400, 400]  n524
+    0.492 ms      0.0 GMAC/s  softmax                                  [4, 2, 400, 400] -> [4, 2, 400, 400]  n461
+    0.470 ms    251.2 GMAC/s  conv 3x3 s2 g1 silu                      [1, 128, 40, 40] -> [1, 256, 20, 20]  n568
+    0.428 ms     95.7 GMAC/s  matmul                                   [4, 2, 32, 400] -> [4, 2, 32, 400]  n339
+    0.419 ms     97.7 GMAC/s  matmul                                   [4, 2, 32, 400] -> [4, 2, 32, 400]  n465
+    0.417 ms    282.6 GMAC/s  conv 3x3 s1 g1 silu                      [1, 128, 40, 40] -> [1, 64, 40, 40]  n1022
+    0.417 ms    188.7 GMAC/s  conv 1x1 s1 g1 silu                      [1, 96, 80, 80] -> [1, 128, 80, 80]  n298
+    0.404 ms    101.4 GMAC/s  matmul                                   [4, 2, 32, 400] -> [4, 2, 32, 400]  n402
+    0.402 ms    102.0 GMAC/s  matmul                                   [4, 2, 32, 400] -> [4, 2, 32, 400]  n528
+    0.380 ms      0.0 GMAC/s  softmax                                  [1, 16, 4, 8400] -> [1, 16, 4, 8400]  n1157
+    0.311 ms    131.8 GMAC/s  matmul                                   [4, 2, 400, 32] -> [4, 2, 400, 400]  n522
+### 2026-12-16 00:50:10 research\families\prof_layers.py yolo26n --json research\families\results\prof_yolo26n_q8_yfam.json
+YOLO26n summary (fused): 122 layers, 2,408,932 parameters, 0 gradients, 5.5 GFLOPs
+  next(self.gen)
+yolo26n_q8_prof: total 13.726 ms (1 thread), MACs 2.662 G
+    6.852 ms   49.9%  conv dense 3x3 int8
+    5.805 ms   42.3%  conv dense 1x1 int8
+    0.421 ms    3.1%  conv grouped/dw 3x3
+    0.308 ms    2.2%  matmul
+    0.154 ms    1.1%  softmax
+    0.084 ms    0.6%  maxpool
+    0.047 ms    0.3%  reduce_max
+    0.025 ms    0.2%  head_topk
+    0.014 ms    0.1%  topk
+    0.006 ms    0.0%  copy
+    0.005 ms    0.0%  box_decode_gather
+    0.004 ms    0.0%  cat
+    0.001 ms    0.0%  binary
+    0.000 ms    0.0%  cast
+    0.000 ms    0.0%  gather
+top nodes:
+    0.849 ms    278.0 GMAC/s  conv 3x3 s2 g1 silu                      [1, 64, 160, 160] -> [1, 64, 80, 80]  n239
+    0.824 ms    286.2 GMAC/s  conv 3x3 s2 g1 silu                      [1, 128, 80, 80] -> [1, 128, 40, 40]  n267
+    0.783 ms     56.5 GMAC/s  conv 3x3 s2 g1 silu                      [1, 3, 640, 640] -> [1, 16, 320, 320]  n207
+    0.645 ms    121.9 GMAC/s  conv 1x1 s1 g1 silu                      [1, 48, 160, 160] -> [1, 64, 160, 160]  n235
+    0.558 ms    211.6 GMAC/s  conv 3x3 s2 g1 silu                      [1, 16, 320, 320] -> [1, 32, 160, 160]  n211
+    0.483 ms    244.2 GMAC/s  conv 3x3 s2 g1 silu                      [1, 128, 40, 40] -> [1, 256, 20, 20]  n319
+    0.414 ms    190.1 GMAC/s  conv 1x1 s1 g1 silu                      [1, 96, 80, 80] -> [1, 128, 80, 80]  n263
+    0.282 ms    145.2 GMAC/s  conv 1x1 s1 g1 silu                      [1, 80, 80, 80] -> [1, 80, 80, 80]  n725
+    0.274 ms     95.6 GMAC/s  conv 1x1 s1 g1 silu                      [1, 32, 160, 160] -> [1, 32, 160, 160]  n215
+    0.264 ms    111.8 GMAC/s  conv 3x3 s1 g1 silu                      [1, 16, 160, 160] -> [1, 8, 160, 160]  n221
+    0.255 ms    115.5 GMAC/s  conv 3x3 s1 g1 silu +res                 [1, 8, 160, 160] -> [1, 16, 160, 160]  n225
+    0.250 ms    209.8 GMAC/s  conv 1x1 s1 g1 silu +res                 [1, 128, 80, 80] -> [1, 64, 80, 80]  n500
+    0.246 ms    239.4 GMAC/s  conv 3x3 s1 g1 silu                      [1, 64, 80, 80] -> [1, 16, 80, 80]  n675
+    0.238 ms    247.8 GMAC/s  conv 3x3 s2 g1 silu                      [1, 128, 40, 40] -> [1, 128, 20, 20]  n602
+    0.228 ms    258.9 GMAC/s  conv 3x3 s2 g1 silu                      [1, 64, 80, 80] -> [1, 64, 40, 40]  n548
+    0.219 ms    179.7 GMAC/s  conv 1x1 s1 g1 silu                      [1, 96, 80, 80] -> [1, 64, 80, 80]  n544
+    0.217 ms    150.9 GMAC/s  conv 1x1 s1 g1 silu                      [1, 64, 80, 80] -> [1, 80, 80, 80]  n717
+    0.206 ms    254.6 GMAC/s  conv 1x1 s1 g1 silu +res                 [1, 512, 20, 20] -> [1, 256, 20, 20]  n381
+    0.169 ms    233.3 GMAC/s  conv 1x1 s1 g1 silu                      [1, 192, 40, 40] -> [1, 128, 40, 40]  n598
+    0.167 ms    235.0 GMAC/s  conv 1x1 s1 g1 silu                      [1, 192, 40, 40] -> [1, 128, 40, 40]  n554

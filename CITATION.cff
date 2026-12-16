@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this software or its data, please cite the paper."
-title: "FPQ: Lean-checked int8 inference for YOLO26 on CPUs"
+title: "FPQ: Lean-checked int8 inference for the YOLO family on CPUs"
 type: software
-version: 1.0.0
-date-released: 2026-12-14
+version: 1.1.0
+date-released: 2026-12-15
 license: Apache-2.0
 repository-code: "https://github.com/salience-networks/fpq"
 authors:
@@ -20,7 +20,7 @@ keywords:
 preferred-citation:
   type: article
   status: preprint
-  title: "FPQ: Lean-Checked Int8 Inference for YOLO26 on CPUs. Floor-pinned quantize-once grids, accelerations with proofs, and multiplication lower bounds for convolution on 8-bit multipliers"
+  title: "FPQ: Lean-Checked Int8 Inference for the YOLO Family on CPUs. A study of 21 detectors from seven generations, YOLOv5u to YOLO26, with floor-pinned quantize-once grids and proofs of the integer arithmetic"
   authors:
     - family-names: Diwangan
       given-names: Jession

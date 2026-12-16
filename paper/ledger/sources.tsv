@@ -79,3 +79,6 @@ S-77	T2	preprint	2019	Searching for MobileNetV3	arXiv (ICCV 2019 per the record)
 S-78	T1	conference	2019	EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks	ICML 2019	arxiv:1905.11946	abstract	cited
 S-79	T2	preprint	2022	A ConvNet for the 2020s	arXiv (CVPR 2022 per the record)	arxiv:2201.03545	abstract	cited
 S-80	T3	documentation	2026	Models and pre-trained weights (Torchvision 0.29 documentation)	PyTorch documentation	url:https://docs.pytorch.org/vision/stable/models.html	full	cited
+S-81	T3	documentation	2026	YOLOv9: A Leap Forward in Object Detection Technology	Ultralytics documentation	url:https://docs.ultralytics.com/models/yolov9/	full	cited
+S-82	T3	documentation	2026	YOLOv10: Real-Time End-to-End Object Detection (model page)	Ultralytics documentation	url:https://docs.ultralytics.com/models/yolov10/	full	cited
+S-83	T3	documentation	2026	YOLO12: Attention-Centric Object Detection (model page)	Ultralytics documentation	url:https://docs.ultralytics.com/models/yolo12/	full	cited

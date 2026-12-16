@@ -1,0 +1,126 @@
+### 2026-12-14 06:09:14 yolov5nu: band_check rc=0 (4 s)
+ 1 threads  yolov5nu_q8_band.dll               40/40 inputs bit-identical; bands found as expected on 40/40
+ 8 threads  yolov5nu_q8_band.dll               40/40 inputs bit-identical; bands found as expected on 40/40
+ALL OK
+
+
+### 2026-12-14 06:10:29 yolov8n: band_check rc=0 (4 s)
+ 1 threads  yolov8n_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40
+ 8 threads  yolov8n_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40
+ALL OK
+
+
+### 2026-12-14 06:12:18 yolov9t: band_check rc=0 (5 s)
+ 1 threads  yolov9t_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40
+ 8 threads  yolov9t_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40
+ALL OK
+
+
+### 2026-12-14 06:13:55 yolov10n: band_check rc=0 (4 s)
+ 1 threads  yolov10n_q8_band.dll               40/40 inputs bit-identical; bands found as expected on 40/40
+ 8 threads  yolov10n_q8_band.dll               40/40 inputs bit-identical; bands found as expected on 40/40
+ALL OK
+
+
+### 2026-12-14 06:15:30 yolo11n: band_check rc=0 (4 s)
+ 1 threads  yolo11n_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40
+ 8 threads  yolo11n_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40
+ALL OK
+
+
+### 2026-12-14 06:17:46 yolo12n: band_check rc=0 (5 s)
+ 1 threads  yolo12n_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40
+ 8 threads  yolo12n_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40
+ALL OK
+
+
+### 2026-12-14 06:19:31 yolo26n: band_check rc=0 (3 s)
+ 1 threads  yolo26n_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40
+ 8 threads  yolo26n_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40
+ALL OK
+
+
+### 2026-12-14 06:21:03 yolov5su: band_check rc=0 (7 s)
+ 1 threads  yolov5su_q8_band.dll               40/40 inputs bit-identical; bands found as expected on 40/40
+ 8 threads  yolov5su_q8_band.dll               40/40 inputs bit-identical; bands found as expected on 40/40
+ALL OK
+
+
+### 2026-12-14 06:22:27 yolov8s: band_check rc=0 (8 s)
+ 1 threads  yolov8s_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40
+ 8 threads  yolov8s_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40
+ALL OK
+
+
+### 2026-12-14 06:24:17 yolov9s: band_check rc=0 (8 s)
+ 1 threads  yolov9s_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40
+ 8 threads  yolov9s_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40
+ALL OK
+
+
+### 2026-12-14 06:25:59 yolov10s: band_check rc=0 (7 s)
+ 1 threads  yolov10s_q8_band.dll               40/40 inputs bit-identical; bands found as expected on 40/40
+ 8 threads  yolov10s_q8_band.dll               40/40 inputs bit-identical; bands found as expected on 40/40
+ALL OK
+
+
+### 2026-12-14 06:27:50 yolo11s: band_check rc=0 (7 s)
+ 1 threads  yolo11s_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40
+ 8 threads  yolo11s_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40
+ALL OK
+
+
+### 2026-12-14 06:30:03 yolo12s: band_check rc=0 (9 s)
+ 1 threads  yolo12s_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40
+ 8 threads  yolo12s_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40
+ALL OK
+
+
+### 2026-12-14 06:31:47 yolo26s: band_check rc=0 (7 s)
+ 1 threads  yolo26s_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40
+ 8 threads  yolo26s_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40
+ALL OK
+
+
+### 2026-12-14 06:33:35 yolov5mu: band_check rc=0 (15 s)
+ 1 threads  yolov5mu_q8_band.dll               40/40 inputs bit-identical; bands found as expected on 40/40
+ 8 threads  yolov5mu_q8_band.dll               40/40 inputs bit-identical; bands found as expected on 40/40
+ALL OK
+
+
+### 2026-12-14 06:35:25 yolov8m: band_check rc=0 (18 s)
+ 1 threads  yolov8m_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40
+ 8 threads  yolov8m_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40
+ALL OK
+
+
+### 2026-12-14 06:37:55 yolov9m: band_check rc=0 (18 s)
+ 1 threads  yolov9m_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40
+ 8 threads  yolov9m_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40
+ALL OK
+
+
+### 2026-12-14 06:40:08 yolov10m: band_check rc=0 (15 s)
+ 1 threads  yolov10m_q8_band.dll               40/40 inputs bit-identical; bands found as expected on 40/40
+ 8 threads  yolov10m_q8_band.dll               40/40 inputs bit-identical; bands found as expected on 40/40
+ALL OK
+
+
+### 2026-12-14 06:42:29 yolo11m: band_check rc=0 (15 s)
+ 1 threads  yolo11m_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40
+ 8 threads  yolo11m_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40
+ALL OK
+
+
+### 2026-12-14 06:45:23 yolo12m: band_check rc=0 (20 s)
+ 1 threads  yolo12m_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40
+ 8 threads  yolo12m_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40
+ALL OK
+
+
+### 2026-12-14 06:47:40 yolo26m: band_check rc=0 (15 s)
+ 1 threads  yolo26m_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40
+ 8 threads  yolo26m_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40
+ALL OK
+
+

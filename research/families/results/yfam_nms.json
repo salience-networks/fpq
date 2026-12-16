@@ -1,0 +1,467 @@
+{
+ "yolov5nu": {
+  "images": 100,
+  "reps": 5,
+  "cpu": 10,
+  "time": "2026-12-16T02:19:52",
+  "predict": {
+   "mean_ms": 0.38227199926041067,
+   "median_ms": 0.3173000004608184,
+   "p90_ms": 0.6424699909985067,
+   "candidates_mean": 35.35,
+   "kept_mean": 5.4,
+   "conf_thres": 0.25,
+   "iou_thres": 0.7,
+   "max_det": 300,
+   "multi_label": false
+  },
+  "val": {
+   "mean_ms": 14.037932999781333,
+   "median_ms": 8.20735000888817,
+   "p90_ms": 29.259300004923748,
+   "candidates_mean": 555.53,
+   "kept_mean": 195.89,
+   "conf_thres": 0.001,
+   "iou_thres": 0.7,
+   "max_det": 300,
+   "multi_label": true
+  },
+  "outside_cores_median": 2.6255,
+  "outside_cores_max": 4.565,
+  "outside_samples": 10
+ },
+ "yolov8n": {
+  "images": 100,
+  "reps": 5,
+  "cpu": 10,
+  "time": "2026-12-16T02:20:03",
+  "predict": {
+   "mean_ms": 0.4054819972952828,
+   "median_ms": 0.34374999813735485,
+   "p90_ms": 0.6681800354272132,
+   "candidates_mean": 39.82,
+   "kept_mean": 5.9,
+   "conf_thres": 0.25,
+   "iou_thres": 0.7,
+   "max_det": 300,
+   "multi_label": false
+  },
+  "val": {
+   "mean_ms": 12.444280000054277,
+   "median_ms": 8.075950026977807,
+   "p90_ms": 27.592910017119767,
+   "candidates_mean": 532.85,
+   "kept_mean": 185.35,
+   "conf_thres": 0.001,
+   "iou_thres": 0.7,
+   "max_det": 300,
+   "multi_label": true
+  },
+  "outside_cores_median": 1.943,
+  "outside_cores_max": 2.974,
+  "outside_samples": 9
+ },
+ "yolov9t": {
+  "images": 100,
+  "reps": 5,
+  "cpu": 10,
+  "time": "2026-12-16T02:20:14",
+  "predict": {
+   "mean_ms": 0.3986959980102256,
+   "median_ms": 0.3079499874729663,
+   "p90_ms": 0.6994900002609942,
+   "candidates_mean": 41.49,
+   "kept_mean": 5.69,
+   "conf_thres": 0.25,
+   "iou_thres": 0.7,
+   "max_det": 300,
+   "multi_label": false
+  },
+  "val": {
+   "mean_ms": 12.287778002792038,
+   "median_ms": 8.172600006219,
+   "p90_ms": 32.69051999086514,
+   "candidates_mean": 558.82,
+   "kept_mean": 189.62,
+   "conf_thres": 0.001,
+   "iou_thres": 0.7,
+   "max_det": 300,
+   "multi_label": true
+  },
+  "outside_cores_median": 2.117,
+  "outside_cores_max": 4.045,
+  "outside_samples": 9
+ },
+ "yolo11n": {
+  "images": 100,
+  "reps": 5,
+  "cpu": 10,
+  "time": "2026-12-16T02:20:24",
+  "predict": {
+   "mean_ms": 0.4093349992763251,
+   "median_ms": 0.3436499973759055,
+   "p90_ms": 0.698769994778559,
+   "candidates_mean": 41.82,
+   "kept_mean": 5.98,
+   "conf_thres": 0.25,
+   "iou_thres": 0.7,
+   "max_det": 300,
+   "multi_label": false
+  },
+  "val": {
+   "mean_ms": 11.344870999455452,
+   "median_ms": 7.254100026329979,
+   "p90_ms": 26.882870018016586,
+   "candidates_mean": 500.44,
+   "kept_mean": 174.62,
+   "conf_thres": 0.001,
+   "iou_thres": 0.7,
+   "max_det": 300,
+   "multi_label": true
+  },
+  "outside_cores_median": 1.9049999999999998,
+  "outside_cores_max": 3.6579999999999995,
+  "outside_samples": 9
+ },
+ "yolo12n": {
+  "images": 100,
+  "reps": 5,
+  "cpu": 10,
+  "time": "2026-12-16T02:20:34",
+  "predict": {
+   "mean_ms": 0.4038790031336248,
+   "median_ms": 0.3465000190772116,
+   "p90_ms": 0.6416200252715502,
+   "candidates_mean": 41.82,
+   "kept_mean": 5.74,
+   "conf_thres": 0.25,
+   "iou_thres": 0.7,
+   "max_det": 300,
+   "multi_label": false
+  },
+  "val": {
+   "mean_ms": 10.64769700053148,
+   "median_ms": 6.602250010473654,
+   "p90_ms": 27.179909974802314,
+   "candidates_mean": 466.68,
+   "kept_mean": 162.74,
+   "conf_thres": 0.001,
+   "iou_thres": 0.7,
+   "max_det": 300,
+   "multi_label": true
+  },
+  "outside_cores_median": 1.9670000000000005,
+  "outside_cores_max": 3.977000000000001,
+  "outside_samples": 9
+ },
+ "yolov5su": {
+  "images": 100,
+  "reps": 5,
+  "cpu": 10,
+  "time": "2026-12-16T02:20:47",
+  "predict": {
+   "mean_ms": 0.43928899918682873,
+   "median_ms": 0.34585001412779093,
+   "p90_ms": 0.7782700180541727,
+   "candidates_mean": 46.73,
+   "kept_mean": 6.71,
+   "conf_thres": 0.25,
+   "iou_thres": 0.7,
+   "max_det": 300,
+   "multi_label": false
+  },
+  "val": {
+   "mean_ms": 8.957553998334333,
+   "median_ms": 5.144750000908971,
+   "p90_ms": 21.34434999316,
+   "candidates_mean": 443.99,
+   "kept_mean": 151.96,
+   "conf_thres": 0.001,
+   "iou_thres": 0.7,
+   "max_det": 300,
+   "multi_label": true
+  },
+  "outside_cores_median": 2.132,
+  "outside_cores_max": 5.245,
+  "outside_samples": 10
+ },
+ "yolov8s": {
+  "images": 100,
+  "reps": 5,
+  "cpu": 10,
+  "time": "2026-12-16T02:20:58",
+  "predict": {
+   "mean_ms": 0.4745140002341941,
+   "median_ms": 0.3845000173896551,
+   "p90_ms": 0.8293300168588759,
+   "candidates_mean": 51.77,
+   "kept_mean": 7.52,
+   "conf_thres": 0.25,
+   "iou_thres": 0.7,
+   "max_det": 300,
+   "multi_label": false
+  },
+  "val": {
+   "mean_ms": 8.42216500081122,
+   "median_ms": 5.027050006901845,
+   "p90_ms": 21.03862001677046,
+   "candidates_mean": 430.59,
+   "kept_mean": 145.99,
+   "conf_thres": 0.001,
+   "iou_thres": 0.7,
+   "max_det": 300,
+   "multi_label": true
+  },
+  "outside_cores_median": 1.9954999999999998,
+  "outside_cores_max": 4.486000000000001,
+  "outside_samples": 10
+ },
+ "yolov9s": {
+  "images": 100,
+  "reps": 5,
+  "cpu": 10,
+  "time": "2026-12-16T02:21:10",
+  "predict": {
+   "mean_ms": 0.4495569987921044,
+   "median_ms": 0.3820500278379768,
+   "p90_ms": 0.7817200152203441,
+   "candidates_mean": 55.11,
+   "kept_mean": 6.78,
+   "conf_thres": 0.25,
+   "iou_thres": 0.7,
+   "max_det": 300,
+   "multi_label": false
+  },
+  "val": {
+   "mean_ms": 8.2416070002364,
+   "median_ms": 5.087199999252334,
+   "p90_ms": 21.975149982608855,
+   "candidates_mean": 446.53,
+   "kept_mean": 146.3,
+   "conf_thres": 0.001,
+   "iou_thres": 0.7,
+   "max_det": 300,
+   "multi_label": true
+  },
+  "outside_cores_median": 2.1050000000000004,
+  "outside_cores_max": 4.7219999999999995,
+  "outside_samples": 11
+ },
+ "yolo11s": {
+  "images": 100,
+  "reps": 5,
+  "cpu": 10,
+  "time": "2026-12-16T02:21:21",
+  "predict": {
+   "mean_ms": 0.4530470015015453,
+   "median_ms": 0.361250014975667,
+   "p90_ms": 0.7359300041571261,
+   "candidates_mean": 51.12,
+   "kept_mean": 6.89,
+   "conf_thres": 0.25,
+   "iou_thres": 0.7,
+   "max_det": 300,
+   "multi_label": false
+  },
+  "val": {
+   "mean_ms": 8.124438000959344,
+   "median_ms": 4.442800011020154,
+   "p90_ms": 20.606029982445776,
+   "candidates_mean": 417.88,
+   "kept_mean": 141.03,
+   "conf_thres": 0.001,
+   "iou_thres": 0.7,
+   "max_det": 300,
+   "multi_label": true
+  },
+  "outside_cores_median": 2.0570000000000004,
+  "outside_cores_max": 8.585,
+  "outside_samples": 9
+ },
+ "yolo12s": {
+  "images": 100,
+  "reps": 5,
+  "cpu": 10,
+  "time": "2026-12-16T02:21:33",
+  "predict": {
+   "mean_ms": 0.42604500078596175,
+   "median_ms": 0.3453000099398196,
+   "p90_ms": 0.7592900132294744,
+   "candidates_mean": 49.61,
+   "kept_mean": 6.26,
+   "conf_thres": 0.25,
+   "iou_thres": 0.7,
+   "max_det": 300,
+   "multi_label": false
+  },
+  "val": {
+   "mean_ms": 6.794857997447252,
+   "median_ms": 3.2289499940816313,
+   "p90_ms": 20.71897998685018,
+   "candidates_mean": 374.42,
+   "kept_mean": 122.39,
+   "conf_thres": 0.001,
+   "iou_thres": 0.7,
+   "max_det": 300,
+   "multi_label": true
+  },
+  "outside_cores_median": 2.0505,
+  "outside_cores_max": 11.015,
+  "outside_samples": 10
+ },
+ "yolov5mu": {
+  "images": 100,
+  "reps": 5,
+  "cpu": 10,
+  "time": "2026-12-16T02:21:50",
+  "predict": {
+   "mean_ms": 0.4664679983397946,
+   "median_ms": 0.38240000139921904,
+   "p90_ms": 0.8022099907975644,
+   "candidates_mean": 54.98,
+   "kept_mean": 7.16,
+   "conf_thres": 0.25,
+   "iou_thres": 0.7,
+   "max_det": 300,
+   "multi_label": false
+  },
+  "val": {
+   "mean_ms": 7.345741999452002,
+   "median_ms": 4.190699983155355,
+   "p90_ms": 19.31192000047305,
+   "candidates_mean": 416.44,
+   "kept_mean": 132.81,
+   "conf_thres": 0.001,
+   "iou_thres": 0.7,
+   "max_det": 300,
+   "multi_label": true
+  },
+  "outside_cores_median": 2.0965,
+  "outside_cores_max": 7.021999999999999,
+  "outside_samples": 16
+ },
+ "yolov8m": {
+  "images": 100,
+  "reps": 5,
+  "cpu": 10,
+  "time": "2026-12-16T02:22:11",
+  "predict": {
+   "mean_ms": 0.47477700165472925,
+   "median_ms": 0.36555001861415803,
+   "p90_ms": 0.8083500200882556,
+   "candidates_mean": 57.92,
+   "kept_mean": 7.48,
+   "conf_thres": 0.25,
+   "iou_thres": 0.7,
+   "max_det": 300,
+   "multi_label": false
+  },
+  "val": {
+   "mean_ms": 6.701387001085095,
+   "median_ms": 3.7612500018440187,
+   "p90_ms": 17.533490003552302,
+   "candidates_mean": 394.68,
+   "kept_mean": 126.28,
+   "conf_thres": 0.001,
+   "iou_thres": 0.7,
+   "max_det": 300,
+   "multi_label": true
+  },
+  "outside_cores_median": 2.2660000000000005,
+  "outside_cores_max": 4.548,
+  "outside_samples": 18
+ },
+ "yolov9m": {
+  "images": 100,
+  "reps": 5,
+  "cpu": 10,
+  "time": "2026-12-16T02:22:31",
+  "predict": {
+   "mean_ms": 0.48270600265823305,
+   "median_ms": 0.39064997690729797,
+   "p90_ms": 0.8425800129771233,
+   "candidates_mean": 60.58,
+   "kept_mean": 7.45,
+   "conf_thres": 0.25,
+   "iou_thres": 0.7,
+   "max_det": 300,
+   "multi_label": false
+  },
+  "val": {
+   "mean_ms": 6.304811998270452,
+   "median_ms": 3.6126499762758613,
+   "p90_ms": 16.19586999877356,
+   "candidates_mean": 390.66,
+   "kept_mean": 121.69,
+   "conf_thres": 0.001,
+   "iou_thres": 0.7,
+   "max_det": 300,
+   "multi_label": true
+  },
+  "outside_cores_median": 2.3160000000000003,
+  "outside_cores_max": 4.36,
+  "outside_samples": 18
+ },
+ "yolo11m": {
+  "images": 100,
+  "reps": 5,
+  "cpu": 10,
+  "time": "2026-12-16T02:22:48",
+  "predict": {
+   "mean_ms": 0.4637340019689873,
+   "median_ms": 0.38010001298971474,
+   "p90_ms": 0.8489400031976402,
+   "candidates_mean": 56.89,
+   "kept_mean": 7.16,
+   "conf_thres": 0.25,
+   "iou_thres": 0.7,
+   "max_det": 300,
+   "multi_label": false
+  },
+  "val": {
+   "mean_ms": 5.815929003874771,
+   "median_ms": 3.25585002428852,
+   "p90_ms": 14.368129975628129,
+   "candidates_mean": 361.76,
+   "kept_mean": 115.99,
+   "conf_thres": 0.001,
+   "iou_thres": 0.7,
+   "max_det": 300,
+   "multi_label": true
+  },
+  "outside_cores_median": 2.024,
+  "outside_cores_max": 4.102,
+  "outside_samples": 15
+ },
+ "yolo12m": {
+  "images": 100,
+  "reps": 5,
+  "cpu": 10,
+  "time": "2026-12-16T02:23:08",
+  "predict": {
+   "mean_ms": 0.460780001594685,
+   "median_ms": 0.34925001091323793,
+   "p90_ms": 0.834160001249984,
+   "candidates_mean": 56.95,
+   "kept_mean": 7.11,
+   "conf_thres": 0.25,
+   "iou_thres": 0.7,
+   "max_det": 300,
+   "multi_label": false
+  },
+  "val": {
+   "mean_ms": 5.133946996065788,
+   "median_ms": 2.449699997669086,
+   "p90_ms": 12.253390043042614,
+   "candidates_mean": 339.1,
+   "kept_mean": 101.85,
+   "conf_thres": 0.001,
+   "iou_thres": 0.7,
+   "max_det": 300,
+   "multi_label": true
+  },
+  "outside_cores_median": 1.9585000000000004,
+  "outside_cores_max": 4.255999999999999,
+  "outside_samples": 18
+ }
+}

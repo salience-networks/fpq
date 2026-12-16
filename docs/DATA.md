@@ -5,9 +5,9 @@ accuracy numbers yourself without building anything.
 
 ## In the repository
 
-All files are the raw records the paper's numbers come from, written while the work ran (December 11-13, 2026).
+All files are the raw records the paper's numbers come from, written while the work ran (December 11-14, 2026).
 
-### `research/results/`: YOLO26 detection (Sections 3-7 of the paper)
+### `research/results/`: YOLO26 detection (Sections 3-6 and 8 of the paper)
 
 | File | What it records |
 |---|---|
@@ -26,12 +26,29 @@ All files are the raw records the paper's numbers come from, written while the w
 | `yolo26n_layers.json` | YOLO26n's layers with shapes and multiply-accumulate counts |
 | `tasks_*.jsonl`, `task_val*.jsonl`, `*_summary.md` | the seven task variants at five scales (Section 8): builds, latency sweep, accuracy sweep, fp32 references, street-scene fidelity, checkpoint manifest |
 
-### `research/families/results/`: older YOLO detectors and ImageNet classifiers (Section 9)
+### `research/families/results/`: the YOLO family (Section 7) and the ImageNet classifiers (Appendix D)
 
-`builds.jsonl` (build checks), `task_val.jsonl` (COCO), `imagenet.jsonl` and per-image `imagenet_*.npz`
-(ImageNetV2), `bench.jsonl` (latency), `bench_contended.jsonl` (the run under outside load, discarded),
+The YOLO-family study (December 14, 21 detectors):
+
+| File | What it records |
+|---|---|
+| `task_val.jsonl` | COCO val2017 accuracy of every engine, tags `fam_<stem>_<engine>`: `ort` (ONNX Runtime fp32, the reference), `q8` (FPQ int8), `ortq` (ONNX Runtime static int8), `ovq` (OpenVINO + NNCF int8), `ortg` (the control: ONNX Runtime static int8 with FPQ's weights) |
+| `bench.jsonl` | latency of the seven engines at 1 and 8 threads, labels `yfam_sweep_<group>`, with the outside load measured during each run |
+| `builds.jsonl` | build checks of the FPQ libraries and their band variants |
+| `yfam_census.json` | multiply-adds by class, heads, attention blocks, band reach and skipped work per model |
+| `yfam_passes.json` | the compiler log lines that name a rewrite or plan, per model |
+| `yfam_band_check.txt`, `yfam_band_bench.txt` | band variants against the default builds, bit for bit, and their timing |
+| `prof_<stem>_q8_yfam.json` | per-node profiles of the n models at 1 thread |
+| `yfam_nms.json` | the cost of NMS after the network, for the five generations that need it |
+| `certs/` | per-model certificate data (`<stem>_q8.cert.jsonl`) and their bounds (`summary.json`) |
+| `yfam_logs/` | console output of every quantize and score job |
+| `yfam_summary.md`, `yfam_tables.tex`, `yfam_numbers.json` | the tables and numbers built from the records (`yfam_summary.py`, `yfam_tex.py`) |
+
+The earlier study (December 13; 12 older detectors at n and s, and the classifiers): `imagenet.jsonl` and
+per-image `imagenet_*.npz` (ImageNetV2), `bench_contended.jsonl` (the run under outside load, discarded),
 `prof_*_q8.json` (per-layer profiles), and the tables built from them: `summary.md`, `agreement.md`,
-`tile_waste.md`, `model_info.json`, `conv_counts.json`. `logs/` holds the console output of the runs.
+`tile_waste.md`, `model_info.json`, `conv_counts.json`. `logs/` holds the console output of its runs; its COCO
+and latency records are the `fam_*` entries of `task_val.jsonl` and `bench.jsonl` without the `yfam` label.
 
 ### `docs/reports/` and `paper/ledger/`
 
@@ -85,4 +102,6 @@ reproduce their recorded mAP50-95 to within 1.1e-16.
   lists the dataset sources.
 - **Predictions of the task and family studies.** Only their metrics are recorded (`research/results/task_val*.jsonl`,
   `research/families/results/`).
+- **The baselines' int8 models** (`artifacts/ort_fam/`, `artifacts/ov_fam/`), derived from the checkpoints like the
+  compiled libraries; `research/families/yfam_pipeline.py` rebuilds them.
 - **Regenerable intermediates**, such as the 200 letterboxed inputs of the timing runs (`research/band_inputs.py`).

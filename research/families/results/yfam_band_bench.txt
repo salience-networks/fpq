@@ -1,0 +1,841 @@
+### 2026-12-14 08:24:56 research\band_bench.py 1 3 artifacts\families\yolov5nu_q8\yolov5nu_q8.dll artifacts\families\yolov5nu_q8_band\yolov5nu_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+1 threads, 100 images x 3 passes, chunks of 10: 26/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.60, max 11.26); waited 13 s of 26 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov5nu_q8.dll  17.935 ms  yolov5nu_q8_band.dll  16.904 ms  | B - A: mean -1.031 ms (-5.7%), median -1.102
+    landscape (pad rows)      75 images:  yolov5nu_q8.dll  17.936 ms  yolov5nu_q8_band.dll  16.572 ms  | B - A: mean -1.364 ms (-7.6%), median -1.499
+    portrait (pad columns)    22 images:  yolov5nu_q8.dll  17.931 ms  yolov5nu_q8_band.dll  17.901 ms  | B - A: mean -0.030 ms (-0.2%), median -0.030
+    square (no padding)        3 images:  yolov5nu_q8.dll  17.941 ms  yolov5nu_q8_band.dll  17.897 ms  | B - A: mean -0.044 ms (-0.2%), median -0.022
+      pad rows   1- 59:   1 images, A  17.949 ms, B - A -0.199 ms (-1.1%)
+      pad rows  60-119:   1 images, A  17.932 ms, B - A -0.596 ms (-3.3%)
+      pad rows 120-199:  31 images, A  17.944 ms, B - A -1.089 ms (-6.1%)
+      pad rows 200-640:  42 images, A  17.930 ms, B - A -1.613 ms (-9.0%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov5nu_q8.dll  17.931 ms  yolov5nu_q8_band.dll  16.904 ms  | B - A: mean -1.027 ms (-5.7%), median -1.087
+    landscape (pad rows)      75 images:  yolov5nu_q8.dll  17.931 ms  yolov5nu_q8_band.dll  16.572 ms  | B - A: mean -1.360 ms (-7.6%), median -1.499
+    portrait (pad columns)    22 images:  yolov5nu_q8.dll  17.930 ms  yolov5nu_q8_band.dll  17.901 ms  | B - A: mean -0.029 ms (-0.2%), median -0.030
+    square (no padding)        3 images:  yolov5nu_q8.dll  17.941 ms  yolov5nu_q8_band.dll  17.897 ms  | B - A: mean -0.044 ms (-0.2%), median -0.022
+      pad rows   1- 59:   1 images, A  17.949 ms, B - A -0.199 ms (-1.1%)
+      pad rows  60-119:   1 images, A  17.932 ms, B - A -0.596 ms (-3.3%)
+      pad rows 120-199:  31 images, A  17.936 ms, B - A -1.082 ms (-6.0%)
+      pad rows 200-640:  42 images, A  17.927 ms, B - A -1.610 ms (-9.0%)
+### 2026-12-14 08:33:46 research\band_bench.py 8 3 artifacts\families\yolov5nu_q8\yolov5nu_q8.dll artifacts\families\yolov5nu_q8_band\yolov5nu_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+8 threads, 100 images x 3 passes, chunks of 10: 26/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.53, max 3.40); waited 12 s of 15 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov5nu_q8.dll   2.558 ms  yolov5nu_q8_band.dll   2.455 ms  | B - A: mean -0.103 ms (-4.0%), median -0.116
+    landscape (pad rows)      75 images:  yolov5nu_q8.dll   2.558 ms  yolov5nu_q8_band.dll   2.420 ms  | B - A: mean -0.138 ms (-5.4%), median -0.143
+    portrait (pad columns)    22 images:  yolov5nu_q8.dll   2.556 ms  yolov5nu_q8_band.dll   2.564 ms  | B - A: mean +0.008 ms (+0.3%), median +0.009
+    square (no padding)        3 images:  yolov5nu_q8.dll   2.558 ms  yolov5nu_q8_band.dll   2.539 ms  | B - A: mean -0.019 ms (-0.7%), median -0.012
+      pad rows   1- 59:   1 images, A   2.541 ms, B - A -0.005 ms (-0.2%)
+      pad rows  60-119:   1 images, A   2.549 ms, B - A -0.068 ms (-2.7%)
+      pad rows 120-199:  31 images, A   2.557 ms, B - A -0.103 ms (-4.0%)
+      pad rows 200-640:  42 images, A   2.559 ms, B - A -0.169 ms (-6.6%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov5nu_q8.dll   2.554 ms  yolov5nu_q8_band.dll   2.450 ms  | B - A: mean -0.104 ms (-4.1%), median -0.116
+    landscape (pad rows)      75 images:  yolov5nu_q8.dll   2.554 ms  yolov5nu_q8_band.dll   2.413 ms  | B - A: mean -0.141 ms (-5.5%), median -0.141
+    portrait (pad columns)    22 images:  yolov5nu_q8.dll   2.555 ms  yolov5nu_q8_band.dll   2.563 ms  | B - A: mean +0.009 ms (+0.3%), median +0.009
+    square (no padding)        3 images:  yolov5nu_q8.dll   2.558 ms  yolov5nu_q8_band.dll   2.539 ms  | B - A: mean -0.019 ms (-0.7%), median -0.012
+      pad rows   1- 59:   1 images, A   2.541 ms, B - A -0.005 ms (-0.2%)
+      pad rows  60-119:   1 images, A   2.549 ms, B - A -0.068 ms (-2.7%)
+      pad rows 120-199:  31 images, A   2.553 ms, B - A -0.111 ms (-4.4%)
+      pad rows 200-640:  42 images, A   2.555 ms, B - A -0.167 ms (-6.6%)
+### 2026-12-14 08:35:05 research\band_bench.py 1 3 artifacts\families\yolov8n_q8\yolov8n_q8.dll artifacts\families\yolov8n_q8_band\yolov8n_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+1 threads, 100 images x 3 passes, chunks of 10: 27/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.59, max 9.76); waited 16 s of 29 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov8n_q8.dll  18.765 ms  yolov8n_q8_band.dll  17.908 ms  | B - A: mean -0.857 ms (-4.6%), median -0.928
+    landscape (pad rows)      75 images:  yolov8n_q8.dll  18.763 ms  yolov8n_q8_band.dll  17.616 ms  | B - A: mean -1.147 ms (-6.1%), median -1.240
+    portrait (pad columns)    22 images:  yolov8n_q8.dll  18.775 ms  yolov8n_q8_band.dll  18.780 ms  | B - A: mean +0.005 ms (+0.0%), median +0.019
+    square (no padding)        3 images:  yolov8n_q8.dll  18.749 ms  yolov8n_q8_band.dll  18.817 ms  | B - A: mean +0.067 ms (+0.4%), median +0.044
+      pad rows   1- 59:   1 images, A  18.759 ms, B - A -0.109 ms (-0.6%)
+      pad rows  60-119:   1 images, A  18.805 ms, B - A -0.533 ms (-2.8%)
+      pad rows 120-199:  31 images, A  18.761 ms, B - A -0.902 ms (-4.8%)
+      pad rows 200-640:  42 images, A  18.763 ms, B - A -1.367 ms (-7.3%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov8n_q8.dll  18.765 ms  yolov8n_q8_band.dll  17.906 ms  | B - A: mean -0.859 ms (-4.6%), median -0.928
+    landscape (pad rows)      75 images:  yolov8n_q8.dll  18.763 ms  yolov8n_q8_band.dll  17.614 ms  | B - A: mean -1.149 ms (-6.1%), median -1.244
+    portrait (pad columns)    22 images:  yolov8n_q8.dll  18.775 ms  yolov8n_q8_band.dll  18.777 ms  | B - A: mean +0.002 ms (+0.0%), median +0.017
+    square (no padding)        3 images:  yolov8n_q8.dll  18.749 ms  yolov8n_q8_band.dll  18.817 ms  | B - A: mean +0.067 ms (+0.4%), median +0.044
+      pad rows   1- 59:   1 images, A  18.759 ms, B - A -0.109 ms (-0.6%)
+      pad rows  60-119:   1 images, A  18.805 ms, B - A -0.533 ms (-2.8%)
+      pad rows 120-199:  31 images, A  18.761 ms, B - A -0.903 ms (-4.8%)
+      pad rows 200-640:  42 images, A  18.763 ms, B - A -1.371 ms (-7.3%)
+### 2026-12-14 08:38:04 research\band_bench.py 8 3 artifacts\families\yolov8n_q8\yolov8n_q8.dll artifacts\families\yolov8n_q8_band\yolov8n_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+8 threads, 100 images x 3 passes, chunks of 10: 27/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.51, max 4.71); waited 12 s of 15 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov8n_q8.dll   2.678 ms  yolov8n_q8_band.dll   2.591 ms  | B - A: mean -0.088 ms (-3.3%), median -0.105
+    landscape (pad rows)      75 images:  yolov8n_q8.dll   2.674 ms  yolov8n_q8_band.dll   2.554 ms  | B - A: mean -0.120 ms (-4.5%), median -0.128
+    portrait (pad columns)    22 images:  yolov8n_q8.dll   2.695 ms  yolov8n_q8_band.dll   2.702 ms  | B - A: mean +0.006 ms (+0.2%), median -0.007
+    square (no padding)        3 images:  yolov8n_q8.dll   2.668 ms  yolov8n_q8_band.dll   2.699 ms  | B - A: mean +0.031 ms (+1.2%), median +0.054
+      pad rows   1- 59:   1 images, A   2.716 ms, B - A -0.079 ms (-2.9%)
+      pad rows  60-119:   1 images, A   2.658 ms, B - A -0.042 ms (-1.6%)
+      pad rows 120-199:  31 images, A   2.671 ms, B - A -0.102 ms (-3.8%)
+      pad rows 200-640:  42 images, A   2.675 ms, B - A -0.137 ms (-5.1%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov8n_q8.dll   2.677 ms  yolov8n_q8_band.dll   2.586 ms  | B - A: mean -0.091 ms (-3.4%), median -0.106
+    landscape (pad rows)      75 images:  yolov8n_q8.dll   2.673 ms  yolov8n_q8_band.dll   2.548 ms  | B - A: mean -0.125 ms (-4.7%), median -0.129
+    portrait (pad columns)    22 images:  yolov8n_q8.dll   2.694 ms  yolov8n_q8_band.dll   2.698 ms  | B - A: mean +0.004 ms (+0.1%), median -0.011
+    square (no padding)        3 images:  yolov8n_q8.dll   2.652 ms  yolov8n_q8_band.dll   2.695 ms  | B - A: mean +0.043 ms (+1.6%), median +0.054
+      pad rows   1- 59:   1 images, A   2.716 ms, B - A -0.079 ms (-2.9%)
+      pad rows  60-119:   1 images, A   2.658 ms, B - A -0.042 ms (-1.6%)
+      pad rows 120-199:  31 images, A   2.670 ms, B - A -0.102 ms (-3.8%)
+      pad rows 200-640:  42 images, A   2.675 ms, B - A -0.145 ms (-5.4%)
+### 2026-12-14 08:39:22 research\band_bench.py 1 3 artifacts\families\yolov9t_q8\yolov9t_q8.dll artifacts\families\yolov9t_q8_band\yolov9t_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+1 threads, 100 images x 3 passes, chunks of 10: 28/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.48, max 7.32); waited 13 s of 28 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov9t_q8.dll  20.949 ms  yolov9t_q8_band.dll  20.461 ms  | B - A: mean -0.488 ms (-2.3%), median -0.594
+    landscape (pad rows)      75 images:  yolov9t_q8.dll  20.950 ms  yolov9t_q8_band.dll  20.288 ms  | B - A: mean -0.662 ms (-3.2%), median -0.651
+    portrait (pad columns)    22 images:  yolov9t_q8.dll  20.951 ms  yolov9t_q8_band.dll  20.986 ms  | B - A: mean +0.034 ms (+0.2%), median +0.034
+    square (no padding)        3 images:  yolov9t_q8.dll  20.925 ms  yolov9t_q8_band.dll  20.959 ms  | B - A: mean +0.034 ms (+0.2%), median +0.030
+      pad rows   1- 59:   1 images, A  20.907 ms, B - A -0.022 ms (-0.1%)
+      pad rows  60-119:   1 images, A  20.962 ms, B - A -0.391 ms (-1.9%)
+      pad rows 120-199:  31 images, A  20.933 ms, B - A -0.539 ms (-2.6%)
+      pad rows 200-640:  42 images, A  20.963 ms, B - A -0.775 ms (-3.7%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov9t_q8.dll  20.945 ms  yolov9t_q8_band.dll  20.457 ms  | B - A: mean -0.488 ms (-2.3%), median -0.596
+    landscape (pad rows)      75 images:  yolov9t_q8.dll  20.944 ms  yolov9t_q8_band.dll  20.283 ms  | B - A: mean -0.662 ms (-3.2%), median -0.657
+    portrait (pad columns)    22 images:  yolov9t_q8.dll  20.951 ms  yolov9t_q8_band.dll  20.982 ms  | B - A: mean +0.030 ms (+0.1%), median +0.027
+    square (no padding)        3 images:  yolov9t_q8.dll  20.925 ms  yolov9t_q8_band.dll  20.959 ms  | B - A: mean +0.034 ms (+0.2%), median +0.030
+      pad rows   1- 59:   1 images, A  20.907 ms, B - A -0.022 ms (-0.1%)
+      pad rows  60-119:   1 images, A  20.962 ms, B - A -0.391 ms (-1.9%)
+      pad rows 120-199:  31 images, A  20.933 ms, B - A -0.542 ms (-2.6%)
+      pad rows 200-640:  42 images, A  20.954 ms, B - A -0.771 ms (-3.7%)
+### 2026-12-14 08:41:34 research\band_bench.py 8 3 artifacts\families\yolov9t_q8\yolov9t_q8.dll artifacts\families\yolov9t_q8_band\yolov9t_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+8 threads, 100 images x 3 passes, chunks of 10: 25/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.47, max 7.31); waited 13 s of 16 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov9t_q8.dll   3.083 ms  yolov9t_q8_band.dll   3.042 ms  | B - A: mean -0.041 ms (-1.3%), median -0.042
+    landscape (pad rows)      75 images:  yolov9t_q8.dll   3.081 ms  yolov9t_q8_band.dll   3.025 ms  | B - A: mean -0.056 ms (-1.8%), median -0.060
+    portrait (pad columns)    22 images:  yolov9t_q8.dll   3.090 ms  yolov9t_q8_band.dll   3.092 ms  | B - A: mean +0.002 ms (+0.1%), median +0.014
+    square (no padding)        3 images:  yolov9t_q8.dll   3.080 ms  yolov9t_q8_band.dll   3.116 ms  | B - A: mean +0.037 ms (+1.2%), median +0.052
+      pad rows   1- 59:   1 images, A   3.077 ms, B - A -0.015 ms (-0.5%)
+      pad rows  60-119:   1 images, A   3.079 ms, B - A -0.035 ms (-1.1%)
+      pad rows 120-199:  31 images, A   3.075 ms, B - A -0.046 ms (-1.5%)
+      pad rows 200-640:  42 images, A   3.085 ms, B - A -0.065 ms (-2.1%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov9t_q8.dll   3.079 ms  yolov9t_q8_band.dll   3.035 ms  | B - A: mean -0.044 ms (-1.4%), median -0.051
+    landscape (pad rows)      75 images:  yolov9t_q8.dll   3.077 ms  yolov9t_q8_band.dll   3.016 ms  | B - A: mean -0.061 ms (-2.0%), median -0.060
+    portrait (pad columns)    22 images:  yolov9t_q8.dll   3.089 ms  yolov9t_q8_band.dll   3.090 ms  | B - A: mean +0.001 ms (+0.0%), median +0.014
+    square (no padding)        3 images:  yolov9t_q8.dll   3.064 ms  yolov9t_q8_band.dll   3.101 ms  | B - A: mean +0.038 ms (+1.2%), median +0.052
+      pad rows   1- 59:   1 images, A   3.077 ms, B - A -0.015 ms (-0.5%)
+      pad rows  60-119:   1 images, A   3.079 ms, B - A -0.035 ms (-1.1%)
+      pad rows 120-199:  31 images, A   3.071 ms, B - A -0.047 ms (-1.5%)
+      pad rows 200-640:  42 images, A   3.081 ms, B - A -0.073 ms (-2.4%)
+### 2026-12-14 08:43:50 research\band_bench.py 1 3 artifacts\families\yolov10n_q8\yolov10n_q8.dll artifacts\families\yolov10n_q8_band\yolov10n_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+1 threads, 100 images x 3 passes, chunks of 10: 27/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.38, max 9.34); waited 13 s of 25 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov10n_q8.dll  16.319 ms  yolov10n_q8_band.dll  15.496 ms  | B - A: mean -0.823 ms (-5.0%), median -0.923
+    landscape (pad rows)      75 images:  yolov10n_q8.dll  16.318 ms  yolov10n_q8_band.dll  15.222 ms  | B - A: mean -1.096 ms (-6.7%), median -1.184
+    portrait (pad columns)    22 images:  yolov10n_q8.dll  16.324 ms  yolov10n_q8_band.dll  16.318 ms  | B - A: mean -0.007 ms (-0.0%), median -0.012
+    square (no padding)        3 images:  yolov10n_q8.dll  16.311 ms  yolov10n_q8_band.dll  16.322 ms  | B - A: mean +0.011 ms (+0.1%), median +0.002
+      pad rows   1- 59:   1 images, A  16.280 ms, B - A -0.030 ms (-0.2%)
+      pad rows  60-119:   1 images, A  16.285 ms, B - A -0.443 ms (-2.7%)
+      pad rows 120-199:  31 images, A  16.319 ms, B - A -0.894 ms (-5.5%)
+      pad rows 200-640:  42 images, A  16.319 ms, B - A -1.286 ms (-7.9%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov10n_q8.dll  16.319 ms  yolov10n_q8_band.dll  15.496 ms  | B - A: mean -0.823 ms (-5.0%), median -0.923
+    landscape (pad rows)      75 images:  yolov10n_q8.dll  16.318 ms  yolov10n_q8_band.dll  15.222 ms  | B - A: mean -1.096 ms (-6.7%), median -1.184
+    portrait (pad columns)    22 images:  yolov10n_q8.dll  16.324 ms  yolov10n_q8_band.dll  16.318 ms  | B - A: mean -0.007 ms (-0.0%), median -0.012
+    square (no padding)        3 images:  yolov10n_q8.dll  16.311 ms  yolov10n_q8_band.dll  16.322 ms  | B - A: mean +0.011 ms (+0.1%), median +0.002
+      pad rows   1- 59:   1 images, A  16.280 ms, B - A -0.030 ms (-0.2%)
+      pad rows  60-119:   1 images, A  16.285 ms, B - A -0.443 ms (-2.7%)
+      pad rows 120-199:  31 images, A  16.319 ms, B - A -0.895 ms (-5.5%)
+      pad rows 200-640:  42 images, A  16.319 ms, B - A -1.286 ms (-7.9%)
+### 2026-12-14 08:50:13 research\band_bench.py 8 3 artifacts\families\yolov10n_q8\yolov10n_q8.dll artifacts\families\yolov10n_q8_band\yolov10n_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+8 threads, 100 images x 3 passes, chunks of 10: 23/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.55, max 5.21); waited 13 s of 16 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov10n_q8.dll   2.449 ms  yolov10n_q8_band.dll   2.382 ms  | B - A: mean -0.067 ms (-2.7%), median -0.075
+    landscape (pad rows)      75 images:  yolov10n_q8.dll   2.448 ms  yolov10n_q8_band.dll   2.357 ms  | B - A: mean -0.091 ms (-3.7%), median -0.095
+    portrait (pad columns)    22 images:  yolov10n_q8.dll   2.455 ms  yolov10n_q8_band.dll   2.455 ms  | B - A: mean +0.000 ms (+0.0%), median +0.005
+    square (no padding)        3 images:  yolov10n_q8.dll   2.436 ms  yolov10n_q8_band.dll   2.480 ms  | B - A: mean +0.043 ms (+1.8%), median +0.064
+      pad rows   1- 59:   1 images, A   2.450 ms, B - A -0.010 ms (-0.4%)
+      pad rows  60-119:   1 images, A   2.442 ms, B - A -0.040 ms (-1.6%)
+      pad rows 120-199:  31 images, A   2.440 ms, B - A -0.068 ms (-2.8%)
+      pad rows 200-640:  42 images, A   2.454 ms, B - A -0.111 ms (-4.5%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov10n_q8.dll   2.445 ms  yolov10n_q8_band.dll   2.370 ms  | B - A: mean -0.075 ms (-3.1%), median -0.082
+    landscape (pad rows)      75 images:  yolov10n_q8.dll   2.446 ms  yolov10n_q8_band.dll   2.342 ms  | B - A: mean -0.104 ms (-4.2%), median -0.101
+    portrait (pad columns)    22 images:  yolov10n_q8.dll   2.445 ms  yolov10n_q8_band.dll   2.451 ms  | B - A: mean +0.006 ms (+0.2%), median +0.005
+    square (no padding)        3 images:  yolov10n_q8.dll   2.436 ms  yolov10n_q8_band.dll   2.480 ms  | B - A: mean +0.043 ms (+1.8%), median +0.064
+      pad rows   1- 59:   1 images, A   2.450 ms, B - A -0.010 ms (-0.4%)
+      pad rows  60-119:   1 images, A   2.442 ms, B - A -0.040 ms (-1.6%)
+      pad rows 120-199:  31 images, A   2.439 ms, B - A -0.078 ms (-3.2%)
+      pad rows 200-640:  42 images, A   2.451 ms, B - A -0.126 ms (-5.1%)
+### 2026-12-14 08:59:02 research\band_bench.py 1 3 artifacts\families\yolo11n_q8\yolo11n_q8.dll artifacts\families\yolo11n_q8_band\yolo11n_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+1 threads, 100 images x 3 passes, chunks of 10: 26/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.58, max 10.00); waited 18 s of 30 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo11n_q8.dll  15.890 ms  yolo11n_q8_band.dll  14.971 ms  | B - A: mean -0.918 ms (-5.8%), median -1.081
+    landscape (pad rows)      75 images:  yolo11n_q8.dll  15.890 ms  yolo11n_q8_band.dll  14.638 ms  | B - A: mean -1.252 ms (-7.9%), median -1.335
+    portrait (pad columns)    22 images:  yolo11n_q8.dll  15.896 ms  yolo11n_q8_band.dll  15.971 ms  | B - A: mean +0.075 ms (+0.5%), median +0.064
+    square (no padding)        3 images:  yolo11n_q8.dll  15.837 ms  yolo11n_q8_band.dll  15.963 ms  | B - A: mean +0.126 ms (+0.8%), median +0.163
+      pad rows   1- 59:   1 images, A  15.914 ms, B - A -0.119 ms (-0.8%)
+      pad rows  60-119:   1 images, A  15.892 ms, B - A -0.522 ms (-3.3%)
+      pad rows 120-199:  31 images, A  15.899 ms, B - A -1.007 ms (-6.3%)
+      pad rows 200-640:  42 images, A  15.883 ms, B - A -1.477 ms (-9.3%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo11n_q8.dll  15.872 ms  yolo11n_q8_band.dll  14.971 ms  | B - A: mean -0.901 ms (-5.7%), median -1.045
+    landscape (pad rows)      75 images:  yolo11n_q8.dll  15.872 ms  yolo11n_q8_band.dll  14.638 ms  | B - A: mean -1.233 ms (-7.8%), median -1.303
+    portrait (pad columns)    22 images:  yolo11n_q8.dll  15.877 ms  yolo11n_q8_band.dll  15.969 ms  | B - A: mean +0.092 ms (+0.6%), median +0.064
+    square (no padding)        3 images:  yolo11n_q8.dll  15.837 ms  yolo11n_q8_band.dll  15.963 ms  | B - A: mean +0.126 ms (+0.8%), median +0.163
+      pad rows   1- 59:   1 images, A  15.914 ms, B - A -0.119 ms (-0.8%)
+      pad rows  60-119:   1 images, A  15.892 ms, B - A -0.522 ms (-3.3%)
+      pad rows 120-199:  31 images, A  15.890 ms, B - A -0.999 ms (-6.3%)
+      pad rows 200-640:  42 images, A  15.857 ms, B - A -1.450 ms (-9.1%)
+### 2026-12-14 09:00:40 research\band_bench.py 8 3 artifacts\families\yolo11n_q8\yolo11n_q8.dll artifacts\families\yolo11n_q8_band\yolo11n_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+8 threads, 100 images x 3 passes, chunks of 10: 27/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.59, max 5.68); waited 13 s of 16 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo11n_q8.dll   2.385 ms  yolo11n_q8_band.dll   2.274 ms  | B - A: mean -0.111 ms (-4.6%), median -0.121
+    landscape (pad rows)      75 images:  yolo11n_q8.dll   2.390 ms  yolo11n_q8_band.dll   2.241 ms  | B - A: mean -0.150 ms (-6.3%), median -0.143
+    portrait (pad columns)    22 images:  yolo11n_q8.dll   2.371 ms  yolo11n_q8_band.dll   2.377 ms  | B - A: mean +0.006 ms (+0.2%), median +0.005
+    square (no padding)        3 images:  yolo11n_q8.dll   2.359 ms  yolo11n_q8_band.dll   2.367 ms  | B - A: mean +0.008 ms (+0.4%), median +0.010
+      pad rows   1- 59:   1 images, A   2.348 ms, B - A +0.008 ms (+0.4%)
+      pad rows  60-119:   1 images, A   2.341 ms, B - A -0.034 ms (-1.4%)
+      pad rows 120-199:  31 images, A   2.371 ms, B - A -0.111 ms (-4.7%)
+      pad rows 200-640:  42 images, A   2.407 ms, B - A -0.185 ms (-7.7%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo11n_q8.dll   2.373 ms  yolo11n_q8_band.dll   2.266 ms  | B - A: mean -0.108 ms (-4.5%), median -0.127
+    landscape (pad rows)      75 images:  yolo11n_q8.dll   2.375 ms  yolo11n_q8_band.dll   2.229 ms  | B - A: mean -0.146 ms (-6.1%), median -0.143
+    portrait (pad columns)    22 images:  yolo11n_q8.dll   2.371 ms  yolo11n_q8_band.dll   2.377 ms  | B - A: mean +0.006 ms (+0.2%), median +0.005
+    square (no padding)        3 images:  yolo11n_q8.dll   2.359 ms  yolo11n_q8_band.dll   2.367 ms  | B - A: mean +0.008 ms (+0.4%), median +0.010
+      pad rows   1- 59:   1 images, A   2.348 ms, B - A +0.008 ms (+0.4%)
+      pad rows  60-119:   1 images, A   2.341 ms, B - A -0.034 ms (-1.4%)
+      pad rows 120-199:  31 images, A   2.370 ms, B - A -0.114 ms (-4.8%)
+      pad rows 200-640:  42 images, A   2.379 ms, B - A -0.176 ms (-7.4%)
+### 2026-12-14 09:03:21 research\band_bench.py 1 3 artifacts\families\yolo12n_q8\yolo12n_q8.dll artifacts\families\yolo12n_q8_band\yolo12n_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+1 threads, 100 images x 3 passes, chunks of 10: 29/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.36, max 3.94); waited 16 s of 33 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo12n_q8.dll  23.849 ms  yolo12n_q8_band.dll  23.052 ms  | B - A: mean -0.797 ms (-3.3%), median -0.934
+    landscape (pad rows)      75 images:  yolo12n_q8.dll  23.846 ms  yolo12n_q8_band.dll  22.722 ms  | B - A: mean -1.125 ms (-4.7%), median -1.202
+    portrait (pad columns)    22 images:  yolo12n_q8.dll  23.850 ms  yolo12n_q8_band.dll  24.046 ms  | B - A: mean +0.196 ms (+0.8%), median +0.186
+    square (no padding)        3 images:  yolo12n_q8.dll  23.911 ms  yolo12n_q8_band.dll  24.016 ms  | B - A: mean +0.105 ms (+0.4%), median +0.148
+      pad rows   1- 59:   1 images, A  23.814 ms, B - A +0.114 ms (+0.5%)
+      pad rows  60-119:   1 images, A  23.947 ms, B - A -0.513 ms (-2.1%)
+      pad rows 120-199:  31 images, A  23.842 ms, B - A -0.886 ms (-3.7%)
+      pad rows 200-640:  42 images, A  23.847 ms, B - A -1.345 ms (-5.6%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo12n_q8.dll  23.846 ms  yolo12n_q8_band.dll  23.052 ms  | B - A: mean -0.795 ms (-3.3%), median -0.934
+    landscape (pad rows)      75 images:  yolo12n_q8.dll  23.843 ms  yolo12n_q8_band.dll  22.722 ms  | B - A: mean -1.121 ms (-4.7%), median -1.202
+    portrait (pad columns)    22 images:  yolo12n_q8.dll  23.850 ms  yolo12n_q8_band.dll  24.046 ms  | B - A: mean +0.196 ms (+0.8%), median +0.186
+    square (no padding)        3 images:  yolo12n_q8.dll  23.911 ms  yolo12n_q8_band.dll  24.016 ms  | B - A: mean +0.105 ms (+0.4%), median +0.148
+      pad rows   1- 59:   1 images, A  23.814 ms, B - A +0.114 ms (+0.5%)
+      pad rows  60-119:   1 images, A  23.891 ms, B - A -0.458 ms (-1.9%)
+      pad rows 120-199:  31 images, A  23.841 ms, B - A -0.884 ms (-3.7%)
+      pad rows 200-640:  42 images, A  23.844 ms, B - A -1.341 ms (-5.6%)
+### 2026-12-14 09:05:10 research\band_bench.py 8 3 artifacts\families\yolo12n_q8\yolo12n_q8.dll artifacts\families\yolo12n_q8_band\yolo12n_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+8 threads, 100 images x 3 passes, chunks of 10: 26/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.38, max 4.67); waited 15 s of 19 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo12n_q8.dll   3.901 ms  yolo12n_q8_band.dll   3.807 ms  | B - A: mean -0.094 ms (-2.4%), median -0.105
+    landscape (pad rows)      75 images:  yolo12n_q8.dll   3.899 ms  yolo12n_q8_band.dll   3.773 ms  | B - A: mean -0.126 ms (-3.2%), median -0.130
+    portrait (pad columns)    22 images:  yolo12n_q8.dll   3.900 ms  yolo12n_q8_band.dll   3.907 ms  | B - A: mean +0.007 ms (+0.2%), median +0.011
+    square (no padding)        3 images:  yolo12n_q8.dll   3.939 ms  yolo12n_q8_band.dll   3.919 ms  | B - A: mean -0.020 ms (-0.5%), median -0.018
+      pad rows   1- 59:   1 images, A   3.903 ms, B - A -0.042 ms (-1.1%)
+      pad rows  60-119:   1 images, A   3.858 ms, B - A +0.150 ms (+3.9%)
+      pad rows 120-199:  31 images, A   3.892 ms, B - A -0.098 ms (-2.5%)
+      pad rows 200-640:  42 images, A   3.905 ms, B - A -0.155 ms (-4.0%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo12n_q8.dll   3.895 ms  yolo12n_q8_band.dll   3.802 ms  | B - A: mean -0.093 ms (-2.4%), median -0.107
+    landscape (pad rows)      75 images:  yolo12n_q8.dll   3.893 ms  yolo12n_q8_band.dll   3.768 ms  | B - A: mean -0.125 ms (-3.2%), median -0.130
+    portrait (pad columns)    22 images:  yolo12n_q8.dll   3.900 ms  yolo12n_q8_band.dll   3.902 ms  | B - A: mean +0.002 ms (+0.0%), median +0.011
+    square (no padding)        3 images:  yolo12n_q8.dll   3.908 ms  yolo12n_q8_band.dll   3.909 ms  | B - A: mean +0.000 ms (+0.0%), median -0.000
+      pad rows   1- 59:   1 images, A   3.903 ms, B - A -0.042 ms (-1.1%)
+      pad rows  60-119:   1 images, A   3.858 ms, B - A +0.150 ms (+3.9%)
+      pad rows 120-199:  31 images, A   3.891 ms, B - A -0.101 ms (-2.6%)
+      pad rows 200-640:  42 images, A   3.895 ms, B - A -0.151 ms (-3.9%)
+### 2026-12-14 09:11:34 research\band_bench.py 1 3 artifacts\families\yolo26n_q8\yolo26n_q8.dll artifacts\families\yolo26n_q8_band\yolo26n_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+1 threads, 100 images x 3 passes, chunks of 10: 29/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.34, max 10.25); waited 11 s of 21 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo26n_q8.dll  13.485 ms  yolo26n_q8_band.dll  12.491 ms  | B - A: mean -0.994 ms (-7.4%), median -1.082
+    landscape (pad rows)      75 images:  yolo26n_q8.dll  13.482 ms  yolo26n_q8_band.dll  12.164 ms  | B - A: mean -1.318 ms (-9.8%), median -1.451
+    portrait (pad columns)    22 images:  yolo26n_q8.dll  13.495 ms  yolo26n_q8_band.dll  13.470 ms  | B - A: mean -0.025 ms (-0.2%), median -0.025
+    square (no padding)        3 images:  yolo26n_q8.dll  13.485 ms  yolo26n_q8_band.dll  13.492 ms  | B - A: mean +0.008 ms (+0.1%), median -0.002
+      pad rows   1- 59:   1 images, A  13.420 ms, B - A +0.000 ms (+0.0%)
+      pad rows  60-119:   1 images, A  13.476 ms, B - A -0.530 ms (-3.9%)
+      pad rows 120-199:  31 images, A  13.480 ms, B - A -1.058 ms (-7.8%)
+      pad rows 200-640:  42 images, A  13.485 ms, B - A -1.561 ms (-11.6%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo26n_q8.dll  13.485 ms  yolo26n_q8_band.dll  12.490 ms  | B - A: mean -0.995 ms (-7.4%), median -1.082
+    landscape (pad rows)      75 images:  yolo26n_q8.dll  13.482 ms  yolo26n_q8_band.dll  12.162 ms  | B - A: mean -1.320 ms (-9.8%), median -1.451
+    portrait (pad columns)    22 images:  yolo26n_q8.dll  13.495 ms  yolo26n_q8_band.dll  13.470 ms  | B - A: mean -0.025 ms (-0.2%), median -0.025
+    square (no padding)        3 images:  yolo26n_q8.dll  13.485 ms  yolo26n_q8_band.dll  13.492 ms  | B - A: mean +0.008 ms (+0.1%), median -0.002
+      pad rows   1- 59:   1 images, A  13.420 ms, B - A +0.000 ms (+0.0%)
+      pad rows  60-119:   1 images, A  13.476 ms, B - A -0.530 ms (-3.9%)
+      pad rows 120-199:  31 images, A  13.480 ms, B - A -1.061 ms (-7.9%)
+      pad rows 200-640:  42 images, A  13.485 ms, B - A -1.561 ms (-11.6%)
+### 2026-12-14 09:13:01 research\band_bench.py 8 3 artifacts\families\yolo26n_q8\yolo26n_q8.dll artifacts\families\yolo26n_q8_band\yolo26n_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+8 threads, 100 images x 3 passes, chunks of 10: 29/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.00, max 5.07); waited 11 s of 14 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo26n_q8.dll   2.092 ms  yolo26n_q8_band.dll   1.991 ms  | B - A: mean -0.100 ms (-4.8%), median -0.124
+    landscape (pad rows)      75 images:  yolo26n_q8.dll   2.093 ms  yolo26n_q8_band.dll   1.958 ms  | B - A: mean -0.135 ms (-6.5%), median -0.150
+    portrait (pad columns)    22 images:  yolo26n_q8.dll   2.088 ms  yolo26n_q8_band.dll   2.093 ms  | B - A: mean +0.005 ms (+0.2%), median +0.003
+    square (no padding)        3 images:  yolo26n_q8.dll   2.080 ms  yolo26n_q8_band.dll   2.083 ms  | B - A: mean +0.003 ms (+0.2%), median +0.001
+      pad rows   1- 59:   1 images, A   2.096 ms, B - A -0.016 ms (-0.8%)
+      pad rows  60-119:   1 images, A   2.084 ms, B - A -0.018 ms (-0.8%)
+      pad rows 120-199:  31 images, A   2.096 ms, B - A -0.120 ms (-5.7%)
+      pad rows 200-640:  42 images, A   2.092 ms, B - A -0.152 ms (-7.3%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo26n_q8.dll   2.092 ms  yolo26n_q8_band.dll   1.991 ms  | B - A: mean -0.100 ms (-4.8%), median -0.124
+    landscape (pad rows)      75 images:  yolo26n_q8.dll   2.093 ms  yolo26n_q8_band.dll   1.958 ms  | B - A: mean -0.135 ms (-6.5%), median -0.150
+    portrait (pad columns)    22 images:  yolo26n_q8.dll   2.088 ms  yolo26n_q8_band.dll   2.093 ms  | B - A: mean +0.005 ms (+0.2%), median +0.003
+    square (no padding)        3 images:  yolo26n_q8.dll   2.080 ms  yolo26n_q8_band.dll   2.083 ms  | B - A: mean +0.003 ms (+0.2%), median +0.001
+      pad rows   1- 59:   1 images, A   2.096 ms, B - A -0.016 ms (-0.8%)
+      pad rows  60-119:   1 images, A   2.084 ms, B - A -0.018 ms (-0.8%)
+      pad rows 120-199:  31 images, A   2.096 ms, B - A -0.120 ms (-5.7%)
+      pad rows 200-640:  42 images, A   2.092 ms, B - A -0.152 ms (-7.3%)
+### 2026-12-14 09:14:18 research\band_bench.py 1 3 artifacts\families\yolov5su_q8\yolov5su_q8.dll artifacts\families\yolov5su_q8_band\yolov5su_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+1 threads, 100 images x 3 passes, chunks of 10: 24/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.39, max 6.07); waited 11 s of 43 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov5su_q8.dll  47.928 ms  yolov5su_q8_band.dll  45.150 ms  | B - A: mean -2.778 ms (-5.8%), median -2.903
+    landscape (pad rows)      75 images:  yolov5su_q8.dll  47.933 ms  yolov5su_q8_band.dll  44.230 ms  | B - A: mean -3.703 ms (-7.7%), median -4.082
+    portrait (pad columns)    22 images:  yolov5su_q8.dll  47.912 ms  yolov5su_q8_band.dll  47.921 ms  | B - A: mean +0.009 ms (+0.0%), median +0.007
+    square (no padding)        3 images:  yolov5su_q8.dll  47.928 ms  yolov5su_q8_band.dll  47.844 ms  | B - A: mean -0.085 ms (-0.2%), median -0.107
+      pad rows   1- 59:   1 images, A  47.959 ms, B - A -0.140 ms (-0.3%)
+      pad rows  60-119:   1 images, A  48.093 ms, B - A -1.779 ms (-3.7%)
+      pad rows 120-199:  31 images, A  47.947 ms, B - A -2.860 ms (-6.0%)
+      pad rows 200-640:  42 images, A  47.918 ms, B - A -4.456 ms (-9.3%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov5su_q8.dll  47.908 ms  yolov5su_q8_band.dll  45.140 ms  | B - A: mean -2.768 ms (-5.8%), median -2.888
+    landscape (pad rows)      75 images:  yolov5su_q8.dll  47.917 ms  yolov5su_q8_band.dll  44.223 ms  | B - A: mean -3.694 ms (-7.7%), median -4.087
+    portrait (pad columns)    22 images:  yolov5su_q8.dll  47.880 ms  yolov5su_q8_band.dll  47.899 ms  | B - A: mean +0.019 ms (+0.0%), median -0.008
+    square (no padding)        3 images:  yolov5su_q8.dll  47.888 ms  yolov5su_q8_band.dll  47.844 ms  | B - A: mean -0.045 ms (-0.1%), median -0.107
+      pad rows   1- 59:   1 images, A  47.959 ms, B - A -0.140 ms (-0.3%)
+      pad rows  60-119:   1 images, A  48.093 ms, B - A -1.779 ms (-3.7%)
+      pad rows 120-199:  31 images, A  47.916 ms, B - A -2.844 ms (-5.9%)
+      pad rows 200-640:  42 images, A  47.913 ms, B - A -4.452 ms (-9.3%)
+### 2026-12-14 09:16:20 research\band_bench.py 8 3 artifacts\families\yolov5su_q8\yolov5su_q8.dll artifacts\families\yolov5su_q8_band\yolov5su_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+8 threads, 100 images x 3 passes, chunks of 10: 29/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.42, max 11.40); waited 13 s of 19 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov5su_q8.dll   6.831 ms  yolov5su_q8_band.dll   6.550 ms  | B - A: mean -0.281 ms (-4.1%), median -0.332
+    landscape (pad rows)      75 images:  yolov5su_q8.dll   6.819 ms  yolov5su_q8_band.dll   6.464 ms  | B - A: mean -0.355 ms (-5.2%), median -0.377
+    portrait (pad columns)    22 images:  yolov5su_q8.dll   6.878 ms  yolov5su_q8_band.dll   6.809 ms  | B - A: mean -0.069 ms (-1.0%), median -0.024
+    square (no padding)        3 images:  yolov5su_q8.dll   6.784 ms  yolov5su_q8_band.dll   6.811 ms  | B - A: mean +0.027 ms (+0.4%), median +0.038
+      pad rows   1- 59:   1 images, A   6.815 ms, B - A -0.070 ms (-1.0%)
+      pad rows  60-119:   1 images, A   6.802 ms, B - A -0.183 ms (-2.7%)
+      pad rows 120-199:  31 images, A   6.833 ms, B - A -0.281 ms (-4.1%)
+      pad rows 200-640:  42 images, A   6.810 ms, B - A -0.421 ms (-6.2%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov5su_q8.dll   6.829 ms  yolov5su_q8_band.dll   6.550 ms  | B - A: mean -0.279 ms (-4.1%), median -0.332
+    landscape (pad rows)      75 images:  yolov5su_q8.dll   6.819 ms  yolov5su_q8_band.dll   6.464 ms  | B - A: mean -0.355 ms (-5.2%), median -0.377
+    portrait (pad columns)    22 images:  yolov5su_q8.dll   6.870 ms  yolov5su_q8_band.dll   6.809 ms  | B - A: mean -0.061 ms (-0.9%), median -0.024
+    square (no padding)        3 images:  yolov5su_q8.dll   6.784 ms  yolov5su_q8_band.dll   6.811 ms  | B - A: mean +0.027 ms (+0.4%), median +0.038
+      pad rows   1- 59:   1 images, A   6.815 ms, B - A -0.070 ms (-1.0%)
+      pad rows  60-119:   1 images, A   6.802 ms, B - A -0.183 ms (-2.7%)
+      pad rows 120-199:  31 images, A   6.833 ms, B - A -0.281 ms (-4.1%)
+      pad rows 200-640:  42 images, A   6.810 ms, B - A -0.421 ms (-6.2%)
+### 2026-12-14 09:17:42 research\band_bench.py 1 3 artifacts\families\yolov8s_q8\yolov8s_q8.dll artifacts\families\yolov8s_q8_band\yolov8s_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+1 threads, 100 images x 3 passes, chunks of 10: 24/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.40, max 5.35); waited 12 s of 48 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov8s_q8.dll  54.003 ms  yolov8s_q8_band.dll  51.382 ms  | B - A: mean -2.621 ms (-4.9%), median -2.949
+    landscape (pad rows)      75 images:  yolov8s_q8.dll  54.017 ms  yolov8s_q8_band.dll  50.540 ms  | B - A: mean -3.478 ms (-6.4%), median -4.008
+    portrait (pad columns)    22 images:  yolov8s_q8.dll  53.956 ms  yolov8s_q8_band.dll  53.915 ms  | B - A: mean -0.042 ms (-0.1%), median -0.113
+    square (no padding)        3 images:  yolov8s_q8.dll  53.988 ms  yolov8s_q8_band.dll  53.860 ms  | B - A: mean -0.127 ms (-0.2%), median -0.022
+      pad rows   1- 59:   1 images, A  53.886 ms, B - A -0.212 ms (-0.4%)
+      pad rows  60-119:   1 images, A  54.304 ms, B - A -1.618 ms (-3.0%)
+      pad rows 120-199:  31 images, A  54.033 ms, B - A -2.802 ms (-5.2%)
+      pad rows 200-640:  42 images, A  54.002 ms, B - A -4.099 ms (-7.6%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov8s_q8.dll  53.965 ms  yolov8s_q8_band.dll  51.300 ms  | B - A: mean -2.665 ms (-4.9%), median -2.942
+    landscape (pad rows)      75 images:  yolov8s_q8.dll  53.973 ms  yolov8s_q8_band.dll  50.439 ms  | B - A: mean -3.533 ms (-6.5%), median -4.054
+    portrait (pad columns)    22 images:  yolov8s_q8.dll  53.945 ms  yolov8s_q8_band.dll  53.884 ms  | B - A: mean -0.060 ms (-0.1%), median -0.102
+    square (no padding)        3 images:  yolov8s_q8.dll  53.919 ms  yolov8s_q8_band.dll  53.860 ms  | B - A: mean -0.059 ms (-0.1%), median -0.022
+      pad rows   1- 59:   1 images, A  53.886 ms, B - A -0.212 ms (-0.4%)
+      pad rows  60-119:   1 images, A  54.126 ms, B - A -1.556 ms (-2.9%)
+      pad rows 120-199:  31 images, A  53.977 ms, B - A -2.770 ms (-5.1%)
+      pad rows 200-640:  42 images, A  53.968 ms, B - A -4.223 ms (-7.8%)
+### 2026-12-14 09:19:35 research\band_bench.py 8 3 artifacts\families\yolov8s_q8\yolov8s_q8.dll artifacts\families\yolov8s_q8_band\yolov8s_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+8 threads, 100 images x 3 passes, chunks of 10: 28/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.38, max 6.89); waited 14 s of 21 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov8s_q8.dll   7.843 ms  yolov8s_q8_band.dll   7.539 ms  | B - A: mean -0.305 ms (-3.9%), median -0.330
+    landscape (pad rows)      75 images:  yolov8s_q8.dll   7.796 ms  yolov8s_q8_band.dll   7.438 ms  | B - A: mean -0.359 ms (-4.6%), median -0.396
+    portrait (pad columns)    22 images:  yolov8s_q8.dll   7.930 ms  yolov8s_q8_band.dll   7.850 ms  | B - A: mean -0.080 ms (-1.0%), median -0.043
+    square (no padding)        3 images:  yolov8s_q8.dll   8.386 ms  yolov8s_q8_band.dll   7.782 ms  | B - A: mean -0.604 ms (-7.2%), median -0.128
+      pad rows   1- 59:   1 images, A   8.108 ms, B - A -0.270 ms (-3.3%)
+      pad rows  60-119:   1 images, A   7.875 ms, B - A -0.121 ms (-1.5%)
+      pad rows 120-199:  31 images, A   7.792 ms, B - A -0.212 ms (-2.7%)
+      pad rows 200-640:  42 images, A   7.790 ms, B - A -0.475 ms (-6.1%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov8s_q8.dll   7.826 ms  yolov8s_q8_band.dll   7.515 ms  | B - A: mean -0.311 ms (-4.0%), median -0.343
+    landscape (pad rows)      75 images:  yolov8s_q8.dll   7.793 ms  yolov8s_q8_band.dll   7.411 ms  | B - A: mean -0.382 ms (-4.9%), median -0.400
+    portrait (pad columns)    22 images:  yolov8s_q8.dll   7.860 ms  yolov8s_q8_band.dll   7.834 ms  | B - A: mean -0.026 ms (-0.3%), median -0.015
+    square (no padding)        3 images:  yolov8s_q8.dll   8.386 ms  yolov8s_q8_band.dll   7.782 ms  | B - A: mean -0.604 ms (-7.2%), median -0.128
+      pad rows   1- 59:   1 images, A   8.108 ms, B - A -0.270 ms (-3.3%)
+      pad rows  60-119:   1 images, A   7.875 ms, B - A -0.121 ms (-1.5%)
+      pad rows 120-199:  31 images, A   7.792 ms, B - A -0.271 ms (-3.5%)
+      pad rows 200-640:  42 images, A   7.785 ms, B - A -0.474 ms (-6.1%)
+### 2026-12-14 09:20:59 research\band_bench.py 1 3 artifacts\families\yolov9s_q8\yolov9s_q8.dll artifacts\families\yolov9s_q8_band\yolov9s_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+1 threads, 100 images x 3 passes, chunks of 10: 24/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.41, max 4.89); waited 12 s of 50 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov9s_q8.dll  56.432 ms  yolov9s_q8_band.dll  54.863 ms  | B - A: mean -1.569 ms (-2.8%), median -1.890
+    landscape (pad rows)      75 images:  yolov9s_q8.dll  56.445 ms  yolov9s_q8_band.dll  54.388 ms  | B - A: mean -2.056 ms (-3.6%), median -2.083
+    portrait (pad columns)    22 images:  yolov9s_q8.dll  56.404 ms  yolov9s_q8_band.dll  56.294 ms  | B - A: mean -0.110 ms (-0.2%), median -0.169
+    square (no padding)        3 images:  yolov9s_q8.dll  56.331 ms  yolov9s_q8_band.dll  56.243 ms  | B - A: mean -0.088 ms (-0.2%), median -0.035
+      pad rows   1- 59:   1 images, A  57.085 ms, B - A -1.130 ms (-2.0%)
+      pad rows  60-119:   1 images, A  56.231 ms, B - A -0.987 ms (-1.8%)
+      pad rows 120-199:  31 images, A  56.475 ms, B - A -1.771 ms (-3.1%)
+      pad rows 200-640:  42 images, A  56.412 ms, B - A -2.314 ms (-4.1%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov9s_q8.dll  56.394 ms  yolov9s_q8_band.dll  54.835 ms  | B - A: mean -1.559 ms (-2.8%), median -1.835
+    landscape (pad rows)      75 images:  yolov9s_q8.dll  56.399 ms  yolov9s_q8_band.dll  54.369 ms  | B - A: mean -2.030 ms (-3.6%), median -2.045
+    portrait (pad columns)    22 images:  yolov9s_q8.dll  56.383 ms  yolov9s_q8_band.dll  56.229 ms  | B - A: mean -0.154 ms (-0.3%), median -0.169
+    square (no padding)        3 images:  yolov9s_q8.dll  56.331 ms  yolov9s_q8_band.dll  56.243 ms  | B - A: mean -0.088 ms (-0.2%), median -0.035
+      pad rows   1- 59:   1 images, A  57.085 ms, B - A -1.130 ms (-2.0%)
+      pad rows  60-119:   1 images, A  56.231 ms, B - A -0.987 ms (-1.8%)
+      pad rows 120-199:  31 images, A  56.404 ms, B - A -1.734 ms (-3.1%)
+      pad rows 200-640:  42 images, A  56.383 ms, B - A -2.295 ms (-4.1%)
+### 2026-12-14 09:51:53 research\band_bench.py 8 3 artifacts\families\yolov9s_q8\yolov9s_q8.dll artifacts\families\yolov9s_q8_band\yolov9s_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+8 threads, 100 images x 3 passes, chunks of 10: 26/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.39, max 18.30); waited 91 s of 98 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov9s_q8.dll   7.961 ms  yolov9s_q8_band.dll   7.726 ms  | B - A: mean -0.235 ms (-3.0%), median -0.182
+    landscape (pad rows)      75 images:  yolov9s_q8.dll   7.976 ms  yolov9s_q8_band.dll   7.670 ms  | B - A: mean -0.306 ms (-3.8%), median -0.220
+    portrait (pad columns)    22 images:  yolov9s_q8.dll   7.898 ms  yolov9s_q8_band.dll   7.855 ms  | B - A: mean -0.043 ms (-0.5%), median -0.025
+    square (no padding)        3 images:  yolov9s_q8.dll   8.054 ms  yolov9s_q8_band.dll   8.169 ms  | B - A: mean +0.115 ms (+1.4%), median -0.031
+      pad rows   1- 59:   1 images, A   7.905 ms, B - A -0.085 ms (-1.1%)
+      pad rows  60-119:   1 images, A   7.794 ms, B - A -0.060 ms (-0.8%)
+      pad rows 120-199:  31 images, A   7.912 ms, B - A -0.220 ms (-2.8%)
+      pad rows 200-640:  42 images, A   8.029 ms, B - A -0.380 ms (-4.7%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov9s_q8.dll   7.921 ms  yolov9s_q8_band.dll   7.707 ms  | B - A: mean -0.214 ms (-2.7%), median -0.179
+    landscape (pad rows)      75 images:  yolov9s_q8.dll   7.929 ms  yolov9s_q8_band.dll   7.662 ms  | B - A: mean -0.267 ms (-3.4%), median -0.212
+    portrait (pad columns)    22 images:  yolov9s_q8.dll   7.876 ms  yolov9s_q8_band.dll   7.836 ms  | B - A: mean -0.040 ms (-0.5%), median -0.025
+    square (no padding)        3 images:  yolov9s_q8.dll   8.049 ms  yolov9s_q8_band.dll   7.884 ms  | B - A: mean -0.165 ms (-2.1%), median -0.031
+      pad rows   1- 59:   1 images, A   7.905 ms, B - A -0.085 ms (-1.1%)
+      pad rows  60-119:   1 images, A   7.794 ms, B - A -0.060 ms (-0.8%)
+      pad rows 120-199:  31 images, A   7.912 ms, B - A -0.222 ms (-2.8%)
+      pad rows 200-640:  42 images, A   7.946 ms, B - A -0.310 ms (-3.9%)
+### 2026-12-14 10:23:34 research\band_bench.py 1 3 artifacts\families\yolov10s_q8\yolov10s_q8.dll artifacts\families\yolov10s_q8_band\yolov10s_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+research\band_bench.py:186: RuntimeWarning: All-NaN slice encountered
+  best = np.nanmin(tq, axis=0) if qsel.any() else tq[0]  # [build, image]: minimum over the passes
+1 threads, 100 images x 3 passes, chunks of 10: 12/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 2.36, max 18.05); waited 610 s of 646 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                       80 images:  yolov10s_q8.dll  44.905 ms  yolov10s_q8_band.dll  42.526 ms  | B - A: mean -2.379 ms (-5.3%), median -2.961
+    landscape (pad rows)      58 images:  yolov10s_q8.dll  44.876 ms  yolov10s_q8_band.dll  41.672 ms  | B - A: mean -3.204 ms (-7.1%), median -3.731
+    portrait (pad columns)    19 images:  yolov10s_q8.dll  44.952 ms  yolov10s_q8_band.dll  44.759 ms  | B - A: mean -0.193 ms (-0.4%), median -0.099
+    square (no padding)        3 images:  yolov10s_q8.dll  45.157 ms  yolov10s_q8_band.dll  44.894 ms  | B - A: mean -0.263 ms (-0.6%), median -0.204
+      pad rows   1- 59:   1 images, A  44.623 ms, B - A -0.188 ms (-0.4%)
+      pad rows 120-199:  23 images, A  44.955 ms, B - A -2.116 ms (-4.7%)
+      pad rows 200-640:  34 images, A  44.830 ms, B - A -4.029 ms (-9.0%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov10s_q8.dll  44.844 ms  yolov10s_q8_band.dll  42.247 ms  | B - A: mean -2.597 ms (-5.8%), median -3.072
+    landscape (pad rows)      75 images:  yolov10s_q8.dll  44.841 ms  yolov10s_q8_band.dll  41.416 ms  | B - A: mean -3.425 ms (-7.6%), median -3.570
+    portrait (pad columns)    22 images:  yolov10s_q8.dll  44.839 ms  yolov10s_q8_band.dll  44.736 ms  | B - A: mean -0.103 ms (-0.2%), median -0.066
+    square (no padding)        3 images:  yolov10s_q8.dll  44.952 ms  yolov10s_q8_band.dll  44.781 ms  | B - A: mean -0.171 ms (-0.4%), median -0.309
+      pad rows   1- 59:   1 images, A  44.623 ms, B - A -0.188 ms (-0.4%)
+      pad rows  60-119:   1 images, A  44.899 ms, B - A -1.190 ms (-2.7%)
+      pad rows 120-199:  31 images, A  44.907 ms, B - A -2.864 ms (-6.4%)
+      pad rows 200-640:  42 images, A  44.797 ms, B - A -3.970 ms (-8.9%)
+### 2026-12-14 10:50:17 research\band_bench.py 8 3 artifacts\families\yolov10s_q8\yolov10s_q8.dll artifacts\families\yolov10s_q8_band\yolov10s_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+8 threads, 100 images x 3 passes, chunks of 10: 28/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.46, max 12.24); waited 10 s of 16 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov10s_q8.dll   6.450 ms  yolov10s_q8_band.dll   6.169 ms  | B - A: mean -0.281 ms (-4.4%), median -0.338
+    landscape (pad rows)      75 images:  yolov10s_q8.dll   6.441 ms  yolov10s_q8_band.dll   6.081 ms  | B - A: mean -0.361 ms (-5.6%), median -0.373
+    portrait (pad columns)    22 images:  yolov10s_q8.dll   6.479 ms  yolov10s_q8_band.dll   6.437 ms  | B - A: mean -0.043 ms (-0.7%), median -0.008
+    square (no padding)        3 images:  yolov10s_q8.dll   6.453 ms  yolov10s_q8_band.dll   6.425 ms  | B - A: mean -0.029 ms (-0.4%), median -0.004
+      pad rows   1- 59:   1 images, A   6.486 ms, B - A -0.140 ms (-2.2%)
+      pad rows  60-119:   1 images, A   6.405 ms, B - A -0.119 ms (-1.9%)
+      pad rows 120-199:  31 images, A   6.441 ms, B - A -0.292 ms (-4.5%)
+      pad rows 200-640:  42 images, A   6.441 ms, B - A -0.423 ms (-6.6%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov10s_q8.dll   6.450 ms  yolov10s_q8_band.dll   6.169 ms  | B - A: mean -0.281 ms (-4.4%), median -0.338
+    landscape (pad rows)      75 images:  yolov10s_q8.dll   6.441 ms  yolov10s_q8_band.dll   6.081 ms  | B - A: mean -0.361 ms (-5.6%), median -0.373
+    portrait (pad columns)    22 images:  yolov10s_q8.dll   6.479 ms  yolov10s_q8_band.dll   6.437 ms  | B - A: mean -0.043 ms (-0.7%), median -0.008
+    square (no padding)        3 images:  yolov10s_q8.dll   6.453 ms  yolov10s_q8_band.dll   6.425 ms  | B - A: mean -0.029 ms (-0.4%), median -0.004
+      pad rows   1- 59:   1 images, A   6.486 ms, B - A -0.140 ms (-2.2%)
+      pad rows  60-119:   1 images, A   6.405 ms, B - A -0.119 ms (-1.9%)
+      pad rows 120-199:  31 images, A   6.441 ms, B - A -0.292 ms (-4.5%)
+      pad rows 200-640:  42 images, A   6.441 ms, B - A -0.423 ms (-6.6%)
+### 2026-12-14 10:52:29 research\band_bench.py 1 3 artifacts\families\yolo11s_q8\yolo11s_q8.dll artifacts\families\yolo11s_q8_band\yolo11s_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+1 threads, 100 images x 3 passes, chunks of 10: 24/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.43, max 4.99); waited 11 s of 41 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo11s_q8.dll  43.722 ms  yolo11s_q8_band.dll  40.685 ms  | B - A: mean -3.037 ms (-6.9%), median -3.326
+    landscape (pad rows)      75 images:  yolo11s_q8.dll  43.726 ms  yolo11s_q8_band.dll  39.663 ms  | B - A: mean -4.063 ms (-9.3%), median -4.439
+    portrait (pad columns)    22 images:  yolo11s_q8.dll  43.727 ms  yolo11s_q8_band.dll  43.754 ms  | B - A: mean +0.027 ms (+0.1%), median +0.030
+    square (no padding)        3 images:  yolo11s_q8.dll  43.607 ms  yolo11s_q8_band.dll  43.743 ms  | B - A: mean +0.137 ms (+0.3%), median +0.128
+      pad rows   1- 59:   1 images, A  43.572 ms, B - A -0.056 ms (-0.1%)
+      pad rows  60-119:   1 images, A  43.707 ms, B - A -1.525 ms (-3.5%)
+      pad rows 120-199:  31 images, A  43.710 ms, B - A -3.232 ms (-7.4%)
+      pad rows 200-640:  42 images, A  43.741 ms, B - A -4.832 ms (-11.0%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo11s_q8.dll  43.685 ms  yolo11s_q8_band.dll  40.664 ms  | B - A: mean -3.021 ms (-6.9%), median -3.257
+    landscape (pad rows)      75 images:  yolo11s_q8.dll  43.696 ms  yolo11s_q8_band.dll  39.637 ms  | B - A: mean -4.060 ms (-9.3%), median -4.471
+    portrait (pad columns)    22 images:  yolo11s_q8.dll  43.657 ms  yolo11s_q8_band.dll  43.747 ms  | B - A: mean +0.090 ms (+0.2%), median +0.086
+    square (no padding)        3 images:  yolo11s_q8.dll  43.607 ms  yolo11s_q8_band.dll  43.743 ms  | B - A: mean +0.137 ms (+0.3%), median +0.128
+      pad rows   1- 59:   1 images, A  43.572 ms, B - A -0.056 ms (-0.1%)
+      pad rows  60-119:   1 images, A  43.707 ms, B - A -1.525 ms (-3.5%)
+      pad rows 120-199:  31 images, A  43.676 ms, B - A -3.204 ms (-7.3%)
+      pad rows 200-640:  42 images, A  43.714 ms, B - A -4.847 ms (-11.1%)
+### 2026-12-14 10:54:13 research\band_bench.py 8 3 artifacts\families\yolo11s_q8\yolo11s_q8.dll artifacts\families\yolo11s_q8_band\yolo11s_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+8 threads, 100 images x 3 passes, chunks of 10: 26/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.57, max 7.55); waited 11 s of 17 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo11s_q8.dll   6.559 ms  yolo11s_q8_band.dll   6.225 ms  | B - A: mean -0.335 ms (-5.1%), median -0.354
+    landscape (pad rows)      75 images:  yolo11s_q8.dll   6.555 ms  yolo11s_q8_band.dll   6.110 ms  | B - A: mean -0.445 ms (-6.8%), median -0.436
+    portrait (pad columns)    22 images:  yolo11s_q8.dll   6.575 ms  yolo11s_q8_band.dll   6.561 ms  | B - A: mean -0.014 ms (-0.2%), median +0.021
+    square (no padding)        3 images:  yolo11s_q8.dll   6.543 ms  yolo11s_q8_band.dll   6.620 ms  | B - A: mean +0.077 ms (+1.2%), median +0.049
+      pad rows   1- 59:   1 images, A   6.456 ms, B - A +0.112 ms (+1.7%)
+      pad rows  60-119:   1 images, A   6.535 ms, B - A -0.141 ms (-2.2%)
+      pad rows 120-199:  31 images, A   6.547 ms, B - A -0.335 ms (-5.1%)
+      pad rows 200-640:  42 images, A   6.564 ms, B - A -0.547 ms (-8.3%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo11s_q8.dll   6.544 ms  yolo11s_q8_band.dll   6.220 ms  | B - A: mean -0.324 ms (-4.9%), median -0.358
+    landscape (pad rows)      75 images:  yolo11s_q8.dll   6.539 ms  yolo11s_q8_band.dll   6.104 ms  | B - A: mean -0.435 ms (-6.6%), median -0.428
+    portrait (pad columns)    22 images:  yolo11s_q8.dll   6.562 ms  yolo11s_q8_band.dll   6.561 ms  | B - A: mean -0.000 ms (-0.0%), median +0.023
+    square (no padding)        3 images:  yolo11s_q8.dll   6.525 ms  yolo11s_q8_band.dll   6.612 ms  | B - A: mean +0.086 ms (+1.3%), median +0.049
+      pad rows   1- 59:   1 images, A   6.456 ms, B - A +0.112 ms (+1.7%)
+      pad rows  60-119:   1 images, A   6.535 ms, B - A -0.141 ms (-2.2%)
+      pad rows 120-199:  31 images, A   6.520 ms, B - A -0.308 ms (-4.7%)
+      pad rows 200-640:  42 images, A   6.555 ms, B - A -0.548 ms (-8.4%)
+### 2026-12-14 10:56:34 research\band_bench.py 1 3 artifacts\families\yolo12s_q8\yolo12s_q8.dll artifacts\families\yolo12s_q8_band\yolo12s_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+1 threads, 100 images x 3 passes, chunks of 10: 26/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.45, max 5.39); waited 13 s of 54 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo12s_q8.dll  61.385 ms  yolo12s_q8_band.dll  58.183 ms  | B - A: mean -3.202 ms (-5.2%), median -3.596
+    landscape (pad rows)      75 images:  yolo12s_q8.dll  61.371 ms  yolo12s_q8_band.dll  57.137 ms  | B - A: mean -4.233 ms (-6.9%), median -4.608
+    portrait (pad columns)    22 images:  yolo12s_q8.dll  61.421 ms  yolo12s_q8_band.dll  61.331 ms  | B - A: mean -0.090 ms (-0.1%), median -0.056
+    square (no padding)        3 images:  yolo12s_q8.dll  61.491 ms  yolo12s_q8_band.dll  61.253 ms  | B - A: mean -0.238 ms (-0.4%), median -0.201
+      pad rows   1- 59:   1 images, A  61.661 ms, B - A -0.462 ms (-0.7%)
+      pad rows  60-119:   1 images, A  61.324 ms, B - A -1.791 ms (-2.9%)
+      pad rows 120-199:  31 images, A  61.377 ms, B - A -3.455 ms (-5.6%)
+      pad rows 200-640:  42 images, A  61.361 ms, B - A -4.956 ms (-8.1%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo12s_q8.dll  61.368 ms  yolo12s_q8_band.dll  58.171 ms  | B - A: mean -3.197 ms (-5.2%), median -3.575
+    landscape (pad rows)      75 images:  yolo12s_q8.dll  61.358 ms  yolo12s_q8_band.dll  57.122 ms  | B - A: mean -4.236 ms (-6.9%), median -4.610
+    portrait (pad columns)    22 images:  yolo12s_q8.dll  61.399 ms  yolo12s_q8_band.dll  61.325 ms  | B - A: mean -0.074 ms (-0.1%), median -0.053
+    square (no padding)        3 images:  yolo12s_q8.dll  61.381 ms  yolo12s_q8_band.dll  61.253 ms  | B - A: mean -0.128 ms (-0.2%), median -0.100
+      pad rows   1- 59:   1 images, A  61.661 ms, B - A -0.491 ms (-0.8%)
+      pad rows  60-119:   1 images, A  61.324 ms, B - A -1.791 ms (-2.9%)
+      pad rows 120-199:  31 images, A  61.374 ms, B - A -3.464 ms (-5.6%)
+      pad rows 200-640:  42 images, A  61.340 ms, B - A -4.953 ms (-8.1%)
+### 2026-12-14 10:58:32 research\band_bench.py 8 3 artifacts\families\yolo12s_q8\yolo12s_q8.dll artifacts\families\yolo12s_q8_band\yolo12s_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+8 threads, 100 images x 3 passes, chunks of 10: 28/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.33, max 12.14); waited 11 s of 19 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo12s_q8.dll   9.325 ms  yolo12s_q8_band.dll   8.985 ms  | B - A: mean -0.341 ms (-3.7%), median -0.395
+    landscape (pad rows)      75 images:  yolo12s_q8.dll   9.328 ms  yolo12s_q8_band.dll   8.883 ms  | B - A: mean -0.445 ms (-4.8%), median -0.444
+    portrait (pad columns)    22 images:  yolo12s_q8.dll   9.319 ms  yolo12s_q8_band.dll   9.296 ms  | B - A: mean -0.022 ms (-0.2%), median -0.037
+    square (no padding)        3 images:  yolo12s_q8.dll   9.304 ms  yolo12s_q8_band.dll   9.247 ms  | B - A: mean -0.058 ms (-0.6%), median -0.055
+      pad rows   1- 59:   1 images, A   9.220 ms, B - A +0.081 ms (+0.9%)
+      pad rows  60-119:   1 images, A   9.322 ms, B - A -0.270 ms (-2.9%)
+      pad rows 120-199:  31 images, A   9.333 ms, B - A -0.386 ms (-4.1%)
+      pad rows 200-640:  42 images, A   9.327 ms, B - A -0.506 ms (-5.4%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo12s_q8.dll   9.322 ms  yolo12s_q8_band.dll   8.985 ms  | B - A: mean -0.337 ms (-3.6%), median -0.395
+    landscape (pad rows)      75 images:  yolo12s_q8.dll   9.323 ms  yolo12s_q8_band.dll   8.883 ms  | B - A: mean -0.441 ms (-4.7%), median -0.438
+    portrait (pad columns)    22 images:  yolo12s_q8.dll   9.319 ms  yolo12s_q8_band.dll   9.296 ms  | B - A: mean -0.022 ms (-0.2%), median -0.037
+    square (no padding)        3 images:  yolo12s_q8.dll   9.304 ms  yolo12s_q8_band.dll   9.247 ms  | B - A: mean -0.058 ms (-0.6%), median -0.055
+      pad rows   1- 59:   1 images, A   9.220 ms, B - A +0.081 ms (+0.9%)
+      pad rows  60-119:   1 images, A   9.322 ms, B - A -0.270 ms (-2.9%)
+      pad rows 120-199:  31 images, A   9.333 ms, B - A -0.386 ms (-4.1%)
+      pad rows 200-640:  42 images, A   9.319 ms, B - A -0.498 ms (-5.3%)
+### 2026-12-14 10:59:55 research\band_bench.py 1 3 artifacts\families\yolo26s_q8\yolo26s_q8.dll artifacts\families\yolo26s_q8_band\yolo26s_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+1 threads, 100 images x 3 passes, chunks of 10: 26/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.37, max 5.76); waited 12 s of 41 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo26s_q8.dll  42.297 ms  yolo26s_q8_band.dll  39.164 ms  | B - A: mean -3.133 ms (-7.4%), median -3.406
+    landscape (pad rows)      75 images:  yolo26s_q8.dll  42.304 ms  yolo26s_q8_band.dll  38.144 ms  | B - A: mean -4.160 ms (-9.8%), median -4.502
+    portrait (pad columns)    22 images:  yolo26s_q8.dll  42.273 ms  yolo26s_q8_band.dll  42.223 ms  | B - A: mean -0.050 ms (-0.1%), median -0.058
+    square (no padding)        3 images:  yolo26s_q8.dll  42.282 ms  yolo26s_q8_band.dll  42.237 ms  | B - A: mean -0.046 ms (-0.1%), median -0.095
+      pad rows   1- 59:   1 images, A  42.295 ms, B - A -0.399 ms (-0.9%)
+      pad rows  60-119:   1 images, A  42.220 ms, B - A -1.652 ms (-3.9%)
+      pad rows 120-199:  31 images, A  42.272 ms, B - A -3.313 ms (-7.8%)
+      pad rows 200-640:  42 images, A  42.330 ms, B - A -4.935 ms (-11.7%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo26s_q8.dll  42.276 ms  yolo26s_q8_band.dll  39.139 ms  | B - A: mean -3.137 ms (-7.4%), median -3.397
+    landscape (pad rows)      75 images:  yolo26s_q8.dll  42.278 ms  yolo26s_q8_band.dll  38.112 ms  | B - A: mean -4.166 ms (-9.9%), median -4.546
+    portrait (pad columns)    22 images:  yolo26s_q8.dll  42.267 ms  yolo26s_q8_band.dll  42.219 ms  | B - A: mean -0.048 ms (-0.1%), median -0.060
+    square (no padding)        3 images:  yolo26s_q8.dll  42.282 ms  yolo26s_q8_band.dll  42.237 ms  | B - A: mean -0.046 ms (-0.1%), median -0.095
+      pad rows   1- 59:   1 images, A  42.295 ms, B - A -0.399 ms (-0.9%)
+      pad rows  60-119:   1 images, A  42.220 ms, B - A -1.652 ms (-3.9%)
+      pad rows 120-199:  31 images, A  42.272 ms, B - A -3.338 ms (-7.9%)
+      pad rows 200-640:  42 images, A  42.283 ms, B - A -4.927 ms (-11.7%)
+### 2026-12-14 11:01:39 research\band_bench.py 8 3 artifacts\families\yolo26s_q8\yolo26s_q8.dll artifacts\families\yolo26s_q8_band\yolo26s_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+8 threads, 100 images x 3 passes, chunks of 10: 28/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.49, max 7.39); waited 12 s of 18 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo26s_q8.dll   6.380 ms  yolo26s_q8_band.dll   6.076 ms  | B - A: mean -0.305 ms (-4.8%), median -0.378
+    landscape (pad rows)      75 images:  yolo26s_q8.dll   6.378 ms  yolo26s_q8_band.dll   5.925 ms  | B - A: mean -0.453 ms (-7.1%), median -0.468
+    portrait (pad columns)    22 images:  yolo26s_q8.dll   6.386 ms  yolo26s_q8_band.dll   6.540 ms  | B - A: mean +0.153 ms (+2.4%), median +0.031
+    square (no padding)        3 images:  yolo26s_q8.dll   6.396 ms  yolo26s_q8_band.dll   6.434 ms  | B - A: mean +0.038 ms (+0.6%), median +0.038
+      pad rows   1- 59:   1 images, A   6.343 ms, B - A -0.021 ms (-0.3%)
+      pad rows  60-119:   1 images, A   6.365 ms, B - A -0.203 ms (-3.2%)
+      pad rows 120-199:  31 images, A   6.373 ms, B - A -0.344 ms (-5.4%)
+      pad rows 200-640:  42 images, A   6.383 ms, B - A -0.550 ms (-8.6%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo26s_q8.dll   6.374 ms  yolo26s_q8_band.dll   6.064 ms  | B - A: mean -0.310 ms (-4.9%), median -0.386
+    landscape (pad rows)      75 images:  yolo26s_q8.dll   6.376 ms  yolo26s_q8_band.dll   5.913 ms  | B - A: mean -0.463 ms (-7.3%), median -0.463
+    portrait (pad columns)    22 images:  yolo26s_q8.dll   6.361 ms  yolo26s_q8_band.dll   6.525 ms  | B - A: mean +0.164 ms (+2.6%), median +0.030
+    square (no padding)        3 images:  yolo26s_q8.dll   6.396 ms  yolo26s_q8_band.dll   6.434 ms  | B - A: mean +0.038 ms (+0.6%), median +0.038
+      pad rows   1- 59:   1 images, A   6.343 ms, B - A -0.021 ms (-0.3%)
+      pad rows  60-119:   1 images, A   6.365 ms, B - A -0.203 ms (-3.2%)
+      pad rows 120-199:  31 images, A   6.371 ms, B - A -0.356 ms (-5.6%)
+      pad rows 200-640:  42 images, A   6.381 ms, B - A -0.559 ms (-8.8%)
+### 2026-12-14 11:03:00 research\band_bench.py 1 3 artifacts\families\yolov5mu_q8\yolov5mu_q8.dll artifacts\families\yolov5mu_q8_band\yolov5mu_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+1 threads, 100 images x 3 passes, chunks of 10: 30/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.49, max 2.27); waited 11 s of 91 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov5mu_q8.dll 120.824 ms  yolov5mu_q8_band.dll 114.913 ms  | B - A: mean -5.911 ms (-4.9%), median -6.021
+    landscape (pad rows)      75 images:  yolov5mu_q8.dll 120.831 ms  yolov5mu_q8_band.dll 112.937 ms  | B - A: mean -7.894 ms (-6.5%), median -8.828
+    portrait (pad columns)    22 images:  yolov5mu_q8.dll 120.813 ms  yolov5mu_q8_band.dll 120.836 ms  | B - A: mean +0.023 ms (+0.0%), median +0.020
+    square (no padding)        3 images:  yolov5mu_q8.dll 120.731 ms  yolov5mu_q8_band.dll 120.899 ms  | B - A: mean +0.168 ms (+0.1%), median +0.197
+      pad rows   1- 59:   1 images, A 120.757 ms, B - A -0.426 ms (-0.4%)
+      pad rows  60-119:   1 images, A 120.677 ms, B - A -2.966 ms (-2.5%)
+      pad rows 120-199:  31 images, A 120.807 ms, B - A -5.972 ms (-4.9%)
+      pad rows 200-640:  42 images, A 120.854 ms, B - A -9.608 ms (-8.0%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov5mu_q8.dll 120.824 ms  yolov5mu_q8_band.dll 114.913 ms  | B - A: mean -5.911 ms (-4.9%), median -6.021
+    landscape (pad rows)      75 images:  yolov5mu_q8.dll 120.831 ms  yolov5mu_q8_band.dll 112.937 ms  | B - A: mean -7.894 ms (-6.5%), median -8.828
+    portrait (pad columns)    22 images:  yolov5mu_q8.dll 120.813 ms  yolov5mu_q8_band.dll 120.836 ms  | B - A: mean +0.023 ms (+0.0%), median +0.020
+    square (no padding)        3 images:  yolov5mu_q8.dll 120.731 ms  yolov5mu_q8_band.dll 120.899 ms  | B - A: mean +0.168 ms (+0.1%), median +0.197
+      pad rows   1- 59:   1 images, A 120.757 ms, B - A -0.426 ms (-0.4%)
+      pad rows  60-119:   1 images, A 120.677 ms, B - A -2.966 ms (-2.5%)
+      pad rows 120-199:  31 images, A 120.807 ms, B - A -5.972 ms (-4.9%)
+      pad rows 200-640:  42 images, A 120.854 ms, B - A -9.608 ms (-8.0%)
+### 2026-12-14 11:05:36 research\band_bench.py 8 3 artifacts\families\yolov5mu_q8\yolov5mu_q8.dll artifacts\families\yolov5mu_q8_band\yolov5mu_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+8 threads, 100 images x 3 passes, chunks of 10: 29/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.39, max 7.82); waited 12 s of 25 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov5mu_q8.dll  17.463 ms  yolov5mu_q8_band.dll  16.803 ms  | B - A: mean -0.661 ms (-3.8%), median -0.720
+    landscape (pad rows)      75 images:  yolov5mu_q8.dll  17.460 ms  yolov5mu_q8_band.dll  16.593 ms  | B - A: mean -0.867 ms (-5.0%), median -0.902
+    portrait (pad columns)    22 images:  yolov5mu_q8.dll  17.480 ms  yolov5mu_q8_band.dll  17.435 ms  | B - A: mean -0.045 ms (-0.3%), median -0.054
+    square (no padding)        3 images:  yolov5mu_q8.dll  17.426 ms  yolov5mu_q8_band.dll  17.399 ms  | B - A: mean -0.026 ms (-0.2%), median -0.017
+      pad rows   1- 59:   1 images, A  17.674 ms, B - A -0.335 ms (-1.9%)
+      pad rows  60-119:   1 images, A  17.495 ms, B - A -0.461 ms (-2.6%)
+      pad rows 120-199:  31 images, A  17.467 ms, B - A -0.651 ms (-3.7%)
+      pad rows 200-640:  42 images, A  17.448 ms, B - A -1.048 ms (-6.0%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov5mu_q8.dll  17.463 ms  yolov5mu_q8_band.dll  16.803 ms  | B - A: mean -0.660 ms (-3.8%), median -0.720
+    landscape (pad rows)      75 images:  yolov5mu_q8.dll  17.459 ms  yolov5mu_q8_band.dll  16.593 ms  | B - A: mean -0.866 ms (-5.0%), median -0.892
+    portrait (pad columns)    22 images:  yolov5mu_q8.dll  17.480 ms  yolov5mu_q8_band.dll  17.435 ms  | B - A: mean -0.045 ms (-0.3%), median -0.054
+    square (no padding)        3 images:  yolov5mu_q8.dll  17.426 ms  yolov5mu_q8_band.dll  17.399 ms  | B - A: mean -0.026 ms (-0.2%), median -0.017
+      pad rows   1- 59:   1 images, A  17.674 ms, B - A -0.335 ms (-1.9%)
+      pad rows  60-119:   1 images, A  17.495 ms, B - A -0.461 ms (-2.6%)
+      pad rows 120-199:  31 images, A  17.466 ms, B - A -0.650 ms (-3.7%)
+      pad rows 200-640:  42 images, A  17.448 ms, B - A -1.048 ms (-6.0%)
+### 2026-12-14 11:08:13 research\band_bench.py 1 3 artifacts\families\yolov8m_q8\yolov8m_q8.dll artifacts\families\yolov8m_q8_band\yolov8m_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+1 threads, 100 images x 3 passes, chunks of 10: 29/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.42, max 2.78); waited 13 s of 108 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov8m_q8.dll 144.106 ms  yolov8m_q8_band.dll 137.356 ms  | B - A: mean -6.750 ms (-4.7%), median -7.069
+    landscape (pad rows)      75 images:  yolov8m_q8.dll 144.103 ms  yolov8m_q8_band.dll 135.261 ms  | B - A: mean -8.842 ms (-6.1%), median -9.783
+    portrait (pad columns)    22 images:  yolov8m_q8.dll 144.111 ms  yolov8m_q8_band.dll 143.647 ms  | B - A: mean -0.464 ms (-0.3%), median -0.425
+    square (no padding)        3 images:  yolov8m_q8.dll 144.131 ms  yolov8m_q8_band.dll 143.581 ms  | B - A: mean -0.550 ms (-0.4%), median -0.386
+      pad rows   1- 59:   1 images, A 143.951 ms, B - A -0.512 ms (-0.4%)
+      pad rows  60-119:   1 images, A 144.114 ms, B - A -3.745 ms (-2.6%)
+      pad rows 120-199:  31 images, A 144.125 ms, B - A -6.857 ms (-4.8%)
+      pad rows 200-640:  42 images, A 144.090 ms, B - A -10.627 ms (-7.4%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov8m_q8.dll 144.098 ms  yolov8m_q8_band.dll 137.356 ms  | B - A: mean -6.742 ms (-4.7%), median -7.069
+    landscape (pad rows)      75 images:  yolov8m_q8.dll 144.102 ms  yolov8m_q8_band.dll 135.261 ms  | B - A: mean -8.841 ms (-6.1%), median -9.783
+    portrait (pad columns)    22 images:  yolov8m_q8.dll 144.079 ms  yolov8m_q8_band.dll 143.647 ms  | B - A: mean -0.432 ms (-0.3%), median -0.425
+    square (no padding)        3 images:  yolov8m_q8.dll 144.131 ms  yolov8m_q8_band.dll 143.581 ms  | B - A: mean -0.550 ms (-0.4%), median -0.386
+      pad rows   1- 59:   1 images, A 143.951 ms, B - A -0.512 ms (-0.4%)
+      pad rows  60-119:   1 images, A 144.114 ms, B - A -3.745 ms (-2.6%)
+      pad rows 120-199:  31 images, A 144.125 ms, B - A -6.857 ms (-4.8%)
+      pad rows 200-640:  42 images, A 144.089 ms, B - A -10.625 ms (-7.4%)
+### 2026-12-14 11:21:14 research\band_bench.py 8 3 artifacts\families\yolov8m_q8\yolov8m_q8.dll artifacts\families\yolov8m_q8_band\yolov8m_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+8 threads, 100 images x 3 passes, chunks of 10: 26/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.52, max 8.51); waited 10 s of 25 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov8m_q8.dll  20.439 ms  yolov8m_q8_band.dll  19.833 ms  | B - A: mean -0.606 ms (-3.0%), median -0.636
+    landscape (pad rows)      75 images:  yolov8m_q8.dll  20.449 ms  yolov8m_q8_band.dll  19.634 ms  | B - A: mean -0.815 ms (-4.0%), median -0.794
+    portrait (pad columns)    22 images:  yolov8m_q8.dll  20.411 ms  yolov8m_q8_band.dll  20.448 ms  | B - A: mean +0.037 ms (+0.2%), median -0.043
+    square (no padding)        3 images:  yolov8m_q8.dll  20.400 ms  yolov8m_q8_band.dll  20.304 ms  | B - A: mean -0.096 ms (-0.5%), median -0.134
+      pad rows   1- 59:   1 images, A  20.384 ms, B - A -0.014 ms (-0.1%)
+      pad rows  60-119:   1 images, A  20.342 ms, B - A -0.005 ms (-0.0%)
+      pad rows 120-199:  31 images, A  20.413 ms, B - A -0.599 ms (-2.9%)
+      pad rows 200-640:  42 images, A  20.480 ms, B - A -1.013 ms (-4.9%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov8m_q8.dll  20.404 ms  yolov8m_q8_band.dll  19.808 ms  | B - A: mean -0.596 ms (-2.9%), median -0.649
+    landscape (pad rows)      75 images:  yolov8m_q8.dll  20.402 ms  yolov8m_q8_band.dll  19.624 ms  | B - A: mean -0.778 ms (-3.8%), median -0.780
+    portrait (pad columns)    22 images:  yolov8m_q8.dll  20.411 ms  yolov8m_q8_band.dll  20.367 ms  | B - A: mean -0.044 ms (-0.2%), median -0.043
+    square (no padding)        3 images:  yolov8m_q8.dll  20.400 ms  yolov8m_q8_band.dll  20.304 ms  | B - A: mean -0.096 ms (-0.5%), median -0.134
+      pad rows   1- 59:   1 images, A  20.384 ms, B - A -0.014 ms (-0.1%)
+      pad rows  60-119:   1 images, A  20.342 ms, B - A -0.005 ms (-0.0%)
+      pad rows 120-199:  31 images, A  20.388 ms, B - A -0.574 ms (-2.8%)
+      pad rows 200-640:  42 images, A  20.414 ms, B - A -0.964 ms (-4.7%)
+### 2026-12-14 11:22:43 research\band_bench.py 1 3 artifacts\families\yolov9m_q8\yolov9m_q8.dll artifacts\families\yolov9m_q8_band\yolov9m_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+1 threads, 100 images x 3 passes, chunks of 10: 30/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.48, max 2.41); waited 11 s of 110 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov9m_q8.dll 147.952 ms  yolov9m_q8_band.dll 144.131 ms  | B - A: mean -3.821 ms (-2.6%), median -4.313
+    landscape (pad rows)      75 images:  yolov9m_q8.dll 147.971 ms  yolov9m_q8_band.dll 142.816 ms  | B - A: mean -5.155 ms (-3.5%), median -5.575
+    portrait (pad columns)    22 images:  yolov9m_q8.dll 147.896 ms  yolov9m_q8_band.dll 148.087 ms  | B - A: mean +0.191 ms (+0.1%), median +0.104
+    square (no padding)        3 images:  yolov9m_q8.dll 147.887 ms  yolov9m_q8_band.dll 147.984 ms  | B - A: mean +0.096 ms (+0.1%), median +0.086
+      pad rows   1- 59:   1 images, A 148.026 ms, B - A -0.014 ms (-0.0%)
+      pad rows  60-119:   1 images, A 147.950 ms, B - A -2.086 ms (-1.4%)
+      pad rows 120-199:  31 images, A 147.975 ms, B - A -4.191 ms (-2.8%)
+      pad rows 200-640:  42 images, A 147.967 ms, B - A -6.063 ms (-4.1%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov9m_q8.dll 147.952 ms  yolov9m_q8_band.dll 144.131 ms  | B - A: mean -3.821 ms (-2.6%), median -4.313
+    landscape (pad rows)      75 images:  yolov9m_q8.dll 147.971 ms  yolov9m_q8_band.dll 142.816 ms  | B - A: mean -5.155 ms (-3.5%), median -5.575
+    portrait (pad columns)    22 images:  yolov9m_q8.dll 147.896 ms  yolov9m_q8_band.dll 148.087 ms  | B - A: mean +0.191 ms (+0.1%), median +0.104
+    square (no padding)        3 images:  yolov9m_q8.dll 147.887 ms  yolov9m_q8_band.dll 147.984 ms  | B - A: mean +0.096 ms (+0.1%), median +0.086
+      pad rows   1- 59:   1 images, A 148.026 ms, B - A -0.014 ms (-0.0%)
+      pad rows  60-119:   1 images, A 147.950 ms, B - A -2.086 ms (-1.4%)
+      pad rows 120-199:  31 images, A 147.975 ms, B - A -4.191 ms (-2.8%)
+      pad rows 200-640:  42 images, A 147.967 ms, B - A -6.063 ms (-4.1%)
+### 2026-12-14 11:25:38 research\band_bench.py 8 3 artifacts\families\yolov9m_q8\yolov9m_q8.dll artifacts\families\yolov9m_q8_band\yolov9m_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+8 threads, 100 images x 3 passes, chunks of 10: 26/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.52, max 5.12); waited 13 s of 28 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov9m_q8.dll  20.722 ms  yolov9m_q8_band.dll  20.470 ms  | B - A: mean -0.252 ms (-1.2%), median -0.353
+    landscape (pad rows)      75 images:  yolov9m_q8.dll  20.724 ms  yolov9m_q8_band.dll  20.337 ms  | B - A: mean -0.387 ms (-1.9%), median -0.435
+    portrait (pad columns)    22 images:  yolov9m_q8.dll  20.731 ms  yolov9m_q8_band.dll  20.883 ms  | B - A: mean +0.152 ms (+0.7%), median +0.031
+    square (no padding)        3 images:  yolov9m_q8.dll  20.622 ms  yolov9m_q8_band.dll  20.770 ms  | B - A: mean +0.149 ms (+0.7%), median +0.096
+      pad rows   1- 59:   1 images, A  20.654 ms, B - A +0.070 ms (+0.3%)
+      pad rows  60-119:   1 images, A  20.645 ms, B - A -0.119 ms (-0.6%)
+      pad rows 120-199:  31 images, A  20.712 ms, B - A -0.252 ms (-1.2%)
+      pad rows 200-640:  42 images, A  20.736 ms, B - A -0.504 ms (-2.4%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov9m_q8.dll  20.700 ms  yolov9m_q8_band.dll  20.444 ms  | B - A: mean -0.255 ms (-1.2%), median -0.342
+    landscape (pad rows)      75 images:  yolov9m_q8.dll  20.700 ms  yolov9m_q8_band.dll  20.308 ms  | B - A: mean -0.392 ms (-1.9%), median -0.424
+    portrait (pad columns)    22 images:  yolov9m_q8.dll  20.711 ms  yolov9m_q8_band.dll  20.865 ms  | B - A: mean +0.154 ms (+0.7%), median +0.031
+    square (no padding)        3 images:  yolov9m_q8.dll  20.622 ms  yolov9m_q8_band.dll  20.770 ms  | B - A: mean +0.149 ms (+0.7%), median +0.096
+      pad rows   1- 59:   1 images, A  20.654 ms, B - A -0.014 ms (-0.1%)
+      pad rows  60-119:   1 images, A  20.645 ms, B - A -0.119 ms (-0.6%)
+      pad rows 120-199:  31 images, A  20.686 ms, B - A -0.280 ms (-1.4%)
+      pad rows 200-640:  42 images, A  20.712 ms, B - A -0.489 ms (-2.4%)
+### 2026-12-14 11:27:14 research\band_bench.py 1 3 artifacts\families\yolov10m_q8\yolov10m_q8.dll artifacts\families\yolov10m_q8_band\yolov10m_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+1 threads, 100 images x 3 passes, chunks of 10: 27/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.47, max 3.00); waited 10 s of 85 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov10m_q8.dll 112.690 ms  yolov10m_q8_band.dll 106.711 ms  | B - A: mean -5.979 ms (-5.3%), median -6.410
+    landscape (pad rows)      75 images:  yolov10m_q8.dll 112.715 ms  yolov10m_q8_band.dll 104.728 ms  | B - A: mean -7.987 ms (-7.1%), median -9.126
+    portrait (pad columns)    22 images:  yolov10m_q8.dll 112.593 ms  yolov10m_q8_band.dll 112.674 ms  | B - A: mean +0.080 ms (+0.1%), median +0.083
+    square (no padding)        3 images:  yolov10m_q8.dll 112.758 ms  yolov10m_q8_band.dll 112.549 ms  | B - A: mean -0.209 ms (-0.2%), median -0.160
+      pad rows   1- 59:   1 images, A 112.810 ms, B - A -0.798 ms (-0.7%)
+      pad rows  60-119:   1 images, A 112.751 ms, B - A -2.912 ms (-2.6%)
+      pad rows 120-199:  31 images, A 112.636 ms, B - A -6.380 ms (-5.7%)
+      pad rows 200-640:  42 images, A 112.770 ms, B - A -9.465 ms (-8.4%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov10m_q8.dll 112.636 ms  yolov10m_q8_band.dll 106.418 ms  | B - A: mean -6.218 ms (-5.5%), median -6.479
+    landscape (pad rows)      75 images:  yolov10m_q8.dll 112.646 ms  yolov10m_q8_band.dll 104.338 ms  | B - A: mean -8.308 ms (-7.4%), median -9.220
+    portrait (pad columns)    22 images:  yolov10m_q8.dll 112.584 ms  yolov10m_q8_band.dll 112.674 ms  | B - A: mean +0.090 ms (+0.1%), median +0.083
+    square (no padding)        3 images:  yolov10m_q8.dll 112.758 ms  yolov10m_q8_band.dll 112.549 ms  | B - A: mean -0.209 ms (-0.2%), median -0.160
+      pad rows   1- 59:   1 images, A 112.810 ms, B - A -0.798 ms (-0.7%)
+      pad rows  60-119:   1 images, A 112.751 ms, B - A -2.912 ms (-2.6%)
+      pad rows 120-199:  31 images, A 112.605 ms, B - A -6.389 ms (-5.7%)
+      pad rows 200-640:  42 images, A 112.670 ms, B - A -10.032 ms (-8.9%)
+### 2026-12-14 11:29:43 research\band_bench.py 8 3 artifacts\families\yolov10m_q8\yolov10m_q8.dll artifacts\families\yolov10m_q8_band\yolov10m_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+8 threads, 100 images x 3 passes, chunks of 10: 28/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.57, max 6.25); waited 14 s of 26 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov10m_q8.dll  15.764 ms  yolov10m_q8_band.dll  15.229 ms  | B - A: mean -0.534 ms (-3.4%), median -0.575
+    landscape (pad rows)      75 images:  yolov10m_q8.dll  15.761 ms  yolov10m_q8_band.dll  15.048 ms  | B - A: mean -0.713 ms (-4.5%), median -0.761
+    portrait (pad columns)    22 images:  yolov10m_q8.dll  15.774 ms  yolov10m_q8_band.dll  15.779 ms  | B - A: mean +0.005 ms (+0.0%), median -0.005
+    square (no padding)        3 images:  yolov10m_q8.dll  15.755 ms  yolov10m_q8_band.dll  15.722 ms  | B - A: mean -0.033 ms (-0.2%), median -0.038
+      pad rows   1- 59:   1 images, A  15.752 ms, B - A -0.066 ms (-0.4%)
+      pad rows  60-119:   1 images, A  15.704 ms, B - A -0.249 ms (-1.6%)
+      pad rows 120-199:  31 images, A  15.756 ms, B - A -0.499 ms (-3.2%)
+      pad rows 200-640:  42 images, A  15.766 ms, B - A -0.897 ms (-5.7%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolov10m_q8.dll  15.757 ms  yolov10m_q8_band.dll  15.227 ms  | B - A: mean -0.530 ms (-3.4%), median -0.575
+    landscape (pad rows)      75 images:  yolov10m_q8.dll  15.757 ms  yolov10m_q8_band.dll  15.046 ms  | B - A: mean -0.712 ms (-4.5%), median -0.754
+    portrait (pad columns)    22 images:  yolov10m_q8.dll  15.760 ms  yolov10m_q8_band.dll  15.779 ms  | B - A: mean +0.019 ms (+0.1%), median +0.008
+    square (no padding)        3 images:  yolov10m_q8.dll  15.738 ms  yolov10m_q8_band.dll  15.722 ms  | B - A: mean -0.015 ms (-0.1%), median -0.006
+      pad rows   1- 59:   1 images, A  15.752 ms, B - A -0.066 ms (-0.4%)
+      pad rows  60-119:   1 images, A  15.704 ms, B - A -0.249 ms (-1.6%)
+      pad rows 120-199:  31 images, A  15.749 ms, B - A -0.494 ms (-3.1%)
+      pad rows 200-640:  42 images, A  15.764 ms, B - A -0.898 ms (-5.7%)
+### 2026-12-14 11:31:59 research\band_bench.py 1 3 artifacts\families\yolo11m_q8\yolo11m_q8.dll artifacts\families\yolo11m_q8_band\yolo11m_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+1 threads, 100 images x 3 passes, chunks of 10: 29/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.49, max 2.74); waited 14 s of 93 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo11m_q8.dll 119.758 ms  yolo11m_q8_band.dll 111.995 ms  | B - A: mean -7.762 ms (-6.5%), median -8.191
+    landscape (pad rows)      75 images:  yolo11m_q8.dll 119.735 ms  yolo11m_q8_band.dll 109.410 ms  | B - A: mean -10.324 ms (-8.6%), median -10.709
+    portrait (pad columns)    22 images:  yolo11m_q8.dll 119.800 ms  yolo11m_q8_band.dll 119.709 ms  | B - A: mean -0.091 ms (-0.1%), median -0.061
+    square (no padding)        3 images:  yolo11m_q8.dll 120.020 ms  yolo11m_q8_band.dll 120.046 ms  | B - A: mean +0.026 ms (+0.0%), median +0.058
+      pad rows   1- 59:   1 images, A 119.607 ms, B - A -0.520 ms (-0.4%)
+      pad rows  60-119:   1 images, A 119.552 ms, B - A -3.810 ms (-3.2%)
+      pad rows 120-199:  31 images, A 119.848 ms, B - A -8.058 ms (-6.7%)
+      pad rows 200-640:  42 images, A 119.658 ms, B - A -12.385 ms (-10.4%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo11m_q8.dll 119.755 ms  yolo11m_q8_band.dll 111.994 ms  | B - A: mean -7.761 ms (-6.5%), median -8.191
+    landscape (pad rows)      75 images:  yolo11m_q8.dll 119.732 ms  yolo11m_q8_band.dll 109.408 ms  | B - A: mean -10.324 ms (-8.6%), median -10.709
+    portrait (pad columns)    22 images:  yolo11m_q8.dll 119.797 ms  yolo11m_q8_band.dll 119.709 ms  | B - A: mean -0.088 ms (-0.1%), median -0.061
+    square (no padding)        3 images:  yolo11m_q8.dll 120.020 ms  yolo11m_q8_band.dll 120.046 ms  | B - A: mean +0.026 ms (+0.0%), median +0.058
+      pad rows   1- 59:   1 images, A 119.607 ms, B - A -0.520 ms (-0.4%)
+      pad rows  60-119:   1 images, A 119.552 ms, B - A -3.810 ms (-3.2%)
+      pad rows 120-199:  31 images, A 119.847 ms, B - A -8.057 ms (-6.7%)
+      pad rows 200-640:  42 images, A 119.655 ms, B - A -12.385 ms (-10.4%)
+### 2026-12-14 11:39:14 research\band_bench.py 8 3 artifacts\families\yolo11m_q8\yolo11m_q8.dll artifacts\families\yolo11m_q8_band\yolo11m_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+8 threads, 100 images x 3 passes, chunks of 10: 27/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.38, max 7.28); waited 11 s of 24 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo11m_q8.dll  17.923 ms  yolo11m_q8_band.dll  16.974 ms  | B - A: mean -0.949 ms (-5.3%), median -1.026
+    landscape (pad rows)      75 images:  yolo11m_q8.dll  17.905 ms  yolo11m_q8_band.dll  16.660 ms  | B - A: mean -1.246 ms (-7.0%), median -1.196
+    portrait (pad columns)    22 images:  yolo11m_q8.dll  17.908 ms  yolo11m_q8_band.dll  17.920 ms  | B - A: mean +0.012 ms (+0.1%), median +0.003
+    square (no padding)        3 images:  yolo11m_q8.dll  18.463 ms  yolo11m_q8_band.dll  17.884 ms  | B - A: mean -0.579 ms (-3.1%), median -0.167
+      pad rows   1- 59:   1 images, A  17.805 ms, B - A -0.061 ms (-0.3%)
+      pad rows  60-119:   1 images, A  18.342 ms, B - A -0.987 ms (-5.4%)
+      pad rows 120-199:  31 images, A  17.902 ms, B - A -0.943 ms (-5.3%)
+      pad rows 200-640:  42 images, A  17.900 ms, B - A -1.503 ms (-8.4%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo11m_q8.dll  17.901 ms  yolo11m_q8_band.dll  16.974 ms  | B - A: mean -0.927 ms (-5.2%), median -0.995
+    landscape (pad rows)      75 images:  yolo11m_q8.dll  17.894 ms  yolo11m_q8_band.dll  16.660 ms  | B - A: mean -1.235 ms (-6.9%), median -1.196
+    portrait (pad columns)    22 images:  yolo11m_q8.dll  17.896 ms  yolo11m_q8_band.dll  17.920 ms  | B - A: mean +0.025 ms (+0.1%), median +0.028
+    square (no padding)        3 images:  yolo11m_q8.dll  18.109 ms  yolo11m_q8_band.dll  17.884 ms  | B - A: mean -0.225 ms (-1.2%), median -0.167
+      pad rows   1- 59:   1 images, A  17.805 ms, B - A -0.061 ms (-0.3%)
+      pad rows  60-119:   1 images, A  18.342 ms, B - A -0.987 ms (-5.4%)
+      pad rows 120-199:  31 images, A  17.886 ms, B - A -0.927 ms (-5.2%)
+      pad rows 200-640:  42 images, A  17.892 ms, B - A -1.496 ms (-8.4%)
+### 2026-12-14 11:40:43 research\band_bench.py 1 3 artifacts\families\yolo12m_q8\yolo12m_q8.dll artifacts\families\yolo12m_q8_band\yolo12m_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+1 threads, 100 images x 3 passes, chunks of 10: 30/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.54, max 2.29); waited 11 s of 113 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo12m_q8.dll 155.218 ms  yolo12m_q8_band.dll 147.250 ms  | B - A: mean -7.968 ms (-5.1%), median -8.821
+    landscape (pad rows)      75 images:  yolo12m_q8.dll 155.017 ms  yolo12m_q8_band.dll 144.709 ms  | B - A: mean -10.308 ms (-6.6%), median -10.791
+    portrait (pad columns)    22 images:  yolo12m_q8.dll 155.893 ms  yolo12m_q8_band.dll 154.858 ms  | B - A: mean -1.036 ms (-0.7%), median -0.263
+    square (no padding)        3 images:  yolo12m_q8.dll 155.288 ms  yolo12m_q8_band.dll 154.995 ms  | B - A: mean -0.293 ms (-0.2%), median -0.350
+      pad rows   1- 59:   1 images, A 155.059 ms, B - A -1.007 ms (-0.6%)
+      pad rows  60-119:   1 images, A 154.880 ms, B - A -4.096 ms (-2.6%)
+      pad rows 120-199:  31 images, A 155.152 ms, B - A -8.468 ms (-5.5%)
+      pad rows 200-640:  42 images, A 154.919 ms, B - A -12.035 ms (-7.8%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo12m_q8.dll 155.218 ms  yolo12m_q8_band.dll 147.250 ms  | B - A: mean -7.968 ms (-5.1%), median -8.821
+    landscape (pad rows)      75 images:  yolo12m_q8.dll 155.017 ms  yolo12m_q8_band.dll 144.709 ms  | B - A: mean -10.308 ms (-6.6%), median -10.791
+    portrait (pad columns)    22 images:  yolo12m_q8.dll 155.893 ms  yolo12m_q8_band.dll 154.858 ms  | B - A: mean -1.036 ms (-0.7%), median -0.263
+    square (no padding)        3 images:  yolo12m_q8.dll 155.288 ms  yolo12m_q8_band.dll 154.995 ms  | B - A: mean -0.293 ms (-0.2%), median -0.350
+      pad rows   1- 59:   1 images, A 155.059 ms, B - A -1.007 ms (-0.6%)
+      pad rows  60-119:   1 images, A 154.880 ms, B - A -4.096 ms (-2.6%)
+      pad rows 120-199:  31 images, A 155.152 ms, B - A -8.468 ms (-5.5%)
+      pad rows 200-640:  42 images, A 154.919 ms, B - A -12.035 ms (-7.8%)
+### 2026-12-14 11:44:33 research\band_bench.py 8 3 artifacts\families\yolo12m_q8\yolo12m_q8.dll artifacts\families\yolo12m_q8_band\yolo12m_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+8 threads, 100 images x 3 passes, chunks of 10: 27/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.46, max 5.47); waited 11 s of 28 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo12m_q8.dll  23.368 ms  yolo12m_q8_band.dll  22.398 ms  | B - A: mean -0.970 ms (-4.2%), median -1.087
+    landscape (pad rows)      75 images:  yolo12m_q8.dll  23.390 ms  yolo12m_q8_band.dll  22.084 ms  | B - A: mean -1.306 ms (-5.6%), median -1.305
+    portrait (pad columns)    22 images:  yolo12m_q8.dll  23.307 ms  yolo12m_q8_band.dll  23.321 ms  | B - A: mean +0.014 ms (+0.1%), median -0.049
+    square (no padding)        3 images:  yolo12m_q8.dll  23.266 ms  yolo12m_q8_band.dll  23.478 ms  | B - A: mean +0.211 ms (+0.9%), median +0.209
+      pad rows   1- 59:   1 images, A  23.162 ms, B - A +0.093 ms (+0.4%)
+      pad rows  60-119:   1 images, A  23.385 ms, B - A -0.529 ms (-2.3%)
+      pad rows 120-199:  31 images, A  23.497 ms, B - A -1.086 ms (-4.6%)
+      pad rows 200-640:  42 images, A  23.316 ms, B - A -1.520 ms (-6.5%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo12m_q8.dll  23.357 ms  yolo12m_q8_band.dll  22.384 ms  | B - A: mean -0.973 ms (-4.2%), median -1.094
+    landscape (pad rows)      75 images:  yolo12m_q8.dll  23.377 ms  yolo12m_q8_band.dll  22.068 ms  | B - A: mean -1.309 ms (-5.6%), median -1.305
+    portrait (pad columns)    22 images:  yolo12m_q8.dll  23.301 ms  yolo12m_q8_band.dll  23.311 ms  | B - A: mean +0.009 ms (+0.0%), median -0.049
+    square (no padding)        3 images:  yolo12m_q8.dll  23.266 ms  yolo12m_q8_band.dll  23.478 ms  | B - A: mean +0.211 ms (+0.9%), median +0.209
+      pad rows   1- 59:   1 images, A  23.162 ms, B - A +0.093 ms (+0.4%)
+      pad rows  60-119:   1 images, A  23.385 ms, B - A -0.529 ms (-2.3%)
+      pad rows 120-199:  31 images, A  23.465 ms, B - A -1.089 ms (-4.6%)
+      pad rows 200-640:  42 images, A  23.316 ms, B - A -1.523 ms (-6.5%)
+### 2026-12-14 11:46:39 research\band_bench.py 1 3 artifacts\families\yolo26m_q8\yolo26m_q8.dll artifacts\families\yolo26m_q8_band\yolo26m_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+1 threads, 100 images x 3 passes, chunks of 10: 27/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.47, max 3.17); waited 12 s of 90 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo26m_q8.dll 118.978 ms  yolo26m_q8_band.dll 111.216 ms  | B - A: mean -7.762 ms (-6.5%), median -8.314
+    landscape (pad rows)      75 images:  yolo26m_q8.dll 118.987 ms  yolo26m_q8_band.dll 108.675 ms  | B - A: mean -10.313 ms (-8.7%), median -10.670
+    portrait (pad columns)    22 images:  yolo26m_q8.dll 118.906 ms  yolo26m_q8_band.dll 118.796 ms  | B - A: mean -0.111 ms (-0.1%), median -0.101
+    square (no padding)        3 images:  yolo26m_q8.dll 119.279 ms  yolo26m_q8_band.dll 119.168 ms  | B - A: mean -0.110 ms (-0.1%), median -0.108
+      pad rows   1- 59:   1 images, A 119.041 ms, B - A -0.521 ms (-0.4%)
+      pad rows  60-119:   1 images, A 118.571 ms, B - A -3.614 ms (-3.0%)
+      pad rows 120-199:  31 images, A 119.084 ms, B - A -8.093 ms (-6.8%)
+      pad rows 200-640:  42 images, A 118.924 ms, B - A -12.344 ms (-10.4%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo26m_q8.dll 118.957 ms  yolo26m_q8_band.dll 111.192 ms  | B - A: mean -7.765 ms (-6.5%), median -8.311
+    landscape (pad rows)      75 images:  yolo26m_q8.dll 118.959 ms  yolo26m_q8_band.dll 108.643 ms  | B - A: mean -10.316 ms (-8.7%), median -10.670
+    portrait (pad columns)    22 images:  yolo26m_q8.dll 118.903 ms  yolo26m_q8_band.dll 118.794 ms  | B - A: mean -0.109 ms (-0.1%), median -0.101
+    square (no padding)        3 images:  yolo26m_q8.dll 119.279 ms  yolo26m_q8_band.dll 119.161 ms  | B - A: mean -0.118 ms (-0.1%), median -0.108
+      pad rows   1- 59:   1 images, A 119.041 ms, B - A -0.521 ms (-0.4%)
+      pad rows  60-119:   1 images, A 118.571 ms, B - A -3.792 ms (-3.2%)
+      pad rows 120-199:  31 images, A 119.047 ms, B - A -8.093 ms (-6.8%)
+      pad rows 200-640:  42 images, A 118.902 ms, B - A -12.346 ms (-10.4%)
+### 2026-12-14 11:49:47 research\band_bench.py 8 3 artifacts\families\yolo26m_q8\yolo26m_q8.dll artifacts\families\yolo26m_q8_band\yolo26m_q8_band.dll --inputs research\results\band_inputs200.npz --n 100 --chunk 10
+8 threads, 100 images x 3 passes, chunks of 10: 29/30 rounds quiet (foreign load < 2.5 cores in every block; per block median 0.43, max 10.03); waited 127 s of 141 s
+  [quiet rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo26m_q8.dll  17.697 ms  yolo26m_q8_band.dll  16.790 ms  | B - A: mean -0.908 ms (-5.1%), median -1.026
+    landscape (pad rows)      75 images:  yolo26m_q8.dll  17.707 ms  yolo26m_q8_band.dll  16.481 ms  | B - A: mean -1.225 ms (-6.9%), median -1.289
+    portrait (pad columns)    22 images:  yolo26m_q8.dll  17.674 ms  yolo26m_q8_band.dll  17.729 ms  | B - A: mean +0.055 ms (+0.3%), median +0.015
+    square (no padding)        3 images:  yolo26m_q8.dll  17.633 ms  yolo26m_q8_band.dll  17.606 ms  | B - A: mean -0.027 ms (-0.2%), median -0.050
+      pad rows   1- 59:   1 images, A  17.743 ms, B - A -0.052 ms (-0.3%)
+      pad rows  60-119:   1 images, A  17.596 ms, B - A -0.196 ms (-1.1%)
+      pad rows 120-199:  31 images, A  17.743 ms, B - A -0.939 ms (-5.3%)
+      pad rows 200-640:  42 images, A  17.682 ms, B - A -1.489 ms (-8.4%)
+  [all rounds: per image the minimum over its passes, then the mean over the images]
+    all                      100 images:  yolo26m_q8.dll  17.697 ms  yolo26m_q8_band.dll  16.790 ms  | B - A: mean -0.908 ms (-5.1%), median -1.026
+    landscape (pad rows)      75 images:  yolo26m_q8.dll  17.707 ms  yolo26m_q8_band.dll  16.481 ms  | B - A: mean -1.225 ms (-6.9%), median -1.289
+    portrait (pad columns)    22 images:  yolo26m_q8.dll  17.674 ms  yolo26m_q8_band.dll  17.729 ms  | B - A: mean +0.055 ms (+0.3%), median +0.015
+    square (no padding)        3 images:  yolo26m_q8.dll  17.633 ms  yolo26m_q8_band.dll  17.606 ms  | B - A: mean -0.027 ms (-0.2%), median -0.050
+      pad rows   1- 59:   1 images, A  17.743 ms, B - A -0.052 ms (-0.3%)
+      pad rows  60-119:   1 images, A  17.596 ms, B - A -0.196 ms (-1.1%)
+      pad rows 120-199:  31 images, A  17.743 ms, B - A -0.939 ms (-5.3%)
+      pad rows 200-640:  42 images, A  17.682 ms, B - A -1.489 ms (-8.4%)

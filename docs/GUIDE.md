@@ -364,20 +364,66 @@ python research/tasks/summarize_val.py; python research/tasks/summarize_bench.py
 `task_val.py` swaps only the ONNX Runtime session's `run()` for the library, so the data loading, preprocessing,
 decoding and metrics are Ultralytics' own for both engines.
 
-## 11. Older detectors and ImageNet classifiers
+## 11. The YOLO family and the ImageNet classifiers
 
-YOLOv5u, YOLOv8, YOLOv9, YOLOv10, YOLO11 and YOLO12 at n and s, and six torchvision classifiers (the paper's
-Section 9; report `docs/reports/2026-12-13-model-families.md`):
+The paper's Section 7 compares 21 detectors, YOLOv5u, YOLOv8, YOLOv9, YOLOv10, YOLO11, YOLO12 and YOLO26 at n, s
+and m (YOLOv9: t, s and m), with ONNX Runtime and OpenVINO in fp32 and static int8 (report
+`docs/reports/2026-12-14-yolo-family-study.md`). Appendix D covers six torchvision classifiers (report
+`docs/reports/2026-12-13-model-families.md`).
+
+### The 21 detectors
 
 ```powershell
-python research/families/export_onnx.py --stems yolov8n,resnet18           # ONNX references
-python research/families/run_builds.py --stems yolov8n,resnet18            # int8 builds (add --fp32 for fp32)
-python research/families/run_map.py --stems yolov8n --engines ort,q8       # COCO val2017
+python research/families/download_weights.py                     # older checkpoints (YOLO26: scripts/fetch_checkpoints.py yolo26n yolo26s yolo26m)
+python scripts/fetch_checkpoints.py --verify-only                # every checkpoint against docs/checkpoints.sha256
+python research/families/export_onnx.py --stems yolov8n,yolov8s,yolov8m  # fp32 ONNX for the baselines and the validator
+python research/families/run_builds.py --stems yolov8n,yolov8s   # FPQ int8: GPTQ codes, int8 attention, row windows
+python research/families/run_builds.py --stems yolov8m --extra=--wino      # m builds add carry-sparse Winograd
+python research/families/yfam_pipeline.py --slots 3 --threads 4  # static int8 baselines, then COCO val2017 per engine
+python research/families/yfam_pipeline.py --only ortg            # the control: ONNX Runtime int8 with FPQ's weights
+python research/families/yfam_census.py                          # MACs by class, heads, band reach (yfam_census.json)
+python research/families/yfam_passes.py                          # which rewrites and plans fire (yfam_passes.json)
+python research/families/yfam_band.py                            # band builds, checked bit for bit against the defaults
+python research/families/yfam_cert.py                            # Lean certificates of the 18 older detectors
+python research/families/yfam_sweep.py                           # latency, band timing, profiles, NMS (quiet machine)
+python research/families/yfam_summary.py                         # tables -> research/families/results/yfam_summary.md
+python research/families/yfam_tex.py                             # the paper's table bodies and numbers
+```
+
+- **All 21 stems.** Each command takes `--stems` with a comma list; without it, the yfam scripts run all 21
+  (`yfam_cert.py`: the 18 older detectors, since YOLO26 has its certificates from its final builds).
+- **Re-runnable.** `yfam_pipeline.py` skips every job whose result is already in
+  `research/families/results/task_val.jsonl` (tags `fam_<stem>_<engine>`), so it can be restarted after an
+  interruption.
+- **The static int8 flows** (`research/ov/ort_int8_fam.py`, `research/ov/ov_int8_fam.py`) calibrate on the 128
+  images of coco128. Like Ultralytics' own OpenVINO int8 export, they keep every Sigmoid, the Detect head's own ops
+  and its DFL in float. The control (`research/ov/ort_int8_gptq.py`) runs ONNX Runtime's flow with FPQ's GPTQ
+  weights.
+- **YOLO26** is built here with the same flags as the other generations. Its final builds (the paper's
+  Section 8; section 4 here, "The paper's final builds") add band reuse, the sparse box head and the transposed
+  twin.
+- **Timing** needs a quiet machine. `yfam_sweep.py` waits until the machine has stayed under `--quiet-cores` busy
+  cores for `--quiet-hold` seconds (at most `--wait-max` before each latency group and `--step-wait` before each
+  later run, then it goes on and says so), and every record keeps the foreign load measured during its runs.
+  `--skip 1,2,3` leaves out the latency groups (n, s, m), `4` the band timing, `5` the profiles and `6` NMS;
+  `--prof-stems` limits the profiles to the stems given. The paper's NMS run waited only for under 4 busy cores held for
+  20 s (as `--skip 1,2,3,4,5 --quiet-cores 4 --quiet-hold 20` would), because outside load stayed near 2 busy cores; `yfam_nms.py` keeps the minimum of five
+  runs per image and records the outside load per model in `yfam_nms.json`.
+
+### The ImageNet classifiers
+
+```powershell
+python research/families/download_weights.py                               # torchvision DEFAULT weights
+python research/families/export_onnx.py --stems resnet18                   # ONNX reference
+python research/families/run_builds.py --stems resnet18                    # int8 build (add --fp32 for fp32)
 python research/families/run_imagenet.py --stems resnet18 --engines ort,q8 # ImageNetV2
 python research/families/selfcheck_all.py                                  # same bits on repeated multi-thread runs
-python research/families/sweep_all.py                                      # all latency runs, waits for a quiet machine
+python research/families/sweep_all.py                                      # latency, waits for a quiet machine
 python research/families/summarize.py                                      # tables -> research/families/results/summary.md
 ```
+
+The earlier study of 12 older detectors at n and s (report `2026-12-13-model-families.md`) used `run_map.py
+--engines ort,q8` and `sweep_all.py`; its records stay in `research/families/results/`.
 
 ## 12. Proofs and certificates
 
@@ -386,12 +432,12 @@ cd proofs
 lake exe cache get              # Mathlib's prebuilt files
 lake build                      # all modules
 lake env lean AxiomAudit.lean   # expect: theorems using other axioms: 0
-python count_theorems.py        # expect: total 193
+python count_theorems.py        # expect: total 229
 cd ..
 ```
 
-The three certificate modules `proofs/Proofs/Cert/Yolo26{n,s,m}.lean` are generated from the bias and scale bit
-patterns that a build dumps when `PT2N_FP_CERT` names a file (the build appends to it, so start from a new file). To
+YOLO26's three certificate modules, `proofs/Proofs/Cert/Yolo26{n,s,m}.lean`, are generated from the bias and scale
+bit patterns that a build dumps when `PT2N_FP_CERT` names a file (the build appends to it, so start from a new file). To
 regenerate the YOLO26n module and compare it with the committed one:
 
 ```powershell
@@ -408,6 +454,10 @@ Expected: every entry is unchanged. Two layer labels in comments differ (`n886` 
 
 For s and m, `fp_cert_lean.py` takes extra arguments: `Yolo26s 10 10000000 28` and `Yolo26m 7 10000000 21`
 (`docs/reports/2026-12-11-fpq-int8-results.md`, "Reproduce").
+
+The 18 modules of the other generations come from their family builds: `python research/families/yfam_cert.py
+--stems yolov8n` lowers the build as `research/families/build.py` does, dumps the bit patterns, re-checks every
+channel in exact integer arithmetic and writes `proofs/Proofs/Cert/Yolov8n.lean` (section 11).
 `proofs/README.md` lists what each module proves and what lies outside the proofs.
 
 ## 13. Troubleshooting

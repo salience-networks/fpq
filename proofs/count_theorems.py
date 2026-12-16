@@ -2,7 +2,7 @@
 
 Rule: declarations introduced by `theorem` or `lemma` (with or without attributes or modifiers such as `private`)
 in the modules that `Proofs.lean` imports. Auxiliary theorems the elaborator generates are not counted
-(AxiomAudit.lean audits those too). Prints one line per module and the total; the paper reports 193.
+(AxiomAudit.lean audits those too). Prints one line per module and the total; the paper reports 229.
 
     python proofs/count_theorems.py
 """

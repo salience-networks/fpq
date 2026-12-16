@@ -1,15 +1,76 @@
-\begin{thebibliography}{74}
+\begin{thebibliography}{77}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
 
-\bibitem[{Ultralytics}(2026{\natexlab{a}})]{S-10}
+\bibitem[{Ultralytics}(2026{\natexlab{a}})]{S-69}
+{Ultralytics}.
+\newblock {Ultralytics} {YOLOv5}.
+\newblock \url{https://docs.ultralytics.com/models/yolov5/},
+  2026{\natexlab{a}}.
+\newblock Accessed 2026-12-14.
+
+\bibitem[{Ultralytics}(2026{\natexlab{b}})]{S-70}
+{Ultralytics}.
+\newblock {YOLOv8} models, benchmarks and usage examples.
+\newblock \url{https://docs.ultralytics.com/models/yolov8/},
+  2026{\natexlab{b}}.
+\newblock Accessed 2026-12-14.
+
+\bibitem[Wang et~al.(2024{\natexlab{a}})Wang, Yeh, and Liao]{S-71}
+Chien-Yao Wang, I-Hau Yeh, and Hong-Yuan~Mark Liao.
+\newblock {YOLOv9}: Learning what you want to learn using programmable gradient
+  information.
+\newblock arXiv:2402.13616, 2024{\natexlab{a}}.
+\newblock Accessed 2026-12-13.
+
+\bibitem[{Ultralytics}(2026{\natexlab{c}})]{S-81}
+{Ultralytics}.
+\newblock {YOLOv9}: A leap forward in object detection technology.
+\newblock \url{https://docs.ultralytics.com/models/yolov9/},
+  2026{\natexlab{c}}.
+\newblock Accessed 2026-12-14.
+
+\bibitem[Wang et~al.(2024{\natexlab{b}})Wang, Chen, Liu, et~al.]{S-72}
+Ao~Wang, Hui Chen, Lihao Liu, et~al.
+\newblock {YOLOv10}: Real-time end-to-end object detection.
+\newblock arXiv:2405.14458 (NeurIPS 2024), 2024{\natexlab{b}}.
+\newblock Accessed 2026-12-13.
+
+\bibitem[{Ultralytics}(2026{\natexlab{d}})]{S-82}
+{Ultralytics}.
+\newblock {YOLOv10}: Real-time end-to-end object detection.
+\newblock \url{https://docs.ultralytics.com/models/yolov10/},
+  2026{\natexlab{d}}.
+\newblock Accessed 2026-12-14.
+
+\bibitem[{Ultralytics}(2026{\natexlab{e}})]{S-73}
+{Ultralytics}.
+\newblock {YOLO11} models, benchmarks and usage examples.
+\newblock \url{https://docs.ultralytics.com/models/yolo11/},
+  2026{\natexlab{e}}.
+\newblock Accessed 2026-12-14.
+
+\bibitem[Tian et~al.(2025)Tian, Ye, and Doermann]{S-74}
+Yunjie Tian, Qixiang Ye, and David Doermann.
+\newblock {YOLOv12}: Attention-centric real-time object detectors.
+\newblock arXiv:2502.12524, 2025.
+\newblock Accessed 2026-12-13.
+
+\bibitem[{Ultralytics}(2026{\natexlab{f}})]{S-83}
+{Ultralytics}.
+\newblock {YOLO12}: Attention-centric object detection.
+\newblock \url{https://docs.ultralytics.com/models/yolo12/},
+  2026{\natexlab{f}}.
+\newblock Accessed 2026-12-14.
+
+\bibitem[{Ultralytics}(2026{\natexlab{g}})]{S-10}
 {Ultralytics}.
 \newblock Ultralytics {YOLO26}.
 \newblock \url{https://docs.ultralytics.com/models/yolo26/},
-  2026{\natexlab{a}}.
+  2026{\natexlab{g}}.
 \newblock Accessed 2026-12-13.
 
 \bibitem[Jocher et~al.(2026)Jocher, Qiu, Liu, et~al.]{S-11}
@@ -35,20 +96,20 @@ Jason Ansel, Edward Yang, Horace He, et~al.
   \url{https://docs.pytorch.org/docs/2.15/generated/torch.compile.html}, 2026.
 \newblock Accessed 2026-12-13.
 
+\bibitem[{ONNX Runtime developers}(2026)]{S-04}
+{ONNX Runtime developers}.
+\newblock Quantize {ONNX} models.
+\newblock
+  \url{https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html},
+  2026.
+\newblock Accessed 2026-12-13.
+
 \bibitem[Fang et~al.(2026)Fang, Xia, Gong, et~al.]{S-03}
 Leslie Fang, Weiwen Xia, Jiong Gong, et~al.
 \newblock {PyTorch} 2 export quantization with {X86} backend through
   {Inductor}.
 \newblock torchao documentation,
   \url{https://docs.pytorch.org/ao/main/pt2e_quantization/pt2e_quant_x86_inductor.html},
-  2026.
-\newblock Accessed 2026-12-13.
-
-\bibitem[{ONNX Runtime developers}(2026)]{S-04}
-{ONNX Runtime developers}.
-\newblock Quantize {ONNX} models.
-\newblock
-  \url{https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html},
   2026.
 \newblock Accessed 2026-12-13.
 
@@ -75,6 +136,12 @@ Benoit Jacob, Skirmantas Kligys, Bo~Chen, et~al.
 Markus Nagel, Marios Fournarakis, Rana~Ali Amjad, et~al.
 \newblock A white paper on neural network quantization.
 \newblock arXiv:2106.08295, 2021.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Wang et~al.(2023)Wang, Sun, Shi, et~al.]{S-21}
+Mingze Wang, Huixin Sun, Jun Shi, et~al.
+\newblock {Q-YOLO}: Efficient inference for real-time object detection.
+\newblock arXiv:2307.04816, 2023.
 \newblock Accessed 2026-12-13.
 
 \bibitem[Dai et~al.(2021)Dai, Venkatesan, Ren, et~al.]{S-18}
@@ -138,12 +205,6 @@ Edouard Yvinec, Arnaud Dapogny, Matthieu Cord, and Kevin Bailly.
 \newblock In \emph{International Conference on Learning Representations
   (ICLR)}, 2023.
 \newblock arXiv:2301.09858. Accessed 2026-12-13.
-
-\bibitem[Wang et~al.(2023)Wang, Sun, Shi, et~al.]{S-21}
-Mingze Wang, Huixin Sun, Jun Shi, et~al.
-\newblock {Q-YOLO}: Efficient inference for real-time object detection.
-\newblock arXiv:2307.04816, 2023.
-\newblock Accessed 2026-12-13.
 
 \bibitem[Gasparakis and Karunaratne(2025)]{S-22}
 Harris Gasparakis and Dissanayaka Mudiyanselage Emil~Manupa Karunaratne.
@@ -243,11 +304,11 @@ Marius Cordts, Mohamed Omran, Sebastian Ramos, et~al.
 \newblock arXiv:1604.01685, 2016.
 \newblock Accessed 2026-12-13.
 
-\bibitem[{Ultralytics}(2026{\natexlab{b}})]{S-68}
+\bibitem[{Ultralytics}(2026{\natexlab{h}})]{S-68}
 {Ultralytics}.
 \newblock Semantic segmentation with {Ultralytics} {YOLO}.
 \newblock \url{https://docs.ultralytics.com/tasks/semantic/},
-  2026{\natexlab{b}}.
+  2026{\natexlab{h}}.
 \newblock Accessed 2026-12-13.
 
 \bibitem[Silberman et~al.(2012)Silberman, Kohli, Hoiem, and Fergus]{S-62}
@@ -257,10 +318,10 @@ Nathan Silberman, Pushmeet Kohli, Derek Hoiem, and Rob Fergus.
 \newblock Dataset page; the authors ask users to cite Indoor Segmentation and
   Support Inference from RGBD Images, ECCV 2012. Accessed 2026-12-13.
 
-\bibitem[{Ultralytics}(2026{\natexlab{c}})]{S-66}
+\bibitem[{Ultralytics}(2026{\natexlab{i}})]{S-66}
 {Ultralytics}.
 \newblock Monocular depth estimation with {Ultralytics} {YOLO}.
-\newblock \url{https://docs.ultralytics.com/tasks/depth/}, 2026{\natexlab{c}}.
+\newblock \url{https://docs.ultralytics.com/tasks/depth/}, 2026{\natexlab{i}}.
 \newblock Accessed 2026-12-13.
 
 \bibitem[Recht et~al.(2019)Recht, Roelofs, Schmidt, et~al.]{S-65}
@@ -282,89 +343,10 @@ Gui-Song Xia, Xiang Bai, Jian Ding, et~al.
   (CVPR)}, 2018.
 \newblock arXiv:1711.10398. Accessed 2026-12-13.
 
-\bibitem[{Ultralytics}(2026{\natexlab{d}})]{S-67}
+\bibitem[{Ultralytics}(2026{\natexlab{j}})]{S-67}
 {Ultralytics}.
 \newblock Oriented bounding box detection with {Ultralytics} {YOLO}.
-\newblock \url{https://docs.ultralytics.com/tasks/obb/}, 2026{\natexlab{d}}.
-\newblock Accessed 2026-12-13.
-
-\bibitem[{Ultralytics}(2026{\natexlab{e}})]{S-69}
-{Ultralytics}.
-\newblock {Ultralytics} {YOLOv5}.
-\newblock \url{https://docs.ultralytics.com/models/yolov5/},
-  2026{\natexlab{e}}.
-\newblock Accessed 2026-12-13.
-
-\bibitem[{Ultralytics}(2026{\natexlab{f}})]{S-70}
-{Ultralytics}.
-\newblock {YOLOv8} models, benchmarks and usage examples.
-\newblock \url{https://docs.ultralytics.com/models/yolov8/},
-  2026{\natexlab{f}}.
-\newblock Accessed 2026-12-13.
-
-\bibitem[Wang et~al.(2024{\natexlab{a}})Wang, Yeh, and Liao]{S-71}
-Chien-Yao Wang, I-Hau Yeh, and Hong-Yuan~Mark Liao.
-\newblock {YOLOv9}: Learning what you want to learn using programmable gradient
-  information.
-\newblock arXiv:2402.13616, 2024{\natexlab{a}}.
-\newblock Accessed 2026-12-13.
-
-\bibitem[Wang et~al.(2024{\natexlab{b}})Wang, Chen, Liu, et~al.]{S-72}
-Ao~Wang, Hui Chen, Lihao Liu, et~al.
-\newblock {YOLOv10}: Real-time end-to-end object detection.
-\newblock arXiv:2405.14458 (NeurIPS 2024), 2024{\natexlab{b}}.
-\newblock Accessed 2026-12-13.
-
-\bibitem[{Ultralytics}(2026{\natexlab{g}})]{S-73}
-{Ultralytics}.
-\newblock {YOLO11} models, benchmarks and usage examples.
-\newblock \url{https://docs.ultralytics.com/models/yolo11/},
-  2026{\natexlab{g}}.
-\newblock Accessed 2026-12-13.
-
-\bibitem[Tian et~al.(2025)Tian, Ye, and Doermann]{S-74}
-Yunjie Tian, Qixiang Ye, and David Doermann.
-\newblock {YOLOv12}: Attention-centric real-time object detectors.
-\newblock arXiv:2502.12524, 2025.
-\newblock Accessed 2026-12-13.
-
-\bibitem[He et~al.(2015)He, Zhang, Ren, and Sun]{S-75}
-Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.
-\newblock Deep residual learning for image recognition.
-\newblock arXiv:1512.03385, 2015.
-\newblock Accessed 2026-12-13.
-
-\bibitem[Sandler et~al.(2018)Sandler, Howard, Zhu, Zhmoginov, and Chen]{S-76}
-Mark Sandler, Andrew Howard, Menglong Zhu, Andrey Zhmoginov, and Liang-Chieh
-  Chen.
-\newblock {MobileNetV2}: Inverted residuals and linear bottlenecks.
-\newblock In \emph{Proceedings of the IEEE Conference on Computer Vision and
-  Pattern Recognition (CVPR)}, pages 4510--4520, 2018.
-\newblock arXiv:1801.04381. Accessed 2026-12-13.
-
-\bibitem[Howard et~al.(2019)Howard, Sandler, Chu, et~al.]{S-77}
-Andrew Howard, Mark Sandler, Grace Chu, et~al.
-\newblock Searching for {MobileNetV3}.
-\newblock arXiv:1905.02244 (ICCV 2019), 2019.
-\newblock Accessed 2026-12-13.
-
-\bibitem[Tan and Le(2019)]{S-78}
-Mingxing Tan and Quoc~V. Le.
-\newblock {EfficientNet}: Rethinking model scaling for convolutional neural
-  networks.
-\newblock In \emph{International Conference on Machine Learning (ICML)}, 2019.
-\newblock arXiv:1905.11946. Accessed 2026-12-13.
-
-\bibitem[Liu et~al.(2022)Liu, Mao, Wu, et~al.]{S-79}
-Zhuang Liu, Hanzi Mao, Chao-Yuan Wu, et~al.
-\newblock A {ConvNet} for the 2020s.
-\newblock arXiv:2201.03545 (CVPR 2022), 2022.
-\newblock Accessed 2026-12-13.
-
-\bibitem[{TorchVision contributors}(2026)]{S-80}
-{TorchVision contributors}.
-\newblock Models and pre-trained weights ({Torchvision} 0.29 documentation).
-\newblock \url{https://docs.pytorch.org/vision/stable/models.html}, 2026.
+\newblock \url{https://docs.ultralytics.com/tasks/obb/}, 2026{\natexlab{j}}.
 \newblock Accessed 2026-12-13.
 
 \bibitem[Frantar et~al.(2022)Frantar, Singh, and Alistarh]{S-15}
@@ -526,5 +508,44 @@ Jintao Zhang, Jia Wei, Haofeng Huang, et~al.
 \newblock In \emph{International Conference on Learning Representations
   (ICLR)}, 2025.
 \newblock arXiv:2410.02367. Accessed 2026-12-13.
+
+\bibitem[He et~al.(2015)He, Zhang, Ren, and Sun]{S-75}
+Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.
+\newblock Deep residual learning for image recognition.
+\newblock arXiv:1512.03385, 2015.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Sandler et~al.(2018)Sandler, Howard, Zhu, Zhmoginov, and Chen]{S-76}
+Mark Sandler, Andrew Howard, Menglong Zhu, Andrey Zhmoginov, and Liang-Chieh
+  Chen.
+\newblock {MobileNetV2}: Inverted residuals and linear bottlenecks.
+\newblock In \emph{Proceedings of the IEEE Conference on Computer Vision and
+  Pattern Recognition (CVPR)}, pages 4510--4520, 2018.
+\newblock arXiv:1801.04381. Accessed 2026-12-13.
+
+\bibitem[Howard et~al.(2019)Howard, Sandler, Chu, et~al.]{S-77}
+Andrew Howard, Mark Sandler, Grace Chu, et~al.
+\newblock Searching for {MobileNetV3}.
+\newblock arXiv:1905.02244 (ICCV 2019), 2019.
+\newblock Accessed 2026-12-13.
+
+\bibitem[Tan and Le(2019)]{S-78}
+Mingxing Tan and Quoc~V. Le.
+\newblock {EfficientNet}: Rethinking model scaling for convolutional neural
+  networks.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2019.
+\newblock arXiv:1905.11946. Accessed 2026-12-13.
+
+\bibitem[Liu et~al.(2022)Liu, Mao, Wu, et~al.]{S-79}
+Zhuang Liu, Hanzi Mao, Chao-Yuan Wu, et~al.
+\newblock A {ConvNet} for the 2020s.
+\newblock arXiv:2201.03545 (CVPR 2022), 2022.
+\newblock Accessed 2026-12-13.
+
+\bibitem[{TorchVision contributors}(2026)]{S-80}
+{TorchVision contributors}.
+\newblock Models and pre-trained weights ({Torchvision} 0.29 documentation).
+\newblock \url{https://docs.pytorch.org/vision/stable/models.html}, 2026.
+\newblock Accessed 2026-12-13.
 
 \end{thebibliography}

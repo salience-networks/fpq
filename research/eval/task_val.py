@@ -138,9 +138,75 @@ def ckpt_imgsz(weights: str) -> tuple[int, int]:
     return parse_hw(",".join(map(str, s)) if isinstance(s, (list, tuple)) else s)
 
 
-def install_hook(engine: str, threads: int, lib_path: str | None, task: str, check_calls: int, state: dict) -> None:
+class OvProxySession:
+    """Drop-in for the onnxruntime.InferenceSession held by Ultralytics' ONNXBackend, for an OpenVINO IR of the same
+    graph (YOLO-family study, 2026-12-14). OpenVINO lives in its own Python (toolchain/ov, no onnxruntime), so run()
+    hands each input to a worker there (research/eval/ov_val_worker.py) through .npy/.npz files and returns its
+    outputs in the ONNX output order; get_inputs()/get_outputs() and the rest come from the ONNX Runtime session."""
+
+    def __init__(self, ort_session, xml: str, threads: int, ov_python: str):
+        import atexit
+        import subprocess
+        import tempfile
+
+        self.ort = ort_session
+        self.input_name = ort_session.get_inputs()[0].name
+        self.names = [o.name for o in ort_session.get_outputs()]
+        self.dir = tempfile.mkdtemp(prefix="ov_val_")
+        self.x_path, self.y_path = os.path.join(self.dir, "x.npy"), os.path.join(self.dir, "y.npz")
+        worker = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ov_val_worker.py")
+        self.p = subprocess.Popen([ov_python, worker, xml, str(threads)], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                  text=True, bufsize=1)
+        line = self.p.stdout.readline()
+        if not line.startswith("READY "):
+            raise RuntimeError(f"OpenVINO worker failed to start: {line!r}")
+        self.info = json.loads(line[6:])
+        if sorted(self.info["outputs"]) != sorted(self.names) and len(self.info["outputs"]) != len(self.names):
+            raise RuntimeError(f"OpenVINO outputs {self.info['outputs']} do not match the ONNX outputs {self.names}")
+        self.calls = 0
+        atexit.register(self.close)
+
+    def run(self, output_names, input_feed, run_options=None):
+        import numpy as np
+
+        np.save(self.x_path, np.ascontiguousarray(input_feed[self.input_name]))
+        self.p.stdin.write(f"{self.x_path} {self.y_path}\n")
+        self.p.stdin.flush()
+        reply = self.p.stdout.readline().strip()
+        if reply != "ok":
+            raise RuntimeError(f"OpenVINO worker: {reply!r}")
+        with np.load(self.y_path) as z:
+            got = {k: z[k] for k in z.files}
+        self.calls += 1
+        ov_names = self.info["outputs"]
+        by_name = {n: got[f"o{i}"] for i, n in enumerate(ov_names)}
+        out = []
+        for i, n in enumerate(output_names or self.names):  # by name when the IR kept the ONNX names, else by order
+            out.append(by_name[n] if n in by_name else got[f"o{self.names.index(n)}"])
+        return out
+
+    def close(self):
+        import shutil
+
+        if getattr(self, "p", None) is not None and self.p.poll() is None:
+            try:
+                self.p.stdin.write("quit\n")
+                self.p.stdin.flush()
+                self.p.wait(timeout=30)
+            except Exception:  # noqa: BLE001
+                self.p.kill()
+        self.p = None
+        shutil.rmtree(getattr(self, "dir", ""), ignore_errors=True)
+
+    def __getattr__(self, k):
+        return getattr(self.ort, k)
+
+
+def install_hook(engine: str, threads: int, lib_path: str | None, task: str, check_calls: int, state: dict,
+                 q_model: str | None = None, ov_python: str | None = None) -> None:
     """Replace the AutoBackend the validators build with one whose ONNX backend pins ORT threads and, for `native`,
-    runs the native library behind the ONNX Runtime session's interface."""
+    runs the native library behind the ONNX Runtime session's interface; for `ortq`, an ONNX Runtime session on the
+    quantized model q_model; for `ov`, an OpenVINO IR (q_model) through OvProxySession."""
     import onnxruntime as ort
     import ultralytics.engine.validator as uv
     from native_engine import NativeSession, open_lib
@@ -161,6 +227,15 @@ def install_hook(engine: str, threads: int, lib_path: str | None, task: str, che
                 state["lib"] = lib.describe()
                 self.session = NativeSession(self.session, lib, task, bool(self.end2end), check_calls)
                 state["session"] = self.session
+            elif engine == "ortq":
+                fp32_out = [o.name for o in self.session.get_outputs()]
+                self.session = ort.InferenceSession(q_model, session_options, providers=["CPUExecutionProvider"])
+                got = [o.name for o in self.session.get_outputs()]
+                if got != fp32_out:
+                    raise RuntimeError(f"{q_model}: outputs {got} differ from the ONNX export's {fp32_out}")
+            elif engine == "ov":
+                self.session = OvProxySession(self.session, q_model, threads, ov_python)
+                state["ov"] = self.session.info
 
     class HarnessAutoBackend(AutoBackend):
         _BACKEND_MAP = {**AutoBackend._BACKEND_MAP, "onnx": HarnessONNXBackend}
@@ -218,7 +293,12 @@ def contract_only(a, onnx_path: str, contract: dict) -> None:
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--task", required=True, choices=TASKS)
-    ap.add_argument("--engine", required=True, choices=("torch", "ort", "native"))
+    ap.add_argument("--engine", required=True, choices=("torch", "ort", "native", "ortq", "ov"),
+                    help="ortq: ONNX Runtime on --q-model (a statically quantized ONNX of the same graph); ov: OpenVINO "
+                         "on --q-model (an IR .xml of the same graph), served by a worker in --ov-python")
+    ap.add_argument("--q-model", default=None, help="ortq / ov: the quantized model run in place of --onnx (whose "
+                    "metadata and I/O stay the contract)")
+    ap.add_argument("--ov-python", default=os.path.join(ROOT, "toolchain", "ov", "Scripts", "python.exe"))
     ap.add_argument("--weights", default=None, help=".pt checkpoint for torch (default models/yolo26n<suffix>.pt)")
     ap.add_argument("--onnx", default=None,
                     help="the Ultralytics ONNX export = the contract (default artifacts/tasks/onnx/<weights stem>.onnx "
@@ -260,10 +340,13 @@ def main():
     onnx_path = resolve(a.onnx)
     if onnx_path is None and os.path.exists(p := os.path.join(ROOT, "artifacts", "tasks", "onnx", stem + ".onnx")):
         onnx_path = p
-    if a.engine in ("ort", "native") and not (onnx_path and os.path.isfile(onnx_path)):
+    if a.engine in ("ort", "native", "ortq", "ov") and not (onnx_path and os.path.isfile(onnx_path)):
         raise SystemExit(f"--engine {a.engine} needs --onnx (none given and {stem}.onnx not in artifacts/tasks/onnx)")
     if a.engine == "native" and not a.lib:
         raise SystemExit("--engine native needs --lib")
+    q_model = resolve(a.q_model)
+    if a.engine in ("ortq", "ov") and not (q_model and os.path.isfile(q_model)):
+        raise SystemExit(f"--engine {a.engine} needs --q-model (a file; got {a.q_model})")
     lib_path = resolve(a.lib)
     if a.subset == 1:
         raise SystemExit("--subset must be >= 2 (Ultralytics reads a count of 1 as 'all')")
@@ -298,8 +381,9 @@ def main():
     tag = a.tag or f"{stem}_{a.task}_{a.engine}"
 
     state, holder = {}, {}
-    if a.engine in ("ort", "native"):
-        install_hook(a.engine, a.threads, lib_path, a.task, a.native_check if a.engine == "native" else 0, state)
+    if a.engine in ("ort", "native", "ortq", "ov"):
+        install_hook(a.engine, a.threads, lib_path, a.task, a.native_check if a.engine == "native" else 0, state,
+                     q_model=q_model, ov_python=a.ov_python)
     model = YOLO(weights if a.engine == "torch" else onnx_path, task=a.task)
     validator = harness_validator(model.task_map[a.task]["validator"], hw, holder)
     val_args = dict(data=data, imgsz=max(hw), batch=a.batch, rect=False, conf=a.conf, iou=a.iou, max_det=a.max_det,
@@ -332,6 +416,7 @@ def main():
         "time": datetime.datetime.now().isoformat(timespec="seconds"),
         "tag": tag, "task": a.task, "engine": a.engine,
         "weights": rel(weights) if a.engine == "torch" else None, "onnx": rel(onnx_path), "lib": rel(lib_path),
+        "q_model": rel(q_model), "ov": state.get("ov"),
         "data": rel(data), "split": a.split, "subset": a.subset, "images": int(v.num_images),
         "settings": jsonable({
             "imgsz": va.imgsz, "batch": va.batch, "rect": va.rect, "conf": va.conf, "iou": va.iou, "max_det": max_det,

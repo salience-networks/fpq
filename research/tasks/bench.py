@@ -634,6 +634,15 @@ def worker(a):
                 if not os.path.exists(a.ov_python):
                     raise FileNotFoundError(a.ov_python)
                 engines.append(OvEngine(onnx_path, x, threads, cpus, a.ov_python, a.work))
+            elif name in ("ortq", "ovq"):  # static int8 baselines of the YOLO-family study (research/ov/*_fam.py)
+                qp = (os.path.join(ROOT, "artifacts", "ort_fam", f"{stem}_int8.onnx") if name == "ortq"
+                      else os.path.join(ROOT, "artifacts", "ov_fam", f"{stem}_int8", "model.xml"))
+                if not os.path.exists(qp):
+                    raise FileNotFoundError(qp)
+                e = (OrtEngine(qp, x, threads) if name == "ortq"
+                     else OvEngine(qp, x, threads, cpus, a.ov_python, a.work))
+                e.name = name
+                engines.append(e)
             else:
                 raise ValueError(f"unknown engine {name}")
         except Exception as e:  # noqa: BLE001

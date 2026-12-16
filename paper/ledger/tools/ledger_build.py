@@ -27,8 +27,10 @@ def write_ledger():
     (RUN / "sources.tsv").write_text("\n".join(rows) + "\n", encoding="utf-8")
 
     q = ["\t".join(["n", "phase", "engine", "query", "date", "kept"])]
-    for i, (phase, engine, query, kept) in enumerate(D.QUERIES, 1):
-        q.append("\t".join([str(i), phase, engine, clean(query), D.ACCESSED, clean(kept)]))
+    for i, item in enumerate(D.QUERIES, 1):
+        phase, engine, query, kept = item[:4]
+        date = item[4] if len(item) > 4 else D.ACCESSED
+        q.append("\t".join([str(i), phase, engine, clean(query), date, clean(kept)]))
     (RUN / "queries.tsv").write_text("\n".join(q) + "\n", encoding="utf-8")
 
     ev = RUN / "evidence"
@@ -36,7 +38,7 @@ def write_ledger():
     for s in D.S:
         lines = [f"# {s['id']}: {s['title']}", "",
                  f"- **Bibliographic:** {s['biblio']}",
-                 f"- **Locator:** `{s['locator']}` · **accessed** {D.ACCESSED} · **depth** {s['depth']} · "
+                 f"- **Locator:** `{s['locator']}` · **accessed** {s.get('accessed', D.ACCESSED)} · **depth** {s['depth']} · "
                  f"**tier** {s['tier']} ({s['type']}) · **status** {s['status']} · **RQ** {s['rq']}",
                  f"- **Scope / method:** {s['scope']}", "", "## Key findings (with conditions)", ""]
         lines += [f"- {f}" for f in s["findings"]]
@@ -57,7 +59,7 @@ FIELD_ORDER = ["author", "title", "booktitle", "journal", "institution", "series
 def bib_entry(s):
     b = dict(s["bib"])
     etype = b.pop("type")
-    acc = f"Accessed {D.ACCESSED}"
+    acc = f"Accessed {s.get('accessed', D.ACCESSED)}"
     b["note"] = f"{b['note']}. {acc}" if b.get("note") else acc
     out = [f"@{etype}{{{s['id']},"]
     for k in FIELD_ORDER:

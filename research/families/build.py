@@ -57,6 +57,8 @@ def main():
     ap.add_argument("--attn", type=int, default=1)
     ap.add_argument("--no-rfw", action="store_true")
     ap.add_argument("--wino", action="store_true")
+    ap.add_argument("--band", action="store_true", help="letterbox band reuse (qnative/band.py; exact): rows whose "
+                    "receptive field is padding come from a reference run (YOLO-family study)")
     ap.add_argument("--taps", action="store_true", help="K x K consumers of codes: per-tap exact split-K (q8_taps)")
     ap.add_argument("--no-once", action="store_true", help="no quantize-once codes: each int8 conv quantizes its input")
     ap.add_argument("--cflags", default="")
@@ -88,6 +90,7 @@ def main():
               else common.FLOOR_ACTS if fam == "tv" else ("silu",))
     opts = BuildOptions(quant=quant, extra_cflags=a.cflags.split(), q8_attn=a.attn if quant else 0,
                         q8_rfw=bool(quant) and not a.no_rfw, q8_wino=a.wino and bool(quant),
+                        q8_band=a.band and bool(quant),
                         q8_floor_acts=floors, q8_taps=a.taps, q8_once=not a.no_once)
     t1 = time.time()
     lib = compile_graph(g, out_dir, name, opts)

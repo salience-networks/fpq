@@ -1,29 +1,63 @@
-# FPQ: Lean-checked int8 inference for YOLO26 on CPUs
+# FPQ: Lean-checked int8 inference for the YOLO family on CPUs
 
 This repository holds the code, proofs and measurement records of the paper *FPQ: Lean-Checked Int8 Inference
-for YOLO26 on CPUs: floor-pinned quantize-once grids, accelerations with proofs, and multiplication lower bounds
-for convolution on 8-bit multipliers* (Jession Diwangan, Dibytes Digital Corporation, preprint, December 2026;
-`paper/main.pdf`).
+for the YOLO Family on CPUs: a study of 21 detectors from seven generations, YOLOv5u to YOLO26, with floor-pinned
+quantize-once grids and proofs of the integer arithmetic* (Jession Diwangan, Dibytes Digital Corporation,
+preprint, December 2026; `paper/main.pdf`).
 
 FPQ is an ahead-of-time int8 compiler and runtime for x86 CPUs with AVX-VNNI. It turns a PyTorch checkpoint into
 one standalone C library. Each activation tensor is quantized once, by the layer that produces it, on per-pixel
 grids pinned at the activation's proven lower bound. The weights are GPTQ int8 codes, and every integer dot
-product is exact. A Lean 4 development (193 theorems, standard axioms only) bounds each int8 layer's arithmetic
-error and proves the accelerations exact.
+product is exact. A Lean 4 development (229 theorems, standard axioms only) bounds each int8 layer's
+arithmetic error, proves what each acceleration preserves (letterbox band reuse leaves every output unchanged, the
+sparse box head every output the COCO evaluator reads) and decides a bias certificate for each of the 21 detectors.
 
-## Results
+## Results: the YOLO family
 
-YOLO26n on an Intel Core Ultra 7 270K Plus, COCO val2017 mAP50-95 over all 5,000 images (fp32: 0.4028).
-Latency is in ms at 1, 8 and 16 threads. The two comparisons are measured on different inputs, so their times are
-not directly comparable.
+21 detectors, YOLOv5u, YOLOv8, YOLOv9, YOLOv10, YOLO11, YOLO12 and YOLO26 at n, s and m (YOLOv9: t, s and m), on
+an Intel Core Ultra 7 270K Plus (paper Section 7). Accuracy is COCO val2017 mAP50-95 over all
+5,000 images, with every engine inside Ultralytics' validator.
+
+FPQ int8 stays within 0.10 points of fp32 on every detector. The static int8 flows of ONNX Runtime and
+OpenVINO lose 0.14 to 2.94 points. Given FPQ's own weights, ONNX Runtime's flow still loses
+0.48 to 2.69 (it recovers 7% of its loss on average), so the loss lies mostly in the
+static activation scales, not the weights (paper Table
+4):
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/latency-engines-dark.svg">
-  <img src="docs/img/latency-engines-light.svg" width="100%" alt="Bar charts of YOLO26n latency at 1, 8 and 16 threads. FPQ int8 has the shortest bar in every panel: 11.80, 1.92 and 1.65 ms against 57.2, 16.5 and 15.6 ms for torch.compile fp32 and 24.8, 5.97 and 7.00 ms for PyTorch PT2E int8; and 16.02, 2.76 and 2.32 ms against 21.68, 4.05 and 5.53 ms for OpenVINO int8 and 24.29, 8.41 and 8.25 ms for ONNX Runtime int8 in the shared harness.">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/family-accuracy-dark.svg">
+  <img src="docs/img/family-accuracy-light.svg" width="100%" alt="Dot plot of the mAP50-95 change against fp32 for the 21 detectors, grouped by generation. FPQ int8 changes by -0.10 to +0.02 points; OpenVINO int8 loses 0.14 to 1.37, ONNX Runtime int8 0.40 to 2.94, and ONNX Runtime int8 with FPQ's weights 0.48 to 2.69.">
 </picture>
 
-Against PyTorch (paper Table 4): PyTorch on one letterboxed image under WSL2, fastest of 30 runs; FPQ is the mean
-over 100 letterboxed COCO images:
+FPQ int8 is the fastest of the seven engines on every detector: 3.44 and 4.01 times faster
+than ONNX Runtime fp32 at 1 and 8 threads, and 1.30 and 1.48 times faster than OpenVINO int8
+(geometric means over the 21 models; paper Table 5):
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/family-speed-dark.svg">
+  <img src="docs/img/family-speed-light.svg" width="100%" alt="Dot plots on a log scale of FPQ int8's speed-up over OpenVINO and ONNX Runtime, int8 and fp32, for the 21 detectors at 1 and 8 threads. FPQ is 2.66 to 4.00 times faster than ONNX Runtime fp32 at one thread and 3.16 to 5.10 times at eight, and 1.12 to 1.58 and 1.15 to 2.04 times faster than OpenVINO int8.">
+</picture>
+
+The n models (median ms at 1 / 8 threads, one letterboxed COCO image, batch 1, NMS not included; mAP50-95
+change against fp32 in points):
+
+| Model | FPQ int8 | ONNX Runtime fp32 | OpenVINO int8 | ONNX Runtime int8 | FPQ | OpenVINO int8 | ONNX Runtime int8 |
+|---|---|---|---|---|---|---|---|
+| | ms | ms | ms | ms | mAP change | mAP change | mAP change |
+| YOLOv5nu | **17.9 / 2.50** | 57.1 / 10.5 | 22.9 / 4.20 | 27.5 / 7.90 | **-0.03** | -0.17 | -0.77 |
+| YOLOv8n | **18.8 / 2.62** | 65.7 / 12.3 | 24.6 / 4.52 | 27.0 / 7.90 | **-0.07** | -0.23 | -1.22 |
+| YOLOv9t | **21.0 / 3.02** | 66.5 / 14.1 | 28.2 / 5.86 | 35.1 / 11.4 | **-0.01** | -0.36 | -0.82 |
+| YOLOv10n | **16.3 / 2.38** | 55.8 / 12.1 | 24.2 / 4.48 | 27.4 / 9.57 | **-0.04** | -0.49 | -1.77 |
+| YOLO11n | **15.9 / 2.30** | 53.6 / 11.0 | 23.1 / 4.51 | 26.2 / 8.47 | **-0.00** | -0.16 | -1.15 |
+| YOLO12n | **23.9 / 3.87** | 63.6 / 13.6 | 37.7 / 7.20 | 42.9 / 14.7 | **+0.01** | -0.28 | -1.62 |
+| YOLO26n | **13.6 / 2.03** | 46.5 / 10.0 | 21.4 / 4.13 | 24.0 / 8.36 | **-0.10** | -0.95 | -2.94 |
+
+The tables for all 21 models are in the paper and in `research/families/results/yfam_summary.md`.
+
+## Results: YOLO26 in depth
+
+YOLO26n against PyTorch (paper Table 8): PyTorch on one letterboxed image under WSL2, fastest of 30
+runs; FPQ is the mean over 100 letterboxed COCO images:
 
 | Engine | 1 thread | 8 threads | 16 threads | mAP50-95 |
 |---|---|---|---|---|
@@ -31,48 +65,31 @@ over 100 letterboxed COCO images:
 | PyTorch PT2E int8 + AOTInductor | 24.8 | 5.97 | 7.00 | 0.3902 |
 | **FPQ int8, final build** | **11.80** | **1.92** | **1.65** | **0.4018** |
 
-Against the CPU int8 toolchains (paper Table 3): one session, the same square input, medians:
-
-| Engine | 1 thread | 8 threads | 16 threads | mAP50-95 |
-|---|---|---|---|---|
-| ONNX Runtime 1.32 fp32 | 46.95 | 9.90 | 9.16 | |
-| ONNX Runtime 1.32 static int8 | 24.29 | 8.41 | 8.25 | 0.3734 |
-| OpenVINO 2026.5.1 + NNCF 3.5 int8 | 21.68 | 4.05 | 5.53 | 0.3933 |
-| **FPQ int8, that session's build** | **16.02** | **2.76** | **2.32** | **0.4021** |
-
-FPQ loses 0.07 to 0.10 mAP points against fp32 on YOLO26n, s and m; the static int8 flows lose 0.95 to 2.94
-(paper Table 2):
-
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/accuracy-loss-dark.svg">
-  <img src="docs/img/accuracy-loss-light.svg" width="100%" alt="Bar chart of mAP50-95 points lost against fp32. YOLO26n: FPQ int8 0.10, OpenVINO plus NNCF int8 0.95, PyTorch PT2E int8 1.26, ONNX Runtime static int8 2.94. YOLO26s: FPQ 0.08, OpenVINO 1.37. YOLO26m: FPQ 0.07, OpenVINO 1.29.">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/latency-engines-dark.svg">
+  <img src="docs/img/latency-engines-light.svg" width="100%" alt="Bar charts of YOLO26n latency at 1, 8 and 16 threads: FPQ int8 11.80, 1.92 and 1.65 ms; PyTorch PT2E int8 with AOTInductor 24.8, 5.97 and 7.00 ms; torch.compile fp32 with freezing 57.2, 16.5 and 15.6 ms.">
 </picture>
 
-Most of the speed comes from ahead-of-time compilation and exact int8 arithmetic; each later step gains less than
-a fifth (paper Table 6):
+Most of the speed comes from ahead-of-time compilation and exact int8 arithmetic; each later step cuts the time by
+less than a fifth (paper Table 9):
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/speed-progress-dark.svg">
   <img src="docs/img/speed-progress-light.svg" width="100%" alt="Line chart on a log scale of YOLO26n latency after each development step, at 1 and 8 threads: from 78.2 and 33.3 ms with torch.compile fp32 without freezing to 11.80 and 1.92 ms with the final build. The largest drops are the fp32 ahead-of-time compiler and int8 arithmetic.">
 </picture>
 
-The paper also covers 53 models: all 35 YOLO26 checkpoints (detection, instance and semantic segmentation, depth,
-classification, pose, oriented boxes), 12 older YOLO detectors and 6 ImageNet classifiers. On them FPQ is 2.0 to
-4.1 times faster than ONNX Runtime fp32 (geometric means per group and thread count) and changes each model's
-main metric by at most 0.25 points (paper Tables 10 to 12):
+The paper also covers all 35 YOLO26 checkpoints (detection, instance and semantic segmentation, depth,
+classification, pose, oriented boxes) and, in an appendix, six ImageNet classifiers. On the 35 YOLO26 models FPQ
+is 2.5 to 6.2 times faster than ONNX Runtime fp32 and changes each model's main metric by at most 0.25 points
+(paper Tables 13 and 14):
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/tasks-speed-acc-dark.svg">
   <img src="docs/img/tasks-speed-acc-light.svg" width="100%" alt="Dot plots for the 35 YOLO26 models, one row per task with one dot per scale from n to x. FPQ int8 is 2.5 to 6.2 times faster than ONNX Runtime fp32 (geometric means 3.68 at 1 thread and 4.09 at 8 threads), and the change in each task's main metric lies between minus 0.25 and plus 0.08 points.">
 </picture>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/families-speed-acc-dark.svg">
-  <img src="docs/img/families-speed-acc-light.svg" width="100%" alt="Dot plots for 12 older YOLO detectors and 6 ImageNet classifiers. FPQ int8 is 2.65 to 5.08 times faster than ONNX Runtime fp32 on the detectors and 1.67 to 2.92 times on the classifiers; the accuracy change lies between minus 0.20 and plus 0.02 points.">
-</picture>
-
-The figures are drawn by `paper/make_figures.py` from the records in `research/results/`. It recomputes every
-plotted value and stops if one differs from the paper's tables.
+The figures are drawn by `paper/make_figures.py` from the records in `research/results/` and
+`research/families/results/`. It recomputes every plotted value and stops if one differs from the paper's tables.
 
 ## Requirements
 
@@ -120,7 +137,7 @@ and the baselines.
 | `research/quant/` | GPTQ and calibration |
 | `research/eval/` | accuracy harnesses (`native_map.py`, `task_val.py`) and the PyTorch baselines (`tc_int8.py`, `tc_bench.py`) |
 | `research/ov/` | the OpenVINO and ONNX Runtime baselines |
-| `research/tasks/`, `research/families/` | the seven YOLO26 tasks; the older detectors and the classifiers |
+| `research/tasks/`, `research/families/` | the seven YOLO26 tasks; the YOLO-family study and the classifiers |
 | `research/kernels/` | kernel benchmarks and the exhaustive fp32 checks |
 | `research/results/` | the measurement records (`docs/DATA.md`) |
 | `proofs/` | the Lean 4 development |
@@ -148,9 +165,9 @@ their hashes.
 
 The code is licensed under Apache-2.0 (`LICENSE`); see `NOTICE`. The license does not extend to third-party
 checkpoints or to engines built from them: the Ultralytics YOLO checkpoints are licensed under AGPL-3.0, and the
-torchvision weights carry their own terms. The three per-model certificate modules (`proofs/Proofs/Cert/`) and
-their records (`research/results/fp_cert_*`) contain per-channel values computed from the YOLO26 checkpoints and
-stay under the checkpoints' license (`NOTICE`).
+torchvision weights carry their own terms. The 21 per-model certificate modules (`proofs/Proofs/Cert/`) and
+their records (`research/results/fp_cert_*`, `research/families/results/certs/`) contain per-channel values
+computed from the YOLO checkpoints and stay under the checkpoints' licenses (`NOTICE`).
 
 ## Use of generative AI tools
 

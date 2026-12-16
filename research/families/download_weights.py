@@ -1,6 +1,6 @@
 """Download the checkpoints of the model-family study (2026-12-13) from their official public sources.
 
-  * older Ultralytics YOLO detectors (n and s): github.com/ultralytics/assets releases, through Ultralytics' own
+  * older Ultralytics YOLO detectors (n, s and m; YOLOv9 t, s and m): github.com/ultralytics/assets releases, through Ultralytics' own
     attempt_download_asset (the same URL and checks YOLO('yolov8n.pt') uses), saved as models/<name>.pt
   * torchvision ImageNet classifiers (DEFAULT weights): download.pytorch.org, through torchvision's own
     Weights.get_state_dict, cached under models/torch/hub/checkpoints
@@ -18,6 +18,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 MODELS = os.path.join(ROOT, "models")
 
 YOLO_NAMES = ["yolov5nu", "yolov8n", "yolov9t", "yolov10n", "yolo11n", "yolo12n",
+              "yolov5mu", "yolov8m", "yolov9m", "yolov10m", "yolo11m", "yolo12m",
               "yolov5su", "yolov8s", "yolov9s", "yolov10s", "yolo11s", "yolo12s"]
 TV_MODELS = ["resnet18", "resnet50", "mobilenet_v2", "mobilenet_v3_large", "efficientnet_b0", "convnext_tiny",
              "vit_b_16"]

@@ -159,7 +159,8 @@ GPTQ on four 32-image calibration slices: mean 0.40208, sd 0.028 points.
 ## 8. Formal results (Lean 4 + Mathlib; `proofs/`, `lake build`)
 
 Counting rule: declarations introduced by `theorem` or `lemma` (with or without attributes) in the modules
-imported by `proofs/Proofs.lean`. Total **193**, of which 6 are in the three generated certificate modules.
+imported by `proofs/Proofs.lean`. Total **229**, of which 42 are in the 21 generated certificate modules (one per
+detector of Section 7; 187 in the hand-written modules). The v1.0.0 release had 193, with three certificate modules.
 Not imported, not counted: `Refine.lean` (6, a draft), `Smoke.lean` (1), `Scratch.lean` (0). The report's
 Round 19 line said 192; the difference is `@[simp] theorem tr_apply` in `Twin.lean`.
 
@@ -170,7 +171,7 @@ Round 19 line said 192; the difference is `@[simp] theorem tr_apply` in `Twin.le
 | QOnce | 30 | FPQ arithmetic: floor, grid, re-grid, fold, layer bounds, licences, upsample rewrite |
 | Fp32 | 19 | deployed binary32 arithmetic under the standard model with FTZ |
 | Fp32Cert | 3 | exact binary32 decoding; certificate checker |
-| Cert.Yolo26n/s/m | 2 each | kernel-checked per-model bias certificates |
+| Cert.* (21 modules) | 2 each | kernel-checked per-model bias certificates, one per detector |
 | Barrier | 8 | 8-bit exactness barrier: `(2^q - 1) N <= (2^b - 1) R`; `conv2d_direct_optimal` |
 | Wino | 24 | carry-sparse Winograd exactness (25 products), carries, class split; F(4,3)/64-product variants |
 | WrapClass | 18 | wraparound-safe operands: `wrap_lower` (m + r), `wrap_lower_2d` ((m+r-1)^2 + 1 = 17 for F(2x2,3x3), tight by `f2x2_3x3_wrap_min`), `weight_support`, `weight_single_tap` |
@@ -338,3 +339,27 @@ Accuracy (COCO mAP50-95 or ImageNetV2 top-1, ONNX Runtime as fp32; differences b
 | Geometric mean, classifiers | | | | 2.19 / 2.04 | 2.18 / 1.80 |
 
 FPQ is the fastest of the five engines on all 18 models at both thread counts (families report, Part 4).
+
+## 14. The YOLO family: 21 detectors (added 2026-12-14 for the paper's family framing)
+
+Primary record: `docs/reports/2026-12-14-yolo-family-study.md` (below "the family report"). Its tables are
+recomputed from the result files by `research/families/yfam_summary.py` (`results/yfam_summary.md`); the paper's
+table bodies and named numbers come from `research/families/yfam_tex.py` (`results/yfam_tables.tex`,
+`results/yfam_numbers.json`).
+
+| Paper item | What it reports | Locator |
+|---|---|---|
+| Table 1 (generations) | release dates and documented mAP from each generation's documentation (cited in the paper); parameters, multiply-adds and attention blocks from the census of the traced checkpoints | `research/families/results/yfam_census.json` (`yfam_census.py`) |
+| Section 2.2, census facts | every activation a SiLU; dense convolutions 85.7-100% of multiply-adds; YOLO12's attention 13% (n) and 5% (m) | `yfam_census.json` |
+| Observation O1 | static int8 losses and their own-engine speed gains | `task_val.jsonl` tags `fam_<stem>_{ort,ortq,ovq}`; `bench.jsonl` labels `yfam_sweep_*` |
+| Observation O2 | lowered dense multiply-adds of the n models and the 333 G MAC/s peak bound | `yfam_census.json` (lowered graph), `yfam_tex.py` (`n_dense_g_*`, `n_bound_*`, `n_ratio_*`) |
+| Table 2 (applicability) | row windows, quantize-once tensors, band reach, int8 attention, upsample commute, Winograd layers per model | `yfam_passes.json` (`yfam_passes.py`), `yfam_census.json` |
+| Section 5.3 and Table 16 (certificates) | one Lean module per detector; consumers, channels, largest bias error, \|b_s\| bound | `proofs/Proofs/Cert/*.lean`, `research/families/results/certs/summary.json` (`yfam_cert.py`); YOLO26 from its final builds |
+| Table 4 (accuracy) | fp32 (ONNX Runtime), FPQ int8, ONNX Runtime int8, OpenVINO int8 and the control, COCO val2017 5,000 images | `research/families/results/task_val.jsonl`, tags `fam_<stem>_{ort,q8,ortq,ovq,ortg}`; job logs in `results/yfam_logs/` |
+| Section 7.3 (control) | ONNX Runtime static int8 with FPQ's GPTQ weights, all weights reproduced | `research/ov/ort_int8_gptq.py` (check printed in `yfam_logs/quant_ortg_<stem>.txt`), tags `fam_<stem>_ortg` |
+| Table 5 (latency) | medians of the seven engines at 1 and 8 threads, outside load per run | `research/families/results/bench.jsonl`, labels `yfam_sweep_{n,s,m}` (`yfam_sweep.py`) |
+| Sections 7.1 and 10, outside load | another process bursts to 11-17 cores: 11-16 in the YOLO26 rounds, 13-17 in the discarded contended run | `docs/reports/2026-12-11-fpq-int8-results.md` ("Timing on this machine"); `research/families/results/bench_contended.jsonl` and section 13 above |
+| Section 7.5 (where the time goes) | compiler and int8 factors; per-node profiles of the n models | `bench.jsonl`; `results/prof_<stem>_q8_yfam.json` |
+| Table 6 (band reuse) | band builds bit-identical to the default builds; reach, skipped work, time change | `results/yfam_band_check.txt`, `results/yfam_band_bench.txt` (`yfam_band.py`, `yfam_sweep.py` step 4), `yfam_census.json` |
+| Table 7 (NMS) | Ultralytics NMS on FPQ's outputs, predictor and validator settings | `results/yfam_nms.json` (`yfam_nms.py`) |
+| Lean count | theorem and lemma declarations in the modules `proofs/Proofs.lean` imports | `release/fpq/proofs/count_theorems.py` rule, `yfam_tex.py` (`lean_*`) |

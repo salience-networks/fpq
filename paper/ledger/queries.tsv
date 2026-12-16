@@ -39,3 +39,4 @@ n	phase	engine	query	date	kept
 38	fetch	arXiv API	export.arxiv.org/api/query?id_list=2402.13616,2405.14458,2502.12524,1512.03385,1801.04381,1905.02244,1905.11946,2201.03545 (titles, authors, dates, comments, journal_ref, abstracts)	2026-12-13	S-71,S-72,S-74,S-75,S-76,S-77,S-78,S-79
 39	fetch	curl	docs.ultralytics.com/models/yolov5, /yolov8, /yolo11; docs.pytorch.org/vision/stable/models.html (text extracted locally)	2026-12-13	S-69,S-70,S-73,S-80
 40	fetch	WebFetch-agent	arXiv moderation page, policy for authors' use of generative AI language tools (read for the AI-use statement, not cited)	2026-12-13	-
+41	fetch	WebFetch-agent	batch L (YOLO-family study): Ultralytics model pages for YOLOv5, YOLOv8, YOLOv9, YOLOv10, YOLO11 and YOLO12 (COCO tables, design notes, release dates)	2026-12-14	S-69,S-70,S-81,S-82,S-73,S-83

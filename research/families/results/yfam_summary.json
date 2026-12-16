@@ -1,0 +1,1663 @@
+{
+ "acc": {
+  "yolov8n": {
+   "ort": {
+    "map": 37.3379553730536,
+    "map50": 52.53051931767547
+   },
+   "q8": {
+    "map": 37.26873919853509,
+    "map50": 52.47616838168965
+   },
+   "ortq": {
+    "map": 36.11500107168011,
+    "map50": 51.11131181573698
+   },
+   "ovq": {
+    "map": 37.10669497740912,
+    "map50": 52.22153338295662
+   },
+   "ortg": {
+    "map": 36.29356476350701,
+    "map50": 51.22847146214317
+   }
+  },
+  "yolo11n": {
+   "ort": {
+    "map": 39.31247458657114,
+    "map50": 55.12443202479107
+   },
+   "q8": {
+    "map": 39.30985217289158,
+    "map50": 55.139631270404465
+   },
+   "ortq": {
+    "map": 38.16642267024334,
+    "map50": 53.73720998135435
+   },
+   "ortg": {
+    "map": 38.123829728196924,
+    "map50": 53.85086126161642
+   },
+   "ovq": {
+    "map": 39.14864156087454,
+    "map50": 54.87854185640494
+   }
+  },
+  "yolov5nu": {
+   "ort": {
+    "map": 34.27588064391699,
+    "map50": 49.586426424153345
+   },
+   "q8": {
+    "map": 34.24200328174695,
+    "map50": 49.51966857237851
+   },
+   "ortq": {
+    "map": 33.50299308061912,
+    "map50": 48.649877891229146
+   },
+   "ovq": {
+    "map": 34.107643461015435,
+    "map50": 49.31618903518763
+   },
+   "ortg": {
+    "map": 33.65714429485579,
+    "map50": 48.69084464519698
+   }
+  },
+  "yolov10n": {
+   "ort": {
+    "map": 38.40168674900306,
+    "map50": 53.50904929371971
+   },
+   "q8": {
+    "map": 38.3612668661581,
+    "map50": 53.476009126984145
+   },
+   "ortq": {
+    "map": 36.63644320706661,
+    "map50": 51.556718158867454
+   },
+   "ovq": {
+    "map": 37.910450964582004,
+    "map50": 52.858304713239605
+   },
+   "ortg": {
+    "map": 36.75572840141439,
+    "map50": 51.676468740449344
+   }
+  },
+  "yolov9t": {
+   "ort": {
+    "map": 38.014638248255785,
+    "map50": 52.763029743736425
+   },
+   "q8": {
+    "map": 38.00865939803707,
+    "map50": 52.8022249482159
+   },
+   "ortq": {
+    "map": 37.19510371237919,
+    "map50": 51.87135744207663
+   },
+   "ovq": {
+    "map": 37.65349325641351,
+    "map50": 52.3752228260669
+   },
+   "ortg": {
+    "map": 37.162045930492454,
+    "map50": 51.73288026887495
+   }
+  },
+  "yolo12n": {
+   "ort": {
+    "map": 40.7299387279822,
+    "map50": 56.638720929104856
+   },
+   "q8": {
+    "map": 40.739916396578636,
+    "map50": 56.59990014167925
+   },
+   "ortq": {
+    "map": 39.10788562928707,
+    "map50": 54.91903276521772
+   },
+   "ovq": {
+    "map": 40.45351233358162,
+    "map50": 56.463729323660274
+   },
+   "ortg": {
+    "map": 39.001517098223545,
+    "map50": 54.63792904735797
+   }
+  },
+  "yolov8s": {
+   "ort": {
+    "map": 44.9884516569071,
+    "map50": 61.67961543188337
+   },
+   "q8": {
+    "map": 44.95547370462124,
+    "map50": 61.6651713784148
+   },
+   "ortg": {
+    "map": 44.228410757457155,
+    "map50": 60.89231068297133
+   },
+   "ortq": {
+    "map": 44.252018763666086,
+    "map50": 60.99684547021034
+   },
+   "ovq": {
+    "map": 44.84437560471707,
+    "map50": 61.640852705668095
+   }
+  },
+  "yolo11s": {
+   "ort": {
+    "map": 46.642210109546795,
+    "map50": 63.49435509858841
+   },
+   "q8": {
+    "map": 46.62906085091185,
+    "map50": 63.516967405644095
+   },
+   "ortg": {
+    "map": 45.774170277993484,
+    "map50": 62.63621229507894
+   },
+   "ortq": {
+    "map": 45.7211219603537,
+    "map50": 62.58622375861121
+   },
+   "ovq": {
+    "map": 46.442381933541824,
+    "map50": 63.358157457007344
+   }
+  },
+  "yolov5su": {
+   "ort": {
+    "map": 42.89654126753424,
+    "map50": 59.612810840324535
+   },
+   "q8": {
+    "map": 42.91723908246179,
+    "map50": 59.62347784061954
+   },
+   "ortq": {
+    "map": 41.968823970354094,
+    "map50": 58.63308443206279
+   },
+   "ovq": {
+    "map": 42.76022254111646,
+    "map50": 59.43660231586423
+   },
+   "ortg": {
+    "map": 42.120765715747986,
+    "map50": 58.84250491915151
+   }
+  },
+  "yolov10s": {
+   "ort": {
+    "map": 46.041324257381206,
+    "map50": 62.845710623772824
+   },
+   "q8": {
+    "map": 46.01463911854781,
+    "map50": 62.80345542832545
+   },
+   "ortq": {
+    "map": 45.38101876432015,
+    "map50": 62.19502928862703
+   },
+   "ortg": {
+    "map": 45.35903579169667,
+    "map50": 62.03412368136715
+   },
+   "ovq": {
+    "map": 45.38498089816257,
+    "map50": 62.27366579915006
+   }
+  },
+  "yolov9s": {
+   "ort": {
+    "map": 46.39821497095128,
+    "map50": 62.56381322717327
+   },
+   "q8": {
+    "map": 46.38312517071763,
+    "map50": 62.514779640437645
+   },
+   "ortg": {
+    "map": 45.78678692000758,
+    "map50": 61.85935943197464
+   },
+   "ortq": {
+    "map": 45.65118011601845,
+    "map50": 61.842653960177365
+   },
+   "ovq": {
+    "map": 45.89352594288398,
+    "map50": 62.14079742999835
+   }
+  },
+  "yolo12s": {
+   "ort": {
+    "map": 47.6958226484358,
+    "map50": 64.46496433234825
+   },
+   "q8": {
+    "map": 47.6923334580823,
+    "map50": 64.50013296581369
+   },
+   "ortg": {
+    "map": 47.009588767168,
+    "map50": 63.82078558843831
+   },
+   "ortq": {
+    "map": 46.77062931463852,
+    "map50": 63.61050362386506
+   },
+   "ovq": {
+    "map": 47.36517030230996,
+    "map50": 64.2689763426995
+   }
+  },
+  "yolo26n": {
+   "ortq": {
+    "map": 37.33475576823634,
+    "map50": 52.95859097816149
+   },
+   "ovq": {
+    "map": 39.325554928826925,
+    "map50": 55.19740377191644
+   },
+   "q8": {
+    "map": 40.17754989816783,
+    "map50": 55.80186289373685
+   },
+   "ortg": {
+    "map": 37.59022859499899,
+    "map50": 53.14844184673843
+   },
+   "ort": {
+    "map": 40.277136783380115,
+    "map50": 55.816332004908006
+   }
+  },
+  "yolo26s": {
+   "ortg": {
+    "map": 45.258599371030435,
+    "map50": 62.209995913374385
+   },
+   "ortq": {
+    "map": 45.03777972797327,
+    "map50": 62.03310731328593
+   },
+   "ovq": {
+    "map": 46.36446498882911,
+    "map50": 62.98230269486436
+   },
+   "q8": {
+    "map": 47.64834729599044,
+    "map50": 64.27358791482402
+   },
+   "ort": {
+    "map": 47.72966929512544,
+    "map50": 64.31579972129816
+   }
+  },
+  "yolov5mu": {
+   "ortg": {
+    "map": 48.38519489163248,
+    "map50": 65.23731431026825
+   },
+   "ortq": {
+    "map": 48.33090837904076,
+    "map50": 65.21642022727121
+   },
+   "ovq": {
+    "map": 48.668570291799526,
+    "map50": 65.53430533385584
+   },
+   "q8": {
+    "map": 48.86676444268204,
+    "map50": 65.79689023960155
+   },
+   "ort": {
+    "map": 48.91442317353176,
+    "map50": 65.80483475208058
+   }
+  },
+  "yolov8m": {
+   "ortg": {
+    "map": 49.736645518442266,
+    "map50": 66.62753390189368
+   },
+   "ortq": {
+    "map": 49.8508517766907,
+    "map50": 66.72283976661483
+   },
+   "ovq": {
+    "map": 50.0039767615584,
+    "map50": 66.8485144531107
+   },
+   "q8": {
+    "map": 50.21251149205524,
+    "map50": 67.06301652481173
+   },
+   "ort": {
+    "map": 50.24756470812558,
+    "map50": 67.07329815506826
+   }
+  },
+  "yolov10m": {
+   "ortg": {
+    "map": 50.22484116436101,
+    "map50": 67.14138027951353
+   },
+   "ortq": {
+    "map": 50.077028444123314,
+    "map50": 67.00484277403712
+   },
+   "ovq": {
+    "map": 49.63182346408401,
+    "map50": 66.73896785554052
+   },
+   "q8": {
+    "map": 50.835083375980986,
+    "map50": 67.82365347312562
+   },
+   "ort": {
+    "map": 50.86399195814182,
+    "map50": 67.847767543335
+   }
+  },
+  "yolo11m": {
+   "ortg": {
+    "map": 50.55235824272633,
+    "map50": 67.35802785023441
+   },
+   "ortq": {
+    "map": 50.47620359837227,
+    "map50": 67.25881548581793
+   },
+   "ovq": {
+    "map": 50.88538385852994,
+    "map50": 67.88370143835427
+   },
+   "q8": {
+    "map": 51.30387939110681,
+    "map50": 68.21825145904629
+   },
+   "ort": {
+    "map": 51.31528927472016,
+    "map50": 68.18072697100807
+   }
+  },
+  "yolo12m": {
+   "ortg": {
+    "map": 51.833681073658965,
+    "map50": 68.93139562528012
+   },
+   "ortq": {
+    "map": 51.78961100453699,
+    "map50": 68.94551625319913
+   },
+   "ovq": {
+    "map": 52.04346859294385,
+    "map50": 69.18926699324267
+   },
+   "q8": {
+    "map": 52.33156539867537,
+    "map50": 69.34188140793901
+   },
+   "ort": {
+    "map": 52.314896485994154,
+    "map50": 69.35666906438155
+   }
+  },
+  "yolov9m": {
+   "ortg": {
+    "map": 50.54700382043315,
+    "map50": 67.23740779354021
+   },
+   "ortq": {
+    "map": 50.683456917452055,
+    "map50": 67.35772053081496
+   },
+   "ovq": {
+    "map": 50.92919960874174,
+    "map50": 67.94084050305979
+   },
+   "q8": {
+    "map": 51.31819491881272,
+    "map50": 68.2064066143986
+   },
+   "ort": {
+    "map": 51.327920633747716,
+    "map50": 68.21818557957482
+   }
+  },
+  "yolo26m": {
+   "ortg": {
+    "map": 50.639037757985164,
+    "map50": 68.64010090225878
+   },
+   "ortq": {
+    "map": 50.271971665592,
+    "map50": 68.27127016277036
+   },
+   "ovq": {
+    "map": 51.21598061696374,
+    "map50": 68.28681818859556
+   },
+   "q8": {
+    "map": 52.46803514452043,
+    "map50": 69.66584199078008
+   },
+   "ort": {
+    "map": 52.50621072763935,
+    "map50": 69.694687087385
+   }
+  }
+ },
+ "lat": {
+  "yolov5nu|torch|1": 72.5469499884639,
+  "yolov5nu|ort|1": 57.11150000570342,
+  "yolov5nu|ov|1": 58.46149998251349,
+  "yolov5nu|ortq|1": 27.504950005095452,
+  "yolov5nu|ovq|1": 22.85360000678338,
+  "yolov5nu|native|1": 17.914399999426678,
+  "yolov5nu|native_f32|1": 35.823549987981096,
+  "yolov8n|torch|1": 80.48460001009516,
+  "yolov8n|ort|1": 65.66600000951439,
+  "yolov8n|ov|1": 65.89320002240129,
+  "yolov8n|ortq|1": 26.98280001641251,
+  "yolov8n|ovq|1": 24.565050000092015,
+  "yolov8n|native|1": 18.798449978930876,
+  "yolov8n|native_f32|1": 38.129050022689626,
+  "yolov9t|torch|1": 88.69945001788437,
+  "yolov9t|ort|1": 66.4909000042826,
+  "yolov9t|ov|1": 65.15144996228628,
+  "yolov9t|ortq|1": 35.07034998619929,
+  "yolov9t|ovq|1": 28.236100013600662,
+  "yolov9t|native|1": 20.987299998523667,
+  "yolov9t|native_f32|1": 37.32334999949671,
+  "yolov10n|torch|1": 71.4970999979414,
+  "yolov10n|ort|1": 55.83559998194687,
+  "yolov10n|ov|1": 55.08290001307614,
+  "yolov10n|ortq|1": 27.44445001007989,
+  "yolov10n|ovq|1": 24.170949996914715,
+  "yolov10n|native|1": 16.329200007021427,
+  "yolov10n|native_f32|1": 36.4650999836158,
+  "yolo11n|torch|1": 69.37549999565817,
+  "yolo11n|ort|1": 53.63804998341948,
+  "yolo11n|ov|1": 53.1182500126306,
+  "yolo11n|ortq|1": 26.16735000628978,
+  "yolo11n|ovq|1": 23.06785000837408,
+  "yolo11n|native|1": 15.883349988143891,
+  "yolo11n|native_f32|1": 39.02735002338886,
+  "yolo12n|torch|1": 78.53780000004917,
+  "yolo12n|ort|1": 63.59529998735525,
+  "yolo12n|ov|1": 64.04050000128336,
+  "yolo12n|ortq|1": 42.88169997744262,
+  "yolo12n|ovq|1": 37.73700000601821,
+  "yolo12n|native|1": 23.91920000081882,
+  "yolo12n|native_f32|1": 50.46320002293214,
+  "yolo26n|torch|1": 64.52025001635775,
+  "yolo26n|ort|1": 46.50065003079362,
+  "yolo26n|ov|1": 45.98419996909797,
+  "yolo26n|ortq|1": 23.973100003786385,
+  "yolo26n|ovq|1": 21.355449978727847,
+  "yolo26n|native|1": 13.562899985117838,
+  "yolo26n|native_f32|1": 36.91299998899922,
+  "yolov5nu|torch|8": 16.356500011170283,
+  "yolov5nu|ort|8": 10.458799981279299,
+  "yolov5nu|ov|8": 8.967150002717972,
+  "yolov5nu|ortq|8": 7.895599992480129,
+  "yolov5nu|ovq|8": 4.19600002351217,
+  "yolov5nu|native|8": 2.495599997928366,
+  "yolov5nu|native_f32|8": 5.785600020317361,
+  "yolov8n|torch|8": 16.950650024227798,
+  "yolov8n|ort|8": 12.30480000958778,
+  "yolov8n|ov|8": 10.200949996942654,
+  "yolov8n|ortq|8": 7.90364999556914,
+  "yolov8n|ovq|8": 4.5175500272307545,
+  "yolov8n|native|8": 2.6191999786533415,
+  "yolov8n|native_f32|8": 6.411049980670214,
+  "yolov9t|torch|8": 26.321850047679618,
+  "yolov9t|ort|8": 14.079899992793798,
+  "yolov9t|ov|8": 10.680750012397766,
+  "yolov9t|ortq|8": 11.442550021456555,
+  "yolov9t|ovq|8": 5.859649972990155,
+  "yolov9t|native|8": 3.0229000258259475,
+  "yolov9t|native_f32|8": 7.076649984810501,
+  "yolov10n|torch|8": 17.742900032317266,
+  "yolov10n|ort|8": 12.124150001909584,
+  "yolov10n|ov|8": 8.597550011472777,
+  "yolov10n|ortq|8": 9.567649976816028,
+  "yolov10n|ovq|8": 4.482199961785227,
+  "yolov10n|native|8": 2.379599987762049,
+  "yolov10n|native_f32|8": 5.814300006022677,
+  "yolo11n|torch|8": 17.71690003806725,
+  "yolo11n|ort|8": 10.970950010232627,
+  "yolo11n|ov|8": 8.742599980905652,
+  "yolo11n|ortq|8": 8.470950007904321,
+  "yolo11n|ovq|8": 4.512800020165741,
+  "yolo11n|native|8": 2.302750013768673,
+  "yolo11n|native_f32|8": 6.145000021206215,
+  "yolo12n|torch|8": 22.39784997073002,
+  "yolo12n|ort|8": 13.593750016298145,
+  "yolo12n|ov|8": 10.818249982548878,
+  "yolo12n|ortq|8": 14.672200020868331,
+  "yolo12n|ovq|8": 7.202550012152642,
+  "yolo12n|native|8": 3.8708500214852393,
+  "yolo12n|native_f32|8": 8.043650013860315,
+  "yolo26n|torch|8": 18.699000036576763,
+  "yolo26n|ort|8": 10.042449983302504,
+  "yolo26n|ov|8": 7.647649996215478,
+  "yolo26n|ortq|8": 8.357649989193305,
+  "yolo26n|ovq|8": 4.134849994443357,
+  "yolo26n|native|8": 2.026250003837049,
+  "yolo26n|native_f32|8": 5.853400012711063,
+  "yolov5su|torch|1": 202.2335000219755,
+  "yolov5su|ort|1": 163.09869999531657,
+  "yolov5su|ov|1": 169.57840003306046,
+  "yolov5su|ortq|1": 57.98730003880337,
+  "yolov5su|ovq|1": 56.645499949809164,
+  "yolov5su|native|1": 48.050499986857176,
+  "yolov5su|native_f32|1": 110.08710000896826,
+  "yolov8s|torch|1": 241.2812499969732,
+  "yolov8s|ort|1": 197.54675001604483,
+  "yolov8s|ov|1": 201.39805000508204,
+  "yolov8s|ortq|1": 63.7130000104662,
+  "yolov8s|ovq|1": 63.97469999501482,
+  "yolov8s|native|1": 54.60564998793416,
+  "yolov8s|native_f32|1": 123.10080000315793,
+  "yolov9s|torch|1": 243.6468999949284,
+  "yolov9s|ort|1": 192.0162000169512,
+  "yolov9s|ov|1": 195.73805000982247,
+  "yolov9s|ortq|1": 77.1859500091523,
+  "yolov9s|ovq|1": 69.32579999556765,
+  "yolov9s|native|1": 56.660949980141595,
+  "yolov9s|native_f32|1": 111.4514000073541,
+  "yolov10s|torch|1": 203.99815001292154,
+  "yolov10s|ort|1": 160.19855003105476,
+  "yolov10s|ov|1": 160.7856499904301,
+  "yolov10s|ortq|1": 58.967299992218614,
+  "yolov10s|ovq|1": 57.9759499814827,
+  "yolov10s|native|1": 45.16434998367913,
+  "yolov10s|native_f32|1": 112.13769999449141,
+  "yolo11s|torch|1": 205.68729998194613,
+  "yolo11s|ort|1": 158.59954999177717,
+  "yolo11s|ov|1": 160.9170500014443,
+  "yolo11s|ortq|1": 56.5121500112582,
+  "yolo11s|ovq|1": 56.71330000041053,
+  "yolo11s|native|1": 43.8537500158418,
+  "yolo11s|native_f32|1": 126.76535002538003,
+  "yolo12s|torch|1": 228.59089999110438,
+  "yolo12s|ort|1": 178.7618000234943,
+  "yolo12s|ov|1": 182.117600023048,
+  "yolo12s|ortq|1": 89.5699999819044,
+  "yolo12s|ovq|1": 87.11134997429326,
+  "yolo12s|native|1": 61.65110002621077,
+  "yolo12s|native_f32|1": 151.57000001636334,
+  "yolo26s|torch|1": 206.55380000243895,
+  "yolo26s|ort|1": 154.26785001181997,
+  "yolo26s|ov|1": 157.31335000600666,
+  "yolo26s|ortq|1": 56.03249999694526,
+  "yolo26s|ovq|1": 56.91159996786155,
+  "yolo26s|native|1": 42.39059999235906,
+  "yolo26s|native_f32|1": 127.94744997518137,
+  "yolov5su|torch|8": 34.103549987776205,
+  "yolov5su|ort|8": 24.442349968012422,
+  "yolov5su|ov|8": 24.533499992685392,
+  "yolov5su|ortq|8": 12.99284998094663,
+  "yolov5su|ovq|8": 8.710800000699237,
+  "yolov5su|native|8": 6.79309997940436,
+  "yolov5su|native_f32|8": 16.461050021462142,
+  "yolov8s|torch|8": 38.269000011496246,
+  "yolov8s|ort|8": 29.848749982193112,
+  "yolov8s|ov|8": 28.970500017749146,
+  "yolov8s|ortq|8": 14.318549976451322,
+  "yolov8s|ovq|8": 9.818399994401261,
+  "yolov8s|native|8": 7.786950009176508,
+  "yolov8s|native_f32|8": 18.873799999710172,
+  "yolov9s|torch|8": 49.310749978758395,
+  "yolov9s|ort|8": 32.003299973439425,
+  "yolov9s|ov|8": 28.64735000184737,
+  "yolov9s|ortq|8": 18.814849987393245,
+  "yolov9s|ovq|8": 11.945099977310747,
+  "yolov9s|native|8": 7.882999983849004,
+  "yolov9s|native_f32|8": 18.65790004376322,
+  "yolov10s|torch|8": 36.59239996341057,
+  "yolov10s|ort|8": 26.109400001587346,
+  "yolov10s|ov|8": 23.568399978103116,
+  "yolov10s|ortq|8": 15.073999995365739,
+  "yolov10s|ovq|8": 8.999450015835464,
+  "yolov10s|native|8": 6.418050033971667,
+  "yolov10s|native_f32|8": 16.88159999321215,
+  "yolo11s|torch|8": 36.74885001964867,
+  "yolo11s|ort|8": 25.744799990206957,
+  "yolo11s|ov|8": 23.893499979749322,
+  "yolo11s|ortq|8": 14.302950032288209,
+  "yolo11s|ovq|8": 9.141900023678318,
+  "yolo11s|native|8": 6.613500008825213,
+  "yolo11s|native_f32|8": 18.75389998895116,
+  "yolo12s|torch|8": 42.82079997938126,
+  "yolo12s|ort|8": 29.59454999654554,
+  "yolo12s|ov|8": 27.38384998519905,
+  "yolo12s|ortq|8": 24.315349990502,
+  "yolo12s|ovq|8": 14.09750001039356,
+  "yolo12s|native|8": 9.364249999634922,
+  "yolo12s|native_f32|8": 22.34280001721345,
+  "yolo26s|torch|8": 38.962499995250255,
+  "yolo26s|ort|8": 25.475700007518753,
+  "yolo26s|ov|8": 23.396450007567182,
+  "yolo26s|ortq|8": 14.558499999111518,
+  "yolo26s|ovq|8": 9.083000011742115,
+  "yolo26s|native|8": 6.368800008203834,
+  "yolo26s|native_f32|8": 19.135500013362616,
+  "yolov5mu|torch|1": 516.0290000203531,
+  "yolov5mu|ort|1": 425.3700499830302,
+  "yolov5mu|ov|1": 451.7432499851566,
+  "yolov5mu|ortq|1": 130.3787500364706,
+  "yolov5mu|ovq|1": 137.84660000237636,
+  "yolov5mu|native|1": 121.70655000954866,
+  "yolov5mu|native_f32|1": 284.28285001427867,
+  "yolov8m|torch|1": 631.1891500081401,
+  "yolov8m|ort|1": 530.9361999970861,
+  "yolov8m|ov|1": 552.9066000017338,
+  "yolov8m|ortq|1": 152.64544999809004,
+  "yolov8m|ovq|1": 162.19639999326319,
+  "yolov8m|native|1": 144.44504998391494,
+  "yolov8m|native_f32|1": 297.886250045849,
+  "yolov9m|torch|1": 671.7443499946967,
+  "yolov9m|ort|1": 536.0133500071242,
+  "yolov9m|ov|1": 551.0869499994442,
+  "yolov9m|ortq|1": 184.13794998195954,
+  "yolov9m|ovq|1": 173.33300001337193,
+  "yolov9m|native|1": 148.53289996972308,
+  "yolov9m|native_f32|1": 319.7404000093229,
+  "yolov10m|torch|1": 502.34045000979677,
+  "yolov10m|ort|1": 413.91514998394996,
+  "yolov10m|ov|1": 427.4351999920327,
+  "yolov10m|ortq|1": 129.8728499969002,
+  "yolov10m|ovq|1": 137.19704997492954,
+  "yolov10m|native|1": 112.94724998879246,
+  "yolov10m|native_f32|1": 263.7580999871716,
+  "yolo11m|torch|1": 590.5792499543168,
+  "yolo11m|ort|1": 475.4652499977965,
+  "yolo11m|ov|1": 494.6942999958992,
+  "yolo11m|ortq|1": 146.13490001647733,
+  "yolo11m|ovq|1": 153.53500001947396,
+  "yolo11m|native|1": 120.0803000247106,
+  "yolo11m|native_f32|1": 406.0324000020046,
+  "yolo12m|torch|1": 632.8173000074457,
+  "yolo12m|ort|1": 507.9266499960795,
+  "yolo12m|ov|1": 533.2990500319283,
+  "yolo12m|ortq|1": 201.97815002757125,
+  "yolo12m|ovq|1": 207.7012000081595,
+  "yolo12m|native|1": 155.14789998997003,
+  "yolo12m|native_f32|1": 442.93979997746646,
+  "yolo26m|torch|1": 591.4256499963813,
+  "yolo26m|ort|1": 476.62955001578666,
+  "yolo26m|ov|1": 498.06009998428635,
+  "yolo26m|ortq|1": 146.58760000020266,
+  "yolo26m|ovq|1": 155.08654998848215,
+  "yolo26m|native|1": 119.0803999779746,
+  "yolo26m|native_f32|1": 399.0582499827724,
+  "yolov5mu|torch|8": 78.21649999823421,
+  "yolov5mu|ort|8": 61.72295002033934,
+  "yolov5mu|ov|8": 62.771350028924644,
+  "yolov5mu|ortq|8": 24.821600003633648,
+  "yolov5mu|ovq|8": 20.12825000565499,
+  "yolov5mu|native|8": 17.531400022562593,
+  "yolov5mu|native_f32|8": 41.34429999976419,
+  "yolov8m|torch|8": 93.74604999902658,
+  "yolov8m|ort|8": 77.93075003428385,
+  "yolov8m|ov|8": 76.53179997578263,
+  "yolov8m|ortq|8": 28.903899976285174,
+  "yolov8m|ovq|8": 23.581350018503144,
+  "yolov8m|native|8": 20.589449966792017,
+  "yolov8m|native_f32|8": 45.046649989672005,
+  "yolov9m|torch|8": 118.91704998561181,
+  "yolov9m|ort|8": 81.78994999616407,
+  "yolov9m|ov|8": 77.09789997898042,
+  "yolov9m|ortq|8": 37.92880001128651,
+  "yolov9m|ovq|8": 26.11084998352453,
+  "yolov9m|native|8": 20.84749998175539,
+  "yolov9m|native_f32|8": 48.21599999559112,
+  "yolov10m|torch|8": 80.9012500103563,
+  "yolov10m|ort|8": 64.10385001800023,
+  "yolov10m|ov|8": 59.404299972811714,
+  "yolov10m|ortq|8": 27.491699991514906,
+  "yolov10m|ovq|8": 20.23365002241917,
+  "yolov10m|native|8": 15.811899967957288,
+  "yolov10m|native_f32|8": 38.87674995348789,
+  "yolo11m|torch|8": 93.37935002986342,
+  "yolo11m|ort|8": 71.04330000584014,
+  "yolo11m|ov|8": 69.6827000065241,
+  "yolo11m|ortq|8": 29.177650023484603,
+  "yolo11m|ovq|8": 22.567200008779764,
+  "yolo11m|native|8": 17.91035002679564,
+  "yolo11m|native_f32|8": 55.256249994272366,
+  "yolo12m|torch|8": 104.13189997780137,
+  "yolo12m|ort|8": 77.09024997893721,
+  "yolo12m|ov|8": 75.12355002108961,
+  "yolo12m|ortq|8": 44.1939499869477,
+  "yolo12m|ovq|8": 31.535949994577095,
+  "yolo12m|native|8": 23.485400015488267,
+  "yolo12m|native_f32|8": 63.18324999301694,
+  "yolo26m|torch|8": 95.25569999823347,
+  "yolo26m|ort|8": 70.56935000582598,
+  "yolo26m|ov|8": 69.74649999756366,
+  "yolo26m|ortq|8": 29.174549999879673,
+  "yolo26m|ovq|8": 22.44714996777475,
+  "yolo26m|native|8": 17.849049967480823,
+  "yolo26m|native_f32|8": 55.227500008186325
+ },
+ "census": {
+  "yolov5nu": {
+   "params_m": 2.649,
+   "gmacs": 3.8624512,
+   "share_dense": 1.0,
+   "share_depthwise": 0.0,
+   "share_attention": 0.0,
+   "end2end": false,
+   "dfl": true,
+   "band_units": 32,
+   "band_eligible": 0.34443951032960624,
+   "band_skip": 0.04744314905519066,
+   "attn_matmuls": 0,
+   "dw_convs": 0,
+   "dense_convs": 76
+  },
+  "yolov8n": {
+   "params_m": 3.152,
+   "gmacs": 4.3719936,
+   "share_dense": 1.0,
+   "share_depthwise": 0.0,
+   "share_attention": 0.0,
+   "end2end": false,
+   "dfl": true,
+   "band_units": 26,
+   "band_eligible": 0.35528206595948936,
+   "band_skip": 0.03849910261226291,
+   "attn_matmuls": 0,
+   "dw_convs": 0,
+   "dense_convs": 64
+  },
+  "yolov9t": {
+   "params_m": 2.094,
+   "gmacs": 4.1143552,
+   "share_dense": 1.0,
+   "share_depthwise": 0.0,
+   "share_attention": 0.0,
+   "end2end": false,
+   "dfl": true,
+   "band_units": 6,
+   "band_eligible": 0.08815704231110329,
+   "band_skip": 0.018811301410789426,
+   "attn_matmuls": 0,
+   "dw_convs": 0,
+   "dense_convs": 186
+  },
+  "yolov10n": {
+   "params_m": 2.299,
+   "gmacs": 3.37872,
+   "share_dense": 0.9843595207652602,
+   "share_depthwise": 0.006548278638064119,
+   "share_attention": 0.009092200596675664,
+   "end2end": true,
+   "dfl": true,
+   "band_units": 14,
+   "band_eligible": 0.25171196015801817,
+   "band_skip": 0.04520245056115058,
+   "attn_matmuls": 2,
+   "dw_convs": 13,
+   "dense_convs": 70
+  },
+  "yolo11n": {
+   "params_m": 2.616,
+   "gmacs": 3.2712512,
+   "share_dense": 0.9866473109738562,
+   "share_depthwise": 0.0039617868539108215,
+   "share_attention": 0.009390902172233059,
+   "end2end": false,
+   "dfl": true,
+   "band_units": 32,
+   "band_eligible": 0.42850985777145206,
+   "band_skip": 0.05779666228988965,
+   "attn_matmuls": 2,
+   "dw_convs": 7,
+   "dense_convs": 81
+  },
+  "yolo12n": {
+   "params_m": 2.591,
+   "gmacs": 3.7354816,
+   "share_dense": 0.8570131358698166,
+   "share_depthwise": 0.011405436985688806,
+   "share_attention": 0.13158142714449456,
+   "end2end": false,
+   "dfl": true,
+   "band_units": 14,
+   "band_eligible": 0.26906540842387777,
+   "band_skip": 0.04873357170685251,
+   "attn_matmuls": 16,
+   "dw_convs": 14,
+   "dense_convs": 106
+  },
+  "yolo26n": {
+   "params_m": 2.409,
+   "gmacs": 2.7401536,
+   "share_dense": 0.9726800716572969,
+   "share_depthwise": 0.004897827625429465,
+   "share_attention": 0.02242210071727366,
+   "end2end": true,
+   "dfl": false,
+   "band_units": 32,
+   "band_eligible": 0.5140179050211489,
+   "band_skip": 0.06932983857587031,
+   "attn_matmuls": 4,
+   "dw_convs": 8,
+   "dense_convs": 94
+  },
+  "yolov5su": {
+   "params_m": 9.142,
+   "gmacs": 11.9977216,
+   "share_dense": 1.0,
+   "share_depthwise": 0.0,
+   "share_attention": 0.0,
+   "end2end": false,
+   "dfl": true,
+   "band_units": 32,
+   "band_eligible": 0.414047680519608,
+   "band_skip": 0.054582463657099706,
+   "attn_matmuls": 0,
+   "dw_convs": 0,
+   "dense_convs": 76
+  },
+  "yolov8s": {
+   "params_m": 11.157,
+   "gmacs": 14.301312,
+   "share_dense": 1.0,
+   "share_depthwise": 0.0,
+   "share_attention": 0.0,
+   "end2end": false,
+   "dfl": true,
+   "band_units": 26,
+   "band_eligible": 0.42990206037444384,
+   "band_skip": 0.045851829481456254,
+   "attn_matmuls": 0,
+   "dw_convs": 0,
+   "dense_convs": 64
+  },
+  "yolov9s": {
+   "params_m": 7.198,
+   "gmacs": 13.4477056,
+   "share_dense": 1.0,
+   "share_depthwise": 0.0,
+   "share_attention": 0.0,
+   "end2end": false,
+   "dfl": true,
+   "band_units": 6,
+   "band_eligible": 0.10148363487651166,
+   "band_skip": 0.02158233295845398,
+   "attn_matmuls": 0,
+   "dw_convs": 0,
+   "dense_convs": 186
+  },
+  "yolov10s": {
+   "params_m": 7.249,
+   "gmacs": 10.8513024,
+   "share_dense": 0.9893884811467424,
+   "share_depthwise": 0.004949525690114396,
+   "share_attention": 0.0056619931631432556,
+   "end2end": true,
+   "dfl": true,
+   "band_units": 14,
+   "band_eligible": 0.3069454871462204,
+   "band_skip": 0.05474594925545019,
+   "attn_matmuls": 2,
+   "dw_convs": 16,
+   "dense_convs": 70
+  },
+  "yolo11s": {
+   "params_m": 9.444,
+   "gmacs": 10.79488,
+   "share_dense": 0.992131380802751,
+   "share_depthwise": 0.0021770320744649314,
+   "share_attention": 0.005691587122784135,
+   "end2end": false,
+   "dfl": true,
+   "band_units": 32,
+   "band_eligible": 0.5137046364442447,
+   "band_skip": 0.06853285522012179,
+   "attn_matmuls": 2,
+   "dw_convs": 7,
+   "dense_convs": 81
+  },
+  "yolo12s": {
+   "params_m": 9.262,
+   "gmacs": 11.670912,
+   "share_dense": 0.9086763399466983,
+   "share_depthwise": 0.007093738689829895,
+   "share_attention": 0.08422992136347185,
+   "end2end": false,
+   "dfl": true,
+   "band_units": 14,
+   "band_eligible": 0.3378224839967004,
+   "band_skip": 0.060855317720249665,
+   "attn_matmuls": 16,
+   "dw_convs": 14,
+   "dense_convs": 106
+  },
+  "yolo26s": {
+   "params_m": 9.496,
+   "gmacs": 10.4666112,
+   "share_dense": 0.9859264477121306,
+   "share_depthwise": 0.0023333626838073435,
+   "share_attention": 0.011740189604062106,
+   "end2end": true,
+   "dfl": false,
+   "band_units": 32,
+   "band_eligible": 0.5303154093664578,
+   "band_skip": 0.0707488829041466,
+   "attn_matmuls": 4,
+   "dw_convs": 8,
+   "dense_convs": 94
+  },
+  "yolov5mu": {
+   "params_m": 25.092,
+   "gmacs": 32.1029376,
+   "share_dense": 1.0,
+   "share_depthwise": 0.0,
+   "share_attention": 0.0,
+   "end2end": false,
+   "dfl": true,
+   "band_units": 48,
+   "band_eligible": 0.46850890056865074,
+   "band_skip": 0.04705299193554176,
+   "attn_matmuls": 0,
+   "dw_convs": 0,
+   "dense_convs": 98
+  },
+  "yolov8m": {
+   "params_m": 25.886,
+   "gmacs": 39.4683648,
+   "share_dense": 1.0,
+   "share_depthwise": 0.0,
+   "share_attention": 0.0,
+   "end2end": false,
+   "dfl": true,
+   "band_units": 41,
+   "band_eligible": 0.48868531393879966,
+   "band_skip": 0.03829348795189059,
+   "attn_matmuls": 0,
+   "dw_convs": 0,
+   "dense_convs": 84
+  },
+  "yolov9m": {
+   "params_m": 20.071,
+   "gmacs": 38.4128,
+   "share_dense": 1.0,
+   "share_depthwise": 0.0,
+   "share_attention": 0.0,
+   "end2end": false,
+   "dfl": true,
+   "band_units": 16,
+   "band_eligible": 0.1285896220024387,
+   "band_skip": 0.024030009483809782,
+   "attn_matmuls": 0,
+   "dw_convs": 0,
+   "dense_convs": 140
+  },
+  "yolov10m": {
+   "params_m": 15.359,
+   "gmacs": 29.6181888,
+   "share_dense": 0.9949008630804596,
+   "share_depthwise": 0.0027654358121992927,
+   "share_attention": 0.0023337011073411755,
+   "end2end": true,
+   "dfl": true,
+   "band_units": 20,
+   "band_eligible": 0.37068827390592163,
+   "band_skip": 0.05101351070408473,
+   "attn_matmuls": 2,
+   "dw_convs": 28,
+   "dense_convs": 90
+  },
+  "yolo11m": {
+   "params_m": 20.092,
+   "gmacs": 34.052224,
+   "share_dense": 0.9968966256065976,
+   "share_depthwise": 0.0012990869553777163,
+   "share_attention": 0.001804287438024606,
+   "end2end": false,
+   "dfl": true,
+   "band_units": 42,
+   "band_eligible": 0.5746287987096584,
+   "band_skip": 0.06585524019543788,
+   "attn_matmuls": 2,
+   "dw_convs": 7,
+   "dense_convs": 106
+  },
+  "yolo12m": {
+   "params_m": 20.167,
+   "gmacs": 35.3616128,
+   "share_dense": 0.949604470529127,
+   "share_depthwise": 0.004062801117487492,
+   "share_attention": 0.04633272835338551,
+   "end2end": false,
+   "dfl": true,
+   "band_units": 25,
+   "band_eligible": 0.452875929740014,
+   "band_skip": 0.06244744772287529,
+   "attn_matmuls": 16,
+   "dw_convs": 14,
+   "dense_convs": 116
+  },
+  "yolo26m": {
+   "params_m": 20.411,
+   "gmacs": 34.212864,
+   "share_dense": 0.9950884439256532,
+   "share_depthwise": 0.0013199245757385292,
+   "share_attention": 0.003591631498608243,
+   "end2end": true,
+   "dfl": false,
+   "band_units": 42,
+   "band_eligible": 0.5718542047560128,
+   "band_skip": 0.06553725830578588,
+   "attn_matmuls": 4,
+   "dw_convs": 8,
+   "dense_convs": 104
+  }
+ },
+ "band_check": {
+  "yolov5nu": {
+   "ok": true,
+   "identical": [
+    "1 threads  yolov5nu_q8_band.dll               40/40 inputs bit-identical; bands found as expected on 40/40",
+    "8 threads  yolov5nu_q8_band.dll               40/40 inputs bit-identical; bands found as expected on 40/40"
+   ]
+  },
+  "yolov8n": {
+   "ok": true,
+   "identical": [
+    "1 threads  yolov8n_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40",
+    "8 threads  yolov8n_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40"
+   ]
+  },
+  "yolov9t": {
+   "ok": true,
+   "identical": [
+    "1 threads  yolov9t_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40",
+    "8 threads  yolov9t_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40"
+   ]
+  },
+  "yolov10n": {
+   "ok": true,
+   "identical": [
+    "1 threads  yolov10n_q8_band.dll               40/40 inputs bit-identical; bands found as expected on 40/40",
+    "8 threads  yolov10n_q8_band.dll               40/40 inputs bit-identical; bands found as expected on 40/40"
+   ]
+  },
+  "yolo11n": {
+   "ok": true,
+   "identical": [
+    "1 threads  yolo11n_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40",
+    "8 threads  yolo11n_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40"
+   ]
+  },
+  "yolo12n": {
+   "ok": true,
+   "identical": [
+    "1 threads  yolo12n_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40",
+    "8 threads  yolo12n_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40"
+   ]
+  },
+  "yolo26n": {
+   "ok": true,
+   "identical": [
+    "1 threads  yolo26n_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40",
+    "8 threads  yolo26n_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40"
+   ]
+  },
+  "yolov5su": {
+   "ok": true,
+   "identical": [
+    "1 threads  yolov5su_q8_band.dll               40/40 inputs bit-identical; bands found as expected on 40/40",
+    "8 threads  yolov5su_q8_band.dll               40/40 inputs bit-identical; bands found as expected on 40/40"
+   ]
+  },
+  "yolov8s": {
+   "ok": true,
+   "identical": [
+    "1 threads  yolov8s_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40",
+    "8 threads  yolov8s_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40"
+   ]
+  },
+  "yolov9s": {
+   "ok": true,
+   "identical": [
+    "1 threads  yolov9s_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40",
+    "8 threads  yolov9s_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40"
+   ]
+  },
+  "yolov10s": {
+   "ok": true,
+   "identical": [
+    "1 threads  yolov10s_q8_band.dll               40/40 inputs bit-identical; bands found as expected on 40/40",
+    "8 threads  yolov10s_q8_band.dll               40/40 inputs bit-identical; bands found as expected on 40/40"
+   ]
+  },
+  "yolo11s": {
+   "ok": true,
+   "identical": [
+    "1 threads  yolo11s_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40",
+    "8 threads  yolo11s_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40"
+   ]
+  },
+  "yolo12s": {
+   "ok": true,
+   "identical": [
+    "1 threads  yolo12s_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40",
+    "8 threads  yolo12s_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40"
+   ]
+  },
+  "yolo26s": {
+   "ok": true,
+   "identical": [
+    "1 threads  yolo26s_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40",
+    "8 threads  yolo26s_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40"
+   ]
+  },
+  "yolov5mu": {
+   "ok": true,
+   "identical": [
+    "1 threads  yolov5mu_q8_band.dll               40/40 inputs bit-identical; bands found as expected on 40/40",
+    "8 threads  yolov5mu_q8_band.dll               40/40 inputs bit-identical; bands found as expected on 40/40"
+   ]
+  },
+  "yolov8m": {
+   "ok": true,
+   "identical": [
+    "1 threads  yolov8m_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40",
+    "8 threads  yolov8m_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40"
+   ]
+  },
+  "yolov9m": {
+   "ok": true,
+   "identical": [
+    "1 threads  yolov9m_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40",
+    "8 threads  yolov9m_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40"
+   ]
+  },
+  "yolov10m": {
+   "ok": true,
+   "identical": [
+    "1 threads  yolov10m_q8_band.dll               40/40 inputs bit-identical; bands found as expected on 40/40",
+    "8 threads  yolov10m_q8_band.dll               40/40 inputs bit-identical; bands found as expected on 40/40"
+   ]
+  },
+  "yolo11m": {
+   "ok": true,
+   "identical": [
+    "1 threads  yolo11m_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40",
+    "8 threads  yolo11m_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40"
+   ]
+  },
+  "yolo12m": {
+   "ok": true,
+   "identical": [
+    "1 threads  yolo12m_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40",
+    "8 threads  yolo12m_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40"
+   ]
+  },
+  "yolo26m": {
+   "ok": true,
+   "identical": [
+    "1 threads  yolo26m_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40",
+    "8 threads  yolo26m_q8_band.dll                40/40 inputs bit-identical; bands found as expected on 40/40"
+   ]
+  }
+ },
+ "band_bench": {
+  "yolov5nu|1": {
+   "images": 100,
+   "A": 17.935,
+   "B": 16.904,
+   "d_ms": -1.031,
+   "d_pct": -5.7,
+   "section": "quiet rounds"
+  },
+  "yolov5nu|8": {
+   "images": 100,
+   "A": 2.558,
+   "B": 2.455,
+   "d_ms": -0.103,
+   "d_pct": -4.0,
+   "section": "quiet rounds"
+  },
+  "yolov8n|1": {
+   "images": 100,
+   "A": 18.765,
+   "B": 17.908,
+   "d_ms": -0.857,
+   "d_pct": -4.6,
+   "section": "quiet rounds"
+  },
+  "yolov8n|8": {
+   "images": 100,
+   "A": 2.678,
+   "B": 2.591,
+   "d_ms": -0.088,
+   "d_pct": -3.3,
+   "section": "quiet rounds"
+  },
+  "yolov9t|1": {
+   "images": 100,
+   "A": 20.949,
+   "B": 20.461,
+   "d_ms": -0.488,
+   "d_pct": -2.3,
+   "section": "quiet rounds"
+  },
+  "yolov9t|8": {
+   "images": 100,
+   "A": 3.083,
+   "B": 3.042,
+   "d_ms": -0.041,
+   "d_pct": -1.3,
+   "section": "quiet rounds"
+  },
+  "yolov10n|1": {
+   "images": 100,
+   "A": 16.319,
+   "B": 15.496,
+   "d_ms": -0.823,
+   "d_pct": -5.0,
+   "section": "quiet rounds"
+  },
+  "yolov10n|8": {
+   "images": 100,
+   "A": 2.449,
+   "B": 2.382,
+   "d_ms": -0.067,
+   "d_pct": -2.7,
+   "section": "quiet rounds"
+  },
+  "yolo11n|1": {
+   "images": 100,
+   "A": 15.89,
+   "B": 14.971,
+   "d_ms": -0.918,
+   "d_pct": -5.8,
+   "section": "quiet rounds"
+  },
+  "yolo11n|8": {
+   "images": 100,
+   "A": 2.385,
+   "B": 2.274,
+   "d_ms": -0.111,
+   "d_pct": -4.6,
+   "section": "quiet rounds"
+  },
+  "yolo12n|1": {
+   "images": 100,
+   "A": 23.849,
+   "B": 23.052,
+   "d_ms": -0.797,
+   "d_pct": -3.3,
+   "section": "quiet rounds"
+  },
+  "yolo12n|8": {
+   "images": 100,
+   "A": 3.901,
+   "B": 3.807,
+   "d_ms": -0.094,
+   "d_pct": -2.4,
+   "section": "quiet rounds"
+  },
+  "yolo26n|1": {
+   "images": 100,
+   "A": 13.485,
+   "B": 12.491,
+   "d_ms": -0.994,
+   "d_pct": -7.4,
+   "section": "quiet rounds"
+  },
+  "yolo26n|8": {
+   "images": 100,
+   "A": 2.092,
+   "B": 1.991,
+   "d_ms": -0.1,
+   "d_pct": -4.8,
+   "section": "quiet rounds"
+  },
+  "yolov5su|1": {
+   "images": 100,
+   "A": 47.928,
+   "B": 45.15,
+   "d_ms": -2.778,
+   "d_pct": -5.8,
+   "section": "quiet rounds"
+  },
+  "yolov5su|8": {
+   "images": 100,
+   "A": 6.831,
+   "B": 6.55,
+   "d_ms": -0.281,
+   "d_pct": -4.1,
+   "section": "quiet rounds"
+  },
+  "yolov8s|1": {
+   "images": 100,
+   "A": 54.003,
+   "B": 51.382,
+   "d_ms": -2.621,
+   "d_pct": -4.9,
+   "section": "quiet rounds"
+  },
+  "yolov8s|8": {
+   "images": 100,
+   "A": 7.843,
+   "B": 7.539,
+   "d_ms": -0.305,
+   "d_pct": -3.9,
+   "section": "quiet rounds"
+  },
+  "yolov9s|1": {
+   "images": 100,
+   "A": 56.432,
+   "B": 54.863,
+   "d_ms": -1.569,
+   "d_pct": -2.8,
+   "section": "quiet rounds"
+  },
+  "yolov9s|8": {
+   "images": 100,
+   "A": 7.961,
+   "B": 7.726,
+   "d_ms": -0.235,
+   "d_pct": -3.0,
+   "section": "quiet rounds"
+  },
+  "yolov10s|1": {
+   "images": 80,
+   "A": 44.905,
+   "B": 42.526,
+   "d_ms": -2.379,
+   "d_pct": -5.3,
+   "section": "quiet rounds"
+  },
+  "yolov10s|8": {
+   "images": 100,
+   "A": 6.45,
+   "B": 6.169,
+   "d_ms": -0.281,
+   "d_pct": -4.4,
+   "section": "quiet rounds"
+  },
+  "yolo11s|1": {
+   "images": 100,
+   "A": 43.722,
+   "B": 40.685,
+   "d_ms": -3.037,
+   "d_pct": -6.9,
+   "section": "quiet rounds"
+  },
+  "yolo11s|8": {
+   "images": 100,
+   "A": 6.559,
+   "B": 6.225,
+   "d_ms": -0.335,
+   "d_pct": -5.1,
+   "section": "quiet rounds"
+  },
+  "yolo12s|1": {
+   "images": 100,
+   "A": 61.385,
+   "B": 58.183,
+   "d_ms": -3.202,
+   "d_pct": -5.2,
+   "section": "quiet rounds"
+  },
+  "yolo12s|8": {
+   "images": 100,
+   "A": 9.325,
+   "B": 8.985,
+   "d_ms": -0.341,
+   "d_pct": -3.7,
+   "section": "quiet rounds"
+  },
+  "yolo26s|1": {
+   "images": 100,
+   "A": 42.297,
+   "B": 39.164,
+   "d_ms": -3.133,
+   "d_pct": -7.4,
+   "section": "quiet rounds"
+  },
+  "yolo26s|8": {
+   "images": 100,
+   "A": 6.38,
+   "B": 6.076,
+   "d_ms": -0.305,
+   "d_pct": -4.8,
+   "section": "quiet rounds"
+  },
+  "yolov5mu|1": {
+   "images": 100,
+   "A": 120.824,
+   "B": 114.913,
+   "d_ms": -5.911,
+   "d_pct": -4.9,
+   "section": "quiet rounds"
+  },
+  "yolov5mu|8": {
+   "images": 100,
+   "A": 17.463,
+   "B": 16.803,
+   "d_ms": -0.661,
+   "d_pct": -3.8,
+   "section": "quiet rounds"
+  },
+  "yolov8m|1": {
+   "images": 100,
+   "A": 144.106,
+   "B": 137.356,
+   "d_ms": -6.75,
+   "d_pct": -4.7,
+   "section": "quiet rounds"
+  },
+  "yolov8m|8": {
+   "images": 100,
+   "A": 20.439,
+   "B": 19.833,
+   "d_ms": -0.606,
+   "d_pct": -3.0,
+   "section": "quiet rounds"
+  },
+  "yolov9m|1": {
+   "images": 100,
+   "A": 147.952,
+   "B": 144.131,
+   "d_ms": -3.821,
+   "d_pct": -2.6,
+   "section": "quiet rounds"
+  },
+  "yolov9m|8": {
+   "images": 100,
+   "A": 20.722,
+   "B": 20.47,
+   "d_ms": -0.252,
+   "d_pct": -1.2,
+   "section": "quiet rounds"
+  },
+  "yolov10m|1": {
+   "images": 100,
+   "A": 112.69,
+   "B": 106.711,
+   "d_ms": -5.979,
+   "d_pct": -5.3,
+   "section": "quiet rounds"
+  },
+  "yolov10m|8": {
+   "images": 100,
+   "A": 15.764,
+   "B": 15.229,
+   "d_ms": -0.534,
+   "d_pct": -3.4,
+   "section": "quiet rounds"
+  },
+  "yolo11m|1": {
+   "images": 100,
+   "A": 119.758,
+   "B": 111.995,
+   "d_ms": -7.762,
+   "d_pct": -6.5,
+   "section": "quiet rounds"
+  },
+  "yolo11m|8": {
+   "images": 100,
+   "A": 17.923,
+   "B": 16.974,
+   "d_ms": -0.949,
+   "d_pct": -5.3,
+   "section": "quiet rounds"
+  },
+  "yolo12m|1": {
+   "images": 100,
+   "A": 155.218,
+   "B": 147.25,
+   "d_ms": -7.968,
+   "d_pct": -5.1,
+   "section": "quiet rounds"
+  },
+  "yolo12m|8": {
+   "images": 100,
+   "A": 23.368,
+   "B": 22.398,
+   "d_ms": -0.97,
+   "d_pct": -4.2,
+   "section": "quiet rounds"
+  },
+  "yolo26m|1": {
+   "images": 100,
+   "A": 118.978,
+   "B": 111.216,
+   "d_ms": -7.762,
+   "d_pct": -6.5,
+   "section": "quiet rounds"
+  },
+  "yolo26m|8": {
+   "images": 100,
+   "A": 17.697,
+   "B": 16.79,
+   "d_ms": -0.908,
+   "d_pct": -5.1,
+   "section": "quiet rounds"
+  }
+ },
+ "profiles": {
+  "yolov5nu": {
+   "total_ms": 18.01744,
+   "classes": {
+    "KxK conv": 12.685063333333334,
+    "1x1 conv": 4.34128,
+    "other": 0.46765999999999996,
+    "box decoding (DFL)": 0.5234366666666667
+   }
+  },
+  "yolov8n": {
+   "total_ms": 18.82552743333333,
+   "classes": {
+    "KxK conv": 14.234053866666665,
+    "1x1 conv": 3.6996868000000007,
+    "other": 0.3691368666666666,
+    "box decoding (DFL)": 0.5226499
+   }
+  },
+  "yolov9t": {
+   "total_ms": 21.139245733333333,
+   "classes": {
+    "KxK conv": 15.161156533333338,
+    "1x1 conv": 4.1227559,
+    "other": 1.331359933333333,
+    "box decoding (DFL)": 0.5239733666666666
+   }
+  },
+  "yolov10n": {
+   "total_ms": 16.445650366666666,
+   "classes": {
+    "KxK conv": 9.058093600000001,
+    "1x1 conv": 5.460077200000001,
+    "other": 0.1241930333333333,
+    "depthwise conv": 0.9784299666666666,
+    "attention (matmul, softmax)": 0.22991326666666667,
+    "box decoding (DFL)": 0.5259532666666666,
+    "head selection": 0.06899003333333333
+   }
+  },
+  "yolo11n": {
+   "total_ms": 15.849800033333333,
+   "classes": {
+    "KxK conv": 8.830269366666666,
+    "1x1 conv": 5.517640299999999,
+    "other": 0.3804138000000001,
+    "attention (matmul, softmax)": 0.22944316666666664,
+    "depthwise conv": 0.3712200666666666,
+    "box decoding (DFL)": 0.5208133333333334
+   }
+  },
+  "yolo12n": {
+   "total_ms": 24.1535199,
+   "classes": {
+    "KxK conv": 8.459436566666668,
+    "1x1 conv": 6.547600633333333,
+    "other": 0.35428656666666664,
+    "attention (matmul, softmax)": 6.433529466666665,
+    "depthwise conv": 1.7251266666666665,
+    "box decoding (DFL)": 0.63354
+   }
+  },
+  "yolo26n": {
+   "total_ms": 13.726306466666665,
+   "classes": {
+    "KxK conv": 6.852257133333333,
+    "1x1 conv": 5.8046261,
+    "other": 0.12510036666666666,
+    "attention (matmul, softmax)": 0.4624001,
+    "depthwise conv": 0.4206794333333333,
+    "head selection": 0.06124333333333334
+   }
+  }
+ },
+ "doc_map": {
+  "yolov5nu": 34.3,
+  "yolov5su": 43.0,
+  "yolov5mu": 49.0,
+  "yolov8n": 37.3,
+  "yolov8s": 44.9,
+  "yolov8m": 50.2,
+  "yolov9t": 38.3,
+  "yolov9s": 46.8,
+  "yolov9m": 51.4,
+  "yolov10n": 38.5,
+  "yolov10s": 46.3,
+  "yolov10m": 51.1,
+  "yolo11n": 39.5,
+  "yolo11s": 47.0,
+  "yolo11m": 51.5,
+  "yolo12n": 40.6,
+  "yolo12s": 48.0,
+  "yolo12m": 52.5,
+  "yolo26n": 40.1,
+  "yolo26s": 47.8,
+  "yolo26m": 52.5
+ }
+}
